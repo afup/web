@@ -6,12 +6,11 @@ namespace AppBundle\Controller\Admin\Speaker;
 
 use AppBundle\AuditLog\Audit;
 use AppBundle\Event\AdminEventSelection;
+use AppBundle\Event\Entity\Repository\PlanningRepository;
 use AppBundle\Event\Invoice\InvoiceService;
 use AppBundle\Event\Model\Repository\InvoiceRepository;
-use AppBundle\Event\Model\Repository\SpeakerRepository;
 use AppBundle\Event\Model\Repository\TalkRepository;
 use AppBundle\Event\Entity\Repository\InscriptionRepository;
-use AppBundle\Event\Model\Speaker;
 use AppBundle\Event\Model\Talk;
 use AppBundle\Event\Entity\Inscription;
 use DateTime;
@@ -29,8 +28,8 @@ use AppBundle\Event\Enum\TypeReglement;
 class SpeakerRegisterAction extends AbstractController
 {
     public function __construct(
-        private readonly SpeakerRepository $speakerRepository,
         private readonly TalkRepository $talkRepository,
+        private readonly PlanningRepository $planningRepository,
         private readonly InscriptionRepository $inscriptionRepository,
         private readonly InvoiceService $invoiceService,
         private readonly InvoiceRepository $invoiceRepository,
@@ -40,7 +39,9 @@ class SpeakerRegisterAction extends AbstractController
     public function __invoke(Request $request, AdminEventSelection $eventSelection): RedirectResponse
     {
         $event = $eventSelection->event;
-        $talkAggregates = $this->talkRepository->getByEventWithSpeakers($event);
+        $talkAggregates = $this->planningRepository->enrichTalkAggregates(
+            $this->talkRepository->getByEventWithSpeakers($event),
+        );
         $nbSpeakers = 0;
 
         foreach ($talkAggregates as $talkAggregate) {
@@ -48,11 +49,8 @@ class SpeakerRegisterAction extends AbstractController
                 continue;
             }
 
-            /** @var array<Speaker> $speakers */
-            $speakers = $this->speakerRepository->getSpeakersByTalk($talkAggregate->talk);
-
-            foreach ($speakers as $speaker) {
-                $reference = 'GENCONF-' . $event->getId() . '-' . $speaker->getId() . '-' . TypeInscription::Conferencier->value;
+            foreach ($talkAggregate->speakers as $speaker) {
+                $reference = 'GENCONF-' . $event->getId() . '-' . $speaker->id . '-' . TypeInscription::Conferencier->value;
                 $invoice = $this->invoiceRepository->getByReference($reference);
 
                 if ($invoice) {
@@ -65,10 +63,10 @@ class SpeakerRegisterAction extends AbstractController
                 $ticket->forumId = (int) $event->getId();
                 $ticket->reference = $reference;
                 $ticket->ticketTypeId = TypeInscription::Conferencier->value;
-                $ticket->genre = $speaker->getGenre();
-                $ticket->lastname = $speaker->getLastname();
-                $ticket->firstname = $speaker->getFirstname();
-                $ticket->email = $speaker->getEmail();
+                $ticket->genre = $speaker->genre;
+                $ticket->lastname = $speaker->lastname ?? '';
+                $ticket->firstname = $speaker->firstname ?? '';
+                $ticket->email = $speaker->email ?? '';
                 $ticket->companyCitation = true;
                 $ticket->newsletter = true;
                 $ticket->comments = 'import auto';
@@ -89,10 +87,10 @@ class SpeakerRegisterAction extends AbstractController
                         TypeReglement::Aucun->value,
                         '',
                         null,
-                        $speaker->getEmail(),
-                        $speaker->getCompany(),
-                        $speaker->getLastname(),
-                        $speaker->getFirstname(),
+                        $speaker->email,
+                        $speaker->company,
+                        $speaker->lastname,
+                        $speaker->firstname,
                         '',
                         '',
                         '',
@@ -103,7 +101,7 @@ class SpeakerRegisterAction extends AbstractController
                         '',
                         InscriptionEtat::Invitation->value,
                     );
-                    $this->audit->log('Ajout inscription conférencier ' . $speaker->getId());
+                    $this->audit->log('Ajout inscription conférencier ' . $speaker->id);
                     $nbSpeakers++;
                 } catch (Exception) {
                     $this->addFlash('error', 'Une erreur est survenue lors de l\'ajout de la facturation');
