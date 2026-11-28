@@ -2,7 +2,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="{{ asset('/js/countdown.min.js') }}"></script>
+    <script src="{{ asset('event/countdown.js') }}" defer></script>
 {% endblock %}
 
 {% block metas %}
@@ -18,28 +18,8 @@
 
 {% block content %}
     <h2>Votes: {{ event.title }}</h2>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            {% if app.request.locale == 'fr' %}
-            countdown.setLabels(
-                ' milliseconde| seconde| minute| heure| jour| semaine| mois| année| décennie| siècle| millénaire',
-                ' millisecondes| secondes| minutes| heures| jours| semaines| mois| années| décennies| siècles| millénaires',
-                ' et ',
-                ', ',
-                'maintenant');
-            {% endif %}
-            var end = new Date({{ event.dateEndVote|date("Y, m-1, d, H, i, s") }});
-            var counter = document.querySelector('#end');
-            function update() {
-                var ts = countdown(end, null, countdown.DAYS | countdown.HOURS);
-                counter.innerHTML = ts.toHTML('strong', 'fini');
-                requestAnimationFrame(update);
-            }
-            update();
-        })
-    </script>
     <p id="endTitle">{{ 'Les votes sont ouverts jusqu\'au %date%.' | trans({ '%date%': event.dateEndVote|format_date('long') }) }}</p>
-    <p id="countdown">{{ 'Il vous reste donc <span id="end"></span>.' | trans | raw }}</p>
+    <p id="countdown" data-countdown-end="{{ event.dateEndVote|date('c') }}" data-countdown-units="day,hour">{{ 'Il vous reste donc <span id="end"></span>.' | trans | raw }}</p>
     <div id="homeButtons">
         <a href="{{ url('vote_index', {eventSlug: event.path}) }}">
             <div class="button">
