@@ -20,6 +20,7 @@ class UsersChecker
     /**
      * Retourne la liste des utilisateurs devant être supprimé du slack membre
      * @throws QueryException
+     * @throws \RuntimeException si l'API Slack ne peut pas être interrogée
      */
     public function checkUsersValidity(): array
     {
@@ -29,7 +30,7 @@ class UsersChecker
         do {
             //Récupère une page d'utilisateur dans Slack
             $page = $this->usersClient->loadPage($cursor);
-            foreach ($page['members'] as $user) {
+            foreach ($page['members'] ?? [] as $user) {
                 // Ne traite pas les utilisateurs sans adresse courriel ou supprimé
                 if (!isset($user['profile']['email']) || $user['deleted'] === true || $user['is_admin'] === true) {
                     continue;
@@ -74,7 +75,7 @@ class UsersChecker
                 }
             }
             //Récupère le curseur pour la page suivante
-            $cursor = $page['response_metadata']['next_cursor'];
+            $cursor = $page['response_metadata']['next_cursor'] ?? '';
         } while ($cursor !== '');
         return $result;
     }

@@ -149,6 +149,29 @@ class MessageFactory
         return $message;
     }
 
+    public function createMessageForMemberNotificationError(string $error): Message
+    {
+        $attachment = new Attachment();
+        $attachment
+            ->setTitle('Vérification état slack membres : échec')
+            ->setTitleLink('https://afup.org/admin/slackmembers/check')
+            ->setColor('#FF0000')
+            ->addField(
+                new Field()->setShort(false)->setTitle('Erreur')->setValue($error),
+            )
+        ;
+
+        $message = new Message();
+        $message
+            ->setChannel('bureau')
+            ->setIconUrl('https://pbs.twimg.com/profile_images/600291061144145920/Lpf3TDQm_400x400.png')
+            ->setUsername('Slack membres')
+            ->addAttachment($attachment)
+        ;
+
+        return $message;
+    }
+
     public function createMessageForGeneralMeeting(PresenceRepository $presenceRepository, UserRepository $userRepository, UrlGeneratorInterface $urlGenerator): Message
     {
         $latestDate = $presenceRepository->getLatestAttendanceDate();
