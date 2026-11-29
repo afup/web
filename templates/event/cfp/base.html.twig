@@ -22,7 +22,7 @@
 {% endblock %}
 {% block javascripts %}
     {{ parent() }}
-    <script src="{{ asset('/js/vote.js') }}"></script>
+    <script src="{{ asset('event/cfp/vote.js') }}" defer></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.css">
     <script src="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.js"></script>
 {% endblock %}

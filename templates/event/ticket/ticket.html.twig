@@ -42,7 +42,7 @@
 {% endblock %}
 
 {% block content %}
-    <script src="{{ asset('js/tickets.js') }}?v={{ asset_md5_start('js/tickets.js') }}"></script>
+    <script src="{{ asset('event/ticket/tickets.js') }}" defer></script>
 
     <script type="text/javascript">
 		var nbInscriptions = {{ nbPersonnes }};
