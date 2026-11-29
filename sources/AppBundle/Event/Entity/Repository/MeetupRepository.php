@@ -65,4 +65,20 @@ final class MeetupRepository extends EntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return array<Meetup>
+     */
+    public function findUpcomingNotNotifiedOnSlack(): array
+    {
+        $qb = $this->createQueryBuilder('m');
+
+        return $qb
+            ->where($qb->expr()->gte('m.date', ':now'))
+            ->setParameter('now', $this->now())
+            ->andWhere($qb->expr()->isNull('m.slackNotifiedAt'))
+            ->orderBy('m.date', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

@@ -83,6 +83,18 @@ final class MeetupRepositoryTest extends IntegrationTestCase
             $meetupRepository->findNextEvents(42),
         ));
 
+        // Meetups à venir pas encore annoncés sur Slack, meetup passé exclu
+        self::assertSame([2, 3, 4], array_map(
+            static fn(Meetup $meetup): int => $meetup->id,
+            $meetupRepository->findUpcomingNotNotifiedOnSlack(),
+        ));
+        $plusLointain->slackNotifiedAt = new \DateTimeImmutable();
+        $meetupRepository->save($plusLointain);
+        self::assertSame([2, 3], array_map(
+            static fn(Meetup $meetup): int => $meetup->id,
+            $meetupRepository->findUpcomingNotNotifiedOnSlack(),
+        ));
+
         // Mise à jour d'une entité existante proche du comportement de ScrappingMeetupEventsCommand
         $existing = $meetupRepository->find(2);
         self::assertNotNull($existing);
