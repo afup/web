@@ -186,6 +186,24 @@ final class ArticleRepository extends EntityRepository
             ->getResult();
     }
 
+    /**
+     * Actualités en ligne, publiées depuis $since et pas encore annoncées sur Slack.
+     * La borne $since évite d'annoncer de vieux articles (republication, activation tardive).
+     *
+     * @return Article[]
+     */
+    public function findPublishedActualitesNotNotifiedOnSlack(\DateTimeInterface $since): array
+    {
+        $qb = $this->createQueryBuilderPublishedActualites([], 'ASC');
+
+        return $qb
+            ->andWhere($qb->expr()->isNull('a.slackNotifiedAt'))
+            ->andWhere('a.datePublication >= :since')
+            ->setParameter('since', $since->getTimestamp())
+            ->getQuery()
+            ->getResult();
+    }
+
     private function createQueryBuilderPublishedActualites(array $filtres, string $ordre = 'DESC'): QueryBuilder
     {
         $qb = $this->createQueryBuilder('a')
