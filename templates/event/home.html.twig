@@ -2,7 +2,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="{{ asset('/js/countdown.min.js') }}"></script>
+    <script src="{{ asset('event/countdown.js') }}" defer></script>
 {% endblock %}
 
 {% block metas %}
@@ -18,34 +18,9 @@
 
 {% block content %}
     <h2>CFP: {{ event.title }}</h2>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            {% if app.request.locale == 'fr' %}
-                countdown.setLabels(
-                        ' milliseconde| seconde| minute| heure| jour| semaine| mois| année| décennie| siècle| millénaire',
-                        ' millisecondes| secondes| minutes| heures| jours| semaines| mois| années| décennies| siècles| millénaires',
-                        ' et ',
-                        ', ',
-                        'maintenant');
-            {% endif %}
-            var end = new Date({{ event.dateEndCallForPapers|date("Y, m-1, d, H, i, s") }});
-            var counter = document.querySelector('#end');
-            function update() {
-                var format = countdown.DAYS | countdown.HOURS;
-                if((end.getTime() - (new Date()).getTime()) < (1000 * 60 * 60)) {
-                    format = countdown.MINUTES | countdown.SECONDS;
-                }
-
-                var ts = countdown(end, null, format);
-                counter.innerHTML = ts.toHTML('strong', 'fini');
-                requestAnimationFrame(update);
-            }
-            update();
-        })
-    </script>
     <p id="endTitle">{{ 'Le CFP est ouvert jusqu\'au %date%.' | trans({ '%date%': event.dateEndCallForPapers|format_date('long') }) }}</p>
     {# <p id="date">{{  }}</p> #}
-    <p id="countdown">{{ 'Il vous reste donc <span id="end"></span>.' | trans | raw }}</p>
+    <p id="countdown" data-countdown-end="{{ event.dateEndCallForPapers|date('c') }}" data-countdown-units="day,hour" data-countdown-last-hour-units="minute,second">{{ 'Il vous reste donc <span id="end"></span>.' | trans | raw }}</p>
     <div id="homeButtons">
         {%  if event.getVoteEnabled %}
         <a href="{{ url('vote_index', {eventSlug: event.path}) }}">
