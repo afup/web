@@ -59,15 +59,5 @@
 
 {% block javascript %}
     {{ parent() }}
-    <script src="/javascript/fonctions.js" defer="defer"></script>
-    <script>
-        $(() => {
-            const firstname = document.querySelector('[data-role="field-firstname"]');
-            const lastname = document.querySelector('[data-role="field-lastname"]');
-            const login = document.querySelector('[data-role="field-login"]');
-            const updateLogin = () => login.value = creerLogin(lastname.value, firstname.value);
-            firstname.addEventListener('blur', updateLogin);
-            lastname.addEventListener('blur', updateLogin);
-        });
-    </script>
+    <script src="{{ asset('admin/members/login-propose.js') }}" defer></script>
 {% endblock %}
