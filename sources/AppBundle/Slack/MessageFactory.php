@@ -14,12 +14,17 @@ use AppBundle\Event\Model\Repository\EventStatsRepository;
 use AppBundle\Event\Model\Repository\TalkRepository;
 use AppBundle\Event\Model\Talk;
 use AppBundle\AssembleeGenerale\Entity\Repository\PresenceRepository;
+use AppBundle\Slack\Enum\MemberCheckReason;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Webmozart\Assert\Assert;
 
 class MessageFactory
 {
+    // URLs en dur : aucun framework.router.default_uri n'est configuré pour générer des URLs absolues depuis le CLI
+    private const string SLACK_MEMBERS_CHECK_URL = 'https://afup.org/admin/slackmembers/check';
+    private const string SLACK_MEMBERS_ADMIN_URL = 'https://afup-membres.slack.com/admin';
+
     /**
      * MessageFactory constructor.
      */
@@ -126,24 +131,64 @@ class MessageFactory
         return $message;
     }
 
-    public function createMessageForMemberNotification(string $membersToCheckCount): Message
+    /**
+     * @param list<array{reason: MemberCheckReason, ...}> $results
+     */
+    public function createMessageForMemberNotification(array $results): Message
     {
-        $attachment = new Attachment();
-        $attachment
-            ->setTitle('Vérification état slack membres')
-            ->setTitleLink('https://afup.org/admin/slackmembers/check')
-            ->setColor('#FF0000')
-            ->addField(
-                new Field()->setShort(false)->setTitle('Membres à vérifier')->setValue($membersToCheckCount),
-            )
-        ;
+        $total = count($results);
+
+        $fields = [];
+        foreach (MemberCheckReason::cases() as $reason) {
+            $count = count(array_filter($results, static fn(array $result): bool => $result['reason'] === $reason));
+            $fields[] = [
+                'type' => 'mrkdwn',
+                'text' => sprintf("*%s*\n%d", $reason->label(), $count),
+            ];
+        }
 
         $message = new Message();
         $message
             ->setChannel('bureau')
             ->setIconUrl('https://pbs.twimg.com/profile_images/600291061144145920/Lpf3TDQm_400x400.png')
             ->setUsername('Slack membres')
-            ->addAttachment($attachment)
+            ->setText(sprintf('%d membre(s) Slack à traiter : %s', $total, self::SLACK_MEMBERS_CHECK_URL))
+            ->addBlock([
+                'type' => 'header',
+                'text' => [
+                    'type' => 'plain_text',
+                    'text' => sprintf('🧹 %d membre(s) Slack à traiter', $total),
+                    'emoji' => true,
+                ],
+            ])
+            ->addBlock([
+                'type' => 'context',
+                'elements' => [
+                    ['type' => 'mrkdwn', 'text' => 'Comptes présents sur le Slack membres sans adhésion AFUP valide'],
+                ],
+            ])
+            ->addBlock([
+                'type' => 'section',
+                'fields' => $fields,
+            ])
+            ->addBlock([
+                'type' => 'actions',
+                'elements' => [
+                    [
+                        'type' => 'button',
+                        'text' => ['type' => 'plain_text', 'text' => "Voir dans l'admin AFUP"],
+                        'url' => self::SLACK_MEMBERS_CHECK_URL,
+                        'action_id' => 'open_afup_admin',
+                        'style' => 'primary',
+                    ],
+                    [
+                        'type' => 'button',
+                        'text' => ['type' => 'plain_text', 'text' => 'Gérer dans Slack Admin'],
+                        'url' => self::SLACK_MEMBERS_ADMIN_URL,
+                        'action_id' => 'open_slack_admin',
+                    ],
+                ],
+            ])
         ;
 
         return $message;

@@ -39,8 +39,8 @@ class SlackMemberNotificationCommand extends Command
             return Command::FAILURE;
         }
 
-        if (($nbResults = count($results)) > 0) {
-            $message = $this->messageFactory->createMessageForMemberNotification((string) $nbResults);
+        if (count($results) > 0) {
+            $message = $this->messageFactory->createMessageForMemberNotification($results);
             $this->slackNotifier->sendMessage($message);
         }
 
