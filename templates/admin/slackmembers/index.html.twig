@@ -7,7 +7,12 @@
         <p>Page de <a href="https://afup-membres.slack.com/admin" target="_blank">Gestion des membres Slack</a>.</p>
     </div>
 
-    {% if results %}
+    {% if error %}
+    <div class="ui negative message">
+        <div class="header">Impossible d'interroger l'API Slack</div>
+        <p>{{ error }}</p>
+    </div>
+    {% elseif results %}
     <table class="ui table striped compact celled">
         <thead>
         <tr>

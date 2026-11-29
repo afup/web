@@ -30,7 +30,14 @@ class SlackMemberNotificationCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $results = $this->usersChecker->checkUsersValidity();
+        try {
+            $results = $this->usersChecker->checkUsersValidity();
+        } catch (\RuntimeException $e) {
+            $this->slackNotifier->sendMessage($this->messageFactory->createMessageForMemberNotificationError($e->getMessage()));
+            $output->writeln(sprintf('<error>Vérification des membres Slack impossible : %s</error>', $e->getMessage()));
+
+            return Command::FAILURE;
+        }
 
         if (($nbResults = count($results)) > 0) {
             $message = $this->messageFactory->createMessageForMemberNotification((string) $nbResults);

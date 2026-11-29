@@ -6512,49 +6512,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/Slack/MessageFactory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'deleted\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'email\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'is_admin\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'next_cursor\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'profile\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'real_name\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
@@ -6564,42 +6522,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cursor of method AppBundle\\\\Slack\\\\UsersClient\\:\\:loadPage\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersClient.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'ok\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersClient.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Slack\\\\UsersClient\\:\\:loadPage\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersClient.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Slack\\\\UsersClient\\:\\:loadPage\\(\\) should return array but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersClient.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersClient.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to string\\.$#',
