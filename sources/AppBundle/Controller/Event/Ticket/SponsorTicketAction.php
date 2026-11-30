@@ -7,6 +7,7 @@ namespace AppBundle\Controller\Event\Ticket;
 use AppBundle\Controller\Event\EventActionHelper;
 use AppBundle\Event\Entity\Repository\SponsorTicketRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -15,6 +16,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 final class SponsorTicketAction extends AbstractController
 {
     public function __construct(
+        #[Target('sponsor_token')]
         private readonly RateLimiterFactoryInterface $sponsorTokenLimiter,
         private readonly EventActionHelper $eventActionHelper,
         private readonly SponsorTicketRepository $sponsorTicketRepository,

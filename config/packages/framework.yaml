@@ -39,7 +39,7 @@ when@dev:
     framework:
         router:
             strict_requirements: true
-        profiler: { only_exceptions: false, collect_serializer_data: true }
+        profiler: { only_exceptions: false }
         ide: '%env(default::resolve:SYMFONY_IDE)%'
 
 when@test:
@@ -50,5 +50,4 @@ when@test:
         profiler:
             only_exceptions: false
             collect: false
-            collect_serializer_data: true
         ide: '%env(default::resolve:SYMFONY_IDE)%'

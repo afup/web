@@ -113,5 +113,5 @@ Feature: Event pages - Ticketing
     And I fill in "purchase[email]" with "facturationEntreprise@yahoo.fr"
     And I check "purchase[cgv]"
     When I press "Confirmer & Payer"
-    Then I should see "Cette valeur n'est pas une adresse email valide."
+    Then I should see "Cette valeur n'est pas une adresse e-mail valide."
     And I should not see "Paiement de vos billets"

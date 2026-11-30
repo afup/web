@@ -122,6 +122,6 @@ Feature: Event pages - Ticketing (JavaScript)
     And I fill in "purchase[zipcode]" with "75003"
     And I fill in "purchase[city]" with "PARIS"
     And I check "purchase[cgv]"
-    And I press "Confirmer & Payer" and wait until I see "Cette valeur n'est pas une adresse email valide."
+    And I press "Confirmer & Payer" and wait until I see "Cette valeur n'est pas une adresse e-mail valide."
     Then I wait until I see "Informations sur les participant•e•s"
     And I should not see "Facturation et Paiement"

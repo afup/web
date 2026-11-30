@@ -47,14 +47,14 @@
     "symfony/asset": "8.1.*",
     "symfony/asset-mapper": "8.1.*",
     "symfony/clock": "8.1.*",
-    "symfony/console": "7.4.*",
+    "symfony/console": "8.1.*",
     "symfony/dotenv": "8.1.*",
     "symfony/expression-language": "8.1.*",
-    "symfony/form": "7.4.*",
-    "symfony/framework-bundle": "7.4.*",
+    "symfony/form": "8.1.*",
+    "symfony/framework-bundle": "8.1.*",
     "symfony/http-client": "8.1.*",
-    "symfony/http-foundation": "7.4.*",
-    "symfony/http-kernel": "7.4.*",
+    "symfony/http-foundation": "8.1.*",
+    "symfony/http-kernel": "8.1.*",
     "symfony/intl": "8.1.*",
     "symfony/lock": "8.1.*",
     "symfony/mailer": "8.1.*",
@@ -62,15 +62,15 @@
     "symfony/monolog-bundle": "^4.0",
     "symfony/rate-limiter": "^8.1",
     "symfony/runtime": "8.1.*",
-    "symfony/security-bundle": "7.4.*",
+    "symfony/security-bundle": "8.1.*",
     "symfony/string": "8.1.*",
-    "symfony/translation": "7.4.*",
+    "symfony/translation": "8.1.*",
     "symfony/twig-pack": "^1.0",
     "symfony/ux-icons": "^3.4",
     "symfony/ux-twig-component": "^3.4",
-    "symfony/validator": "7.4.*",
+    "symfony/validator": "8.1.*",
     "symfony/var-exporter": "8.1.*",
-    "symfony/yaml": "7.4.*",
+    "symfony/yaml": "8.1.*",
     "symfonycasts/tailwind-bundle": "^1.0",
     "tales-from-a-dev/twig-tailwind-extra": "^1.2",
     "tempest/highlight": "^2.27",
@@ -112,6 +112,9 @@
   },
   "extra": {
     "patches": {
+      "behat/mink-browserkit-driver": [
+        "patches/behat-mink-browserkit-driver-src-browserkitdriver-php.patch"
+      ],
       "friends-of-behat/mink-extension": [
         "patches/friends-of-behat-mink-extension-src-behat-minkextension-context-minkcontext-php.patch"
       ],
@@ -175,7 +178,7 @@
     "symfony/debug-bundle": "8.1.*",
     "symfony/dom-crawler": "8.1.*",
     "symfony/json-path": "8.1.*",
-    "symfony/web-profiler-bundle": "7.4.*",
+    "symfony/web-profiler-bundle": "8.1.*",
     "symplify/vendor-patches": "^11.5",
     "tomasvotruba/type-coverage": "^2.2"
   },
