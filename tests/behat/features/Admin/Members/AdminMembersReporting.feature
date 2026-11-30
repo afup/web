@@ -5,5 +5,5 @@ Feature: Administration - Partie Reporting
     Given I am logged in as admin and on the Administration
     And I follow "Reporting"
     Then the ".content h2" element should contain "Statistiques concernant les membres"
-    Then I should see "5 Personnes physiques totales*"
+    Then I should see "7 Personnes physiques totales*"
     Then I should see "4 Personnes physiques non rattachées à une personne morale*"
