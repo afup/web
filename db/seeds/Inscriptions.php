@@ -154,6 +154,25 @@ class Inscriptions extends AbstractSeed
                 'member_type' => MemberType::MemberPhysical->value,
                 'etat' => Ticket::STATUS_GUEST,
             ],
+            // Billet au nom de MyCorp sur l'évènement passé : présence affichée sur la fiche publique de l'entreprise
+            [
+                'date' => mktime(10, 0, 0, 4, 1, 2020),
+                'reference' => 'REF-TEST-009',
+                'type_inscription' => Tarif::TYPE_2_DAYS_AFUP['id'],
+                'montant' => 15.0,
+                'genre' => Genre::Homme->value,
+                'nom' => 'Raoul',
+                'prenom' => 'Jan',
+                'email' => 'jean.raoul@mycorp.fr',
+                'telephone' => '0102030409',
+                'citer_societe' => '1',
+                'newsletter_afup' => '0',
+                'newsletter_nexen' => '0',
+                'id_forum' => Event::ID_PASSED,
+                'id_member' => Users::ID_PERSONNE_MORALE_MY_CORP,
+                'member_type' => MemberType::MemberCompany->value,
+                'etat' => Ticket::STATUS_PAID,
+            ],
         ];
 
         $table = $this->table('afup_inscription_forum');

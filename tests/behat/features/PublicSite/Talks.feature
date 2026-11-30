@@ -311,7 +311,9 @@ Feature: Site Public - Talks
     And the texts of "#editions section li a" should be, in this order:
       """
       forum
+      Forum PHP 2021
       Un évènement du passé
+      Forum PHP 2019
       """
     And the response should contain "href=\"/talks/evenements/forum\""
     And the response should contain "href=\"/talks/evenements/passed\""
