@@ -218,6 +218,59 @@ readonly class PublishedTalkRepository
     }
 
     /**
+     * Les talks publiés dont au moins un speaker a l'une de ces adresses email (sans tenir compte de la casse),
+     * avec leur édition et tous leurs speakers, du plus récent au plus ancien, en une seule requête.
+     *
+     * @param list<string> $emails
+     *
+     * @return list<TalkWithEvent>
+     */
+    public function getTalksBySpeakerEmails(array $emails): array
+    {
+        if ($emails === []) {
+            return [];
+        }
+
+        $rows = $this->connection->fetchAllAssociative(
+            'SELECT ' . self::TALK_AND_EVENT_COLUMNS . ', planning.debut,
+            speaker.conferencier_id, speaker.prenom, speaker.nom, speaker.personne_id
+            FROM afup_sessions talk'
+            . self::PLANNING_JOIN . '
+            INNER JOIN afup_forum event ON event.id = talk.id_forum
+            INNER JOIN afup_conferenciers_sessions cs ON cs.session_id = talk.session_id
+            INNER JOIN afup_conferenciers speaker ON speaker.conferencier_id = cs.conferencier_id
+            WHERE talk.session_id IN (
+                SELECT matching.session_id
+                FROM afup_conferenciers_sessions matching
+                INNER JOIN afup_conferenciers matching_speaker ON matching_speaker.conferencier_id = matching.conferencier_id
+                WHERE LOWER(matching_speaker.email) IN (:emails)
+            )
+            AND ' . self::CONDITIONS . '
+            ORDER BY planning.debut DESC, talk.session_id DESC, speaker.conferencier_id ASC',
+            ['emails' => array_map(mb_strtolower(...), $emails)],
+            ['emails' => ArrayParameterType::STRING],
+        );
+
+        /** @var array<int, array{row: array<string, mixed>, speakers: list<PublishedSpeaker>}> $talks */
+        $talks = [];
+        foreach ($rows as $row) {
+            $talkId = self::toInt($row['session_id']);
+            $talks[$talkId] ??= ['row' => $row, 'speakers' => []];
+            $talks[$talkId]['speakers'][] = self::speaker($row);
+        }
+
+        return array_values(array_map(
+            static fn(array $talk): TalkWithEvent => new TalkWithEvent(
+                self::talk($talk['row']),
+                self::event($talk['row']),
+                self::timestamp($talk['row']['debut']),
+                $talk['speakers'],
+            ),
+            $talks,
+        ));
+    }
+
+    /**
      * Les talks publiés de ces lignes speaker, avec leur événement, du plus récent au plus ancien.
      *
      * @param list<int> $speakerIds
