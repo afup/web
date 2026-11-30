@@ -1,0 +1,19 @@
+--- a/src/BrowserKitDriver.php
++++ b/src/BrowserKitDriver.php
+@@ -811,7 +811,15 @@
+ 
+                 \assert($targetField instanceof FormField);
+ 
+-                $valueReflection->setValue($targetField, $valueReflection->getValue($field));
++                $value = $valueReflection->getValue($field);
++                $valueReflection->setValue($targetField, $value);
++
++                // symfony/dom-crawler 8.1.10+ tracks the selected option alongside the value:
++                // resync it through the public API, otherwise a select whose default option is
++                // disabled is considered disabled and is not submitted.
++                if ($targetField instanceof ChoiceFormField && null !== $value) {
++                    $targetField->setValue($value);
++                }
+             }
+         }
+     }

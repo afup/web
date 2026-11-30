@@ -17,7 +17,7 @@ Feature: Site Public - Devenir sponsor
     And I fill in "lead_website" with "my-website.fr"
     And I press "Recevoir le dossier"
     Then I should not see "Cette valeur ne doit pas être vide."
-    And I should not see "Cette valeur n'est pas une adresse email valide."
+    And I should not see "Cette valeur n'est pas une adresse e-mail valide."
     And I should see "Merci"
     And I should see "Vous allez recevoir le dossier par mail dans quelques minutes."
     And I should only receive the following emails:
@@ -39,7 +39,7 @@ Feature: Site Public - Devenir sponsor
     And I fill in "lead_company" with "company"
     And I press "Recevoir le dossier"
     Then I should not see "Cette valeur ne doit pas être vide."
-    And I should not see "Cette valeur n'est pas une adresse email valide."
+    And I should not see "Cette valeur n'est pas une adresse e-mail valide."
     And I should see "Merci"
     And I should see "Vous allez recevoir le dossier par mail dans quelques minutes."
     And I should only receive the following emails:

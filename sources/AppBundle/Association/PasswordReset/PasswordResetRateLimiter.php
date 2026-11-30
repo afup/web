@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Association\PasswordReset;
 
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 /**
@@ -16,7 +17,9 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 class PasswordResetRateLimiter
 {
     public function __construct(
+        #[Target('password_reset_ip')]
         private readonly RateLimiterFactoryInterface $passwordResetIpLimiter,
+        #[Target('password_reset_email')]
         private readonly RateLimiterFactoryInterface $passwordResetEmailLimiter,
     ) {}
 
