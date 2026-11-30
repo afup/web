@@ -79,7 +79,7 @@ class SpeakerType extends AbstractType
                             }
                             return $choice;
                         },
-                        'choice_loader' => new CallbackChoiceLoader(fn() => $this->githubUserRepository->getAllOrderedByLogin()),
+                        'choice_loader' => new CallbackChoiceLoader(fn(): array => $this->githubUserRepository->getAllOrderedByLogin()),
                     ],
                 )
             ;

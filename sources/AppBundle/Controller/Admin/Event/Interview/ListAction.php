@@ -58,7 +58,7 @@ class ListAction extends AbstractController
 
         $speakersWithoutInterview = array_values(array_filter(
             $speakers,
-            fn(Speaker $speaker) => !in_array($speaker->getId(), $speakerIdsWithInterview, true),
+            fn(Speaker $speaker): bool => !in_array($speaker->getId(), $speakerIdsWithInterview, true),
         ));
 
         return $this->render('admin/event/interview/list.html.twig', [
@@ -85,7 +85,7 @@ class ListAction extends AbstractController
             }
         }
 
-        usort($resolved, fn(Speaker $a, Speaker $b) => $a->getLabel() <=> $b->getLabel());
+        usort($resolved, fn(Speaker $a, Speaker $b): int => $a->getLabel() <=> $b->getLabel());
 
         return $resolved;
     }

@@ -34,7 +34,7 @@ final class AddArticleAction extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             if ($article->titre && $article->raccourci === null) {
-                $article->raccourci = (new AsciiSlugger())->slug($article->titre)->lower()->toString();
+                $article->raccourci = new AsciiSlugger()->slug($article->titre)->lower()->toString();
             }
 
             $uploadedImage = $form->get('image')->getData();

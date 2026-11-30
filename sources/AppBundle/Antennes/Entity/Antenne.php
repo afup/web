@@ -32,10 +32,10 @@ final class Antenne
     }
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $meetupNomUrl;
+    private ?string $meetupNomUrl = null;
 
     #[ORM\Column(length: 50, nullable: true)]
-    private ?string $meetupIdExterne;
+    private ?string $meetupIdExterne = null;
 
     /**
      * @param string[]|null $departements

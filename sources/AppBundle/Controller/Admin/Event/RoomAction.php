@@ -30,7 +30,7 @@ class RoomAction extends AbstractController
         $rooms = $this->roomRepository->getByEvent($event);
         $editForms = $this->getFormsForRooms($rooms);
 
-        foreach ($editForms as $i => $form) {
+        foreach ($editForms as $form) {
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->isValid()) {
                 $room = $form->getData();

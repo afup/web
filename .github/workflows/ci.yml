@@ -262,4 +262,4 @@ jobs:
           composer-options: "--no-scripts"
 
       - name: Rector
-        run: php ./bin/rector
+        run: php ./bin/rector --dry-run

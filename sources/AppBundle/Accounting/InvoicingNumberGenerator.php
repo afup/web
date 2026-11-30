@@ -18,7 +18,7 @@ class InvoicingNumberGenerator
 
         if ($index === null) {
             $index = $this->repository->getNextInvoiceIndex($year - 1);
-            $index = $index ?? 1;
+            $index ??= 1;
         }
 
         return "$year-$index";

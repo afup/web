@@ -11,6 +11,6 @@ final readonly class SymfonySlugNormalizer implements TextNormalizerInterface
 {
     public function normalize(string $text, array $context = []): string
     {
-        return (new AsciiSlugger())->slug($text)->lower()->toString();
+        return new AsciiSlugger()->slug($text)->lower()->toString();
     }
 }

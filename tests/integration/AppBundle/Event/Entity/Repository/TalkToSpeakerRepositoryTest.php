@@ -168,16 +168,16 @@ final class TalkToSpeakerRepositoryTest extends IntegrationTestCase
 
     private function buildTalk(int $id): Talk
     {
-        return (new Talk())->setId($id);
+        return new Talk()->setId($id);
     }
 
     private function buildSpeaker(int $id): Speaker
     {
-        return (new Speaker())->setId($id);
+        return new Speaker()->setId($id);
     }
 
     private function buildEvent(int $id): Event
     {
-        return (new Event())->setId($id);
+        return new Event()->setId($id);
     }
 }

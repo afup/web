@@ -84,12 +84,6 @@ final class TicketEventTypeRepository extends EntityRepository
      */
     public function doesEventHasRestrictedToMembersTickets(Event $event, bool $publicOnly = true, ?int $datesFilter = null): bool
     {
-        foreach ($this->getTicketsByEvent($event, $publicOnly, $datesFilter) as $ticketEventType) {
-            if ($ticketEventType->ticketType?->isRestrictedToMembers === true) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->getTicketsByEvent($event, $publicOnly, $datesFilter), fn($ticketEventType): bool => $ticketEventType->ticketType?->isRestrictedToMembers === true);
     }
 }

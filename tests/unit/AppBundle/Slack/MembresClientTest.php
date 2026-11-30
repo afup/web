@@ -29,7 +29,7 @@ final class MembresClientTest extends TestCase
                 'unfurl_media' => false,
                 'blocks' => [['type' => 'divider']],
             ],
-            json_decode($response->getRequestOptions()['body'], true),
+            json_decode((string) $response->getRequestOptions()['body'], true),
         );
     }
 
@@ -40,7 +40,7 @@ final class MembresClientTest extends TestCase
 
         $client->postMessage('C0123ABCDEF', 'Fallback');
 
-        self::assertArrayNotHasKey('blocks', json_decode($response->getRequestOptions()['body'], true));
+        self::assertArrayNotHasKey('blocks', json_decode((string) $response->getRequestOptions()['body'], true));
     }
 
     public function testPostMessageThrowsOnSlackError(): void

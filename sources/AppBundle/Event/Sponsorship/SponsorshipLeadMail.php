@@ -51,13 +51,7 @@ class SponsorshipLeadMail
 
     public function hasSponsorshipFile(): bool
     {
-        foreach (self::LANGUAGES as $language) {
-            if (self::hasSponsorshipFileForLanguage($language)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::LANGUAGES, fn($language): bool => self::hasSponsorshipFileForLanguage($language));
     }
 
     public function sendSponsorshipFile(Lead $lead): void

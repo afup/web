@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Controller\Admin\Event;
 
+use AppBundle\Event\Entity\EventTheme;
 use AppBundle\Event\AdminEventSelection;
 use AppBundle\Event\Entity\Repository\EventThemeRepository;
 use AppBundle\Event\Model\Event;
@@ -49,8 +50,8 @@ class EventEditorializationAction extends AbstractController
 
     /**
      * @param array<Talk> $scheduledTalks
-     * @param array<\AppBundle\Event\Entity\EventTheme> $themes
-     * @return array<array{theme: ?\AppBundle\Event\Entity\EventTheme, talks: array<Talk>}>
+     * @param array<EventTheme> $themes
+     * @return array<array{theme: ?EventTheme, talks: array<Talk>}>
      */
     private function groupTalks(array $scheduledTalks, array $themes, bool $hasThemes): array
     {

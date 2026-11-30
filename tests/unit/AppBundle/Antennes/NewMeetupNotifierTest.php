@@ -28,7 +28,7 @@ final class NewMeetupNotifierTest extends TestCase
 
         self::assertTrue($notifier->notify($meetup, $this->createAntenne('C0123ABCDEF')));
         self::assertSame(1, $client->getRequestsCount());
-        $body = json_decode($response->getRequestOptions()['body'], true);
+        $body = json_decode((string) $response->getRequestOptions()['body'], true);
 
         self::assertSame('C0123ABCDEF', $body['channel']);
         self::assertSame(

@@ -49,7 +49,7 @@ final class IsValidRecaptchaValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
         self::assertSame('POST', $response->getRequestMethod());
         self::assertSame('https://www.google.com/recaptcha/api/siteverify', $response->getRequestUrl());
-        parse_str($response->getRequestOptions()['body'], $body);
+        parse_str((string) $response->getRequestOptions()['body'], $body);
         self::assertSame(
             ['secret' => 'cle-secrete', 'response' => 'jeton-du-widget', 'remoteip' => '203.0.113.7'],
             $body,
