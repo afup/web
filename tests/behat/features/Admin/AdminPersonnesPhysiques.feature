@@ -37,10 +37,10 @@ Feature: Administration - Partie Personnes physiques
 
     Then I should not see "Cette valeur ne doit pas être vide"
     # les droits sont relus depuis les rôles de la personne
-    # l'id 10 correspond à la personne créée ci-dessus : les seeds insèrent 9 personnes
-    # avec des identifiants explicites (cf. db/seeds/Users.php), le compteur auto-incrément
-    # est donc à 9
-    When I am on "/admin/members/users/edit?id=10"
+    # l'id 12 correspond à la personne créée ci-dessus : les seeds insèrent 11 personnes
+    # avec des identifiants explicites (cf. db/seeds/Users.php et db/seeds/EntreprisePluriel.php),
+    # le compteur auto-incrément est donc à 11
+    When I am on "/admin/members/users/edit?id=12"
     Then the "user_edit_access_veille_2" checkbox should be checked
     And the "user_edit_access_site_1" checkbox should be checked
     And the "user_edit_access_membres_0" checkbox should be checked
@@ -97,7 +97,7 @@ Feature: Administration - Partie Personnes physiques
     Then I should see "Ajouter une personne physique"
     When I press "Ajouter"
     Then I should see "Cette valeur ne doit pas être vide"
-    And the "user_edit[companyId]" field should only contain the follow values '["","Helios Aerospace (id : 2)","My Corp (id : 3)","My Corp (id : 4)","MyCorp (id : 1)"]'
+    And the "user_edit[companyId]" field should only contain the follow values '["","Helios Aerospace (id : 2)","My Corp (id : 4)","My Corp (id : 5)","MyCorp (id : 1)","Zorbilux Logiciels (id : 3)"]'
 
   @reloadDbWithTestData
   @clearEmails
