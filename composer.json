@@ -163,7 +163,7 @@
     "fakerphp/faker": "^1.24",
     "friends-of-behat/mink-extension": "^3.0@alpha",
     "friendsofphp/php-cs-fixer": "^3.95",
-    "ifsnop/mysqldump-php": "^2.12",
+    "ifsnop/mysqldump-php": "^2.13",
     "kubawerlos/php-cs-fixer-custom-fixers": "^3.37",
     "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "^2.2",

@@ -9,7 +9,7 @@ use CCMBenchmark\Ting\Serializer\DateTime;
 class DateTimeWithTimeZoneSerializer extends DateTime
 {
     #[\Override]
-    public function unserialize($serialized, array $options = [])
+    public function unserialize($serialized, array $options = []): ?\DateTime
     {
         $value = parent::unserialize($serialized, $options);
 
