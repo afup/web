@@ -13,7 +13,7 @@
     {# `defer` obligatoire : ce bloc est rendu dans le <head> (layouts/root.html.twig), donc
        sans lui instantsearch s'exécute avant l'existence de ses conteneurs et lève
        « Container must be string or HTMLElement ». `defer` préserve l'ordre des deux scripts. #}
-    <script defer src="{{ asset('instantsearch/instantsearch.min.js') }}"></script>
+    <script defer src="{{ asset('third-party/instantsearch/instantsearch.min.js') }}"></script>
     <script defer src="{{ asset('site/talks/list.js') }}"></script>
 {% endblock %}
 

@@ -9,7 +9,7 @@
     {{ parent() }}
     {# `defer` obligatoire : ce bloc est rendu dans le <head>, sans lui instantsearch
        s'exécute avant l'existence de ses conteneurs. #}
-    <script defer src="{{ asset('instantsearch/instantsearch.min.js') }}"></script>
+    <script defer src="{{ asset('third-party/instantsearch/instantsearch.min.js') }}"></script>
     <script defer src="{{ asset('site/meetups/list.js') }}"></script>
 {% endblock %}
 
