@@ -97,6 +97,41 @@ Feature: Event pages - Ticketing
     And I should see "Vous serez redirigé vers notre partenaire paybox afin de procéder au paiement d'un montant de 15€"
 
   @reloadDbWithTestData
+  Scenario: Les billets masqués ne comptent pas dans le quota tarif membre d'une personne morale
+    # MyCorp : 3 places au tarif membre, aucune déjà prise
+    Given I am logged-in with the user "edmonddupont" and the password "edmonddupont"
+    And I am on "/event/forum/tickets"
+    Then I should see "Billetterie: forum"
+    And I select "3" from "purchase[nbPersonnes]"
+    # Formule Tarif membre pour les 3 personnes
+    And I select "0" from "purchase[tickets][0][ticketEventType]"
+    And I fill in "purchase[tickets][0][firstname]" with "Prénom personne 1"
+    And I fill in "purchase[tickets][0][lastname]" with "Nom personne 1"
+    And I fill in "purchase[tickets][0][email]" with "personne1@mycorp.fr"
+    And I select "0" from "purchase[tickets][1][ticketEventType]"
+    And I fill in "purchase[tickets][1][firstname]" with "Prénom personne 2"
+    And I fill in "purchase[tickets][1][lastname]" with "Nom personne 2"
+    And I fill in "purchase[tickets][1][email]" with "personne2@mycorp.fr"
+    And I select "0" from "purchase[tickets][2][ticketEventType]"
+    And I fill in "purchase[tickets][2][firstname]" with "Prénom personne 3"
+    And I fill in "purchase[tickets][2][lastname]" with "Nom personne 3"
+    And I fill in "purchase[tickets][2][email]" with "personne3@mycorp.fr"
+    # Section de la 4e personne masquée (passage de 4 à 3 personnes) : sa formule reste cochée et est envoyée
+    And I select "0" from "purchase[tickets][3][ticketEventType]"
+    And I select "2" from "purchase[paymentType]"
+    And I fill in "purchase[firstname]" with "Prénom facturation"
+    And I fill in "purchase[lastname]" with "Nom facturation"
+    And I fill in "purchase[address]" with "42 rue de Strasbourg"
+    And I fill in "purchase[zipcode]" with "75003"
+    And I fill in "purchase[city]" with "PARIS"
+    And I fill in "purchase[email]" with "facturation@mycorp.fr"
+    And I check "purchase[cgv]"
+    When I press "Confirmer & Payer"
+    Then I should not see "You cannot order as many tickets at the discounted rate."
+    And I should see "Paiement de vos billets"
+    And I should see "Pour les paiements par virement, merci d'envoyer le virement d'un montant de 45€ aux coordonnées suivantes :"
+
+  @reloadDbWithTestData
   Scenario: Refus des emails sans TLD lors de l'achat de billets
     Given I am on "/event/forum/tickets"
     Then I should see "Billetterie: forum"
