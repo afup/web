@@ -7,15 +7,13 @@ namespace AppBundle\Tests\Association\Form;
 use AppBundle\Association\Entity\CompanyMemberInvitation;
 use AppBundle\Association\Form\CompanyMemberType;
 use AppBundle\Association\Entity\CompanyMember;
-use EWZ\Bundle\RecaptchaBundle\Form\Type\EWZRecaptchaType;
-use EWZ\Bundle\RecaptchaBundle\Locale\LocaleResolver;
+use AppBundle\Recaptcha\RecaptchaType;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Validator\Validation;
 
 /**
@@ -27,15 +25,8 @@ class CompanyMemberTypeTest extends TypeTestCase
 {
     protected function getExtensions(): array
     {
-        $recaptcha = new EWZRecaptchaType(
-            'public-key',
-            false,
-            false,
-            new LocaleResolver('fr', false, new RequestStack()),
-        );
-
         return [
-            new PreloadedExtension([$recaptcha], []),
+            new PreloadedExtension([new RecaptchaType('public-key', false)], []),
             // TypeTestCase ne la charge pas, or l'option `constraints` en dépend.
             new ValidatorExtension(Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator()),
         ];

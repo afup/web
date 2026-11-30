@@ -24,7 +24,6 @@
     "doctrine/orm": "^3.6",
     "drewm/mailchimp-api": "^2.5",
     "erusev/parsedown": "^1.8",
-    "excelwebzone/recaptcha-bundle": "^1.5",
     "geocoder-php/google-maps-provider": "^4.8",
     "jms/serializer-bundle": "^5.5",
     "knpuniversity/oauth2-client-bundle": "^2.20",

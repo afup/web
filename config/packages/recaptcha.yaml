@@ -1,0 +1,6 @@
+parameters:
+    app.recaptcha.enabled: true
+
+when@test:
+    parameters:
+        app.recaptcha.enabled: false

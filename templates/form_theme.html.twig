@@ -55,3 +55,10 @@
         <label></label>
     {%- endif -%}
 {%- endblock form_errors -%}
+
+{% block recaptcha_widget %}
+    {% if recaptcha_enabled %}
+        <script src="https://www.google.com/recaptcha/api.js?hl=fr" async defer></script>
+        <div class="g-recaptcha" data-sitekey="{{ recaptcha_public_key }}"></div>
+    {% endif %}
+{% endblock recaptcha_widget %}
