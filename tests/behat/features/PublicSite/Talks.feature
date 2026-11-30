@@ -16,7 +16,7 @@ Feature: Site Public - Talks
 
   @reloadDbWithTestData
   Scenario: Accès à la liste des vidéos d'un évènement en particulier
-    When I go to "/talks/?q=&hPP=7&idx=afup_talks&p=0&fR[event.title][0]=forum"
+    When I go to "/talks/?q=symfony&hPP=7&idx=afup_talks&p=0&fR[event.title][0]=forum"
     Then the response status code should be 200
     And I should see "forum les vidéos"
     And the response should contain "<link rel=\"canonical\" href=\"https://apachephptest:80/talks/\" />"
@@ -30,7 +30,7 @@ Feature: Site Public - Talks
 
   @reloadDbWithTestData
   Scenario: Accès à la liste des vidéos d'un speaker
-    When I go to "/talks/?q=&hPP=7&idx=afup_talks&p=0&fR[speakers.label][0]=Geoffrey BACHELET"
+    When I go to "/talks/?q=symfony&hPP=7&idx=afup_talks&p=0&fR[speakers.label][0]=Geoffrey BACHELET"
     Then the response status code should be 200
     And I should see "Les vidéos de Geoffrey BACHELET"
     And the response should contain "<link rel=\"canonical\" href=\"https://apachephptest:80/talks/\" />"
@@ -258,6 +258,21 @@ Feature: Site Public - Talks
     When I go to "/talks/?fR[event.title][0]=forum&p=1"
     Then the response status code should be 200
     And I should see "forum les vidéos"
+
+  @reloadDbWithTestData
+  Scenario Outline: Une ancienne URL instantsearch d'une facette redirige vers sa page
+    Given I do not follow redirects
+    When I go to "<url>"
+    Then the response status code should be 301
+    And the response header "Location" should match "#^(https?://[^/]+)?<location>$#"
+
+    Examples:
+      | url                                                                          | location                          |
+      | /talks/?q=&hPP=7&idx=afup_talks&p=0&fR[speakers.label][0]=Geoffrey BACHELET  | /talks/speakers/geoffrey-bachelet |
+      | /talks/?q=&hPP=7&idx=afup_talks&p=-1&fR[speakers.label][0]=Geoffrey BACHELET | /talks/speakers/geoffrey-bachelet |
+      | /talks/?q=&hPP=7&idx=afup_talks&p=2&fR[speakers.label][0]=Geoffrey BACHELET  | /talks/speakers/geoffrey-bachelet |
+      | /talks/?q=&hPP=7&idx=afup_talks&p=0&fR[event.title][0]=forum&is_v=1          | /talks/evenements/forum           |
+      | /talks/?hPP=7&fR[event.title][0]=forum                                       | /talks/evenements/forum           |
 
   @reloadDbWithTestData
   Scenario: Le bandeau de la page d'un talk renvoie vers la page de son événement
