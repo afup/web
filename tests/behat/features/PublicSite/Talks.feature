@@ -287,7 +287,7 @@ Feature: Site Public - Talks
     And the "#dernieres-videos li:nth-child(1) article p" element should contain "<a href=\"/talks/speakers/geoffrey-bachelet\" class=\"text-afup-500 hover:underline\">Geoffrey BACHELET</a> · <a href=\"/talks/evenements/forum\" class=\"text-afup-500 hover:underline\">forum</a>"
     And I should see "Slides" in the "#dernieres-videos li:nth-child(1)" element
     # La recherche est sous le titre, avant la liste ; les facettes à côté. Les résultats Algolia, masqués,
-    # remplacent la liste dès qu'une recherche est active (htdocs/js/talk/list.js).
+    # remplacent la liste dès qu'une recherche est active (assets/site/talks/list.js).
     And I should see "Dernières vidéos" in the "#talks-title" element
     And I should see a "#talks > #search-box + div #dernieres-videos" element
     And I should see a "#talks #refinement-event" element
@@ -303,7 +303,7 @@ Feature: Site Public - Talks
     And the response should not contain "href=\"/talks/evenements/afup-day-lyon\""
     And the response should contain "href=\"/talks/speakers/\""
     And the response should contain "href=\"/talks/evenements/\""
-    # Conteneurs du moteur Algolia (htdocs/js/talk/list.js), toujours présents sous le hub
+    # Conteneurs du moteur Algolia (assets/site/talks/list.js), toujours présents sous le hub
     And the response should contain "<div id=\"search-box\"></div>"
     And the response should contain "<div id=\"hits-container\""
     And the response should contain "<div id=\"refinement-event\"></div>"

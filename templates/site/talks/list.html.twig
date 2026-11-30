@@ -13,8 +13,8 @@
     {# `defer` obligatoire : ce bloc est rendu dans le <head> (layouts/root.html.twig), donc
        sans lui instantsearch s'exécute avant l'existence de ses conteneurs et lève
        « Container must be string or HTMLElement ». `defer` préserve l'ordre des deux scripts. #}
-    <script defer src="https://cdn.jsdelivr.net/instantsearch.js/1/instantsearch.min.js"></script>
-    <script defer src="/js/talk/list.js"></script>
+    <script defer src="{{ asset('third-party/instantsearch/instantsearch.min.js') }}"></script>
+    <script defer src="{{ asset('site/talks/list.js') }}"></script>
 {% endblock %}
 
 {% block metas %}
@@ -51,7 +51,7 @@
         {% endif %}
     </div>
 
-    {# Recherche Algolia (htdocs/js/talk/list.js) : sans recherche active, la liste affichée est celle des dernières
+    {# Recherche Algolia (assets/site/talks/list.js) : sans recherche active, la liste affichée est celle des dernières
        vidéos, rendue côté serveur (lisible sans JavaScript et par les moteurs) ; dès qu'une recherche ou un filtre est
        actif, le script la masque et affiche les résultats Algolia à sa place, puis la rétablit quand on efface tout.
        Sur une URL de recherche, la liste serveur n'est pas rendue : seuls les résultats s'affichent. #}
