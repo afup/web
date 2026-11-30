@@ -100,7 +100,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
         }
 
         $available = array_filter($available);
-        usort($available, fn(DoctrineSpeaker $a, DoctrineSpeaker $b) => strcmp($a->label, $b->label));
+        usort($available, fn(DoctrineSpeaker $a, DoctrineSpeaker $b): int => strcmp($a->label, $b->label));
 
         $choices = [];
         /** @var DoctrineSpeaker $speaker */

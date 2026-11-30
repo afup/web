@@ -23,7 +23,7 @@ final class UserTest extends TestCase
         $user->setId(1);
         $user->setStatus(User::STATUS_ACTIVE);
         $user->setRoles([]);
-        $user->setLastSubscription((string) (new \DateTime('+1 year'))->getTimestamp());
+        $user->setLastSubscription((string) new \DateTime('+1 year')->getTimestamp());
 
         return $user;
     }

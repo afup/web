@@ -10,17 +10,17 @@ use DateTimeImmutable;
 class Attendee
 {
     public function __construct(
-        private int $id,
-        private string $email,
-        private string $login,
-        private string $lastname,
-        private string $firstname,
-        private ?string $nearestOffice,
-        private ?DateTimeImmutable $consultationDate,
-        private int $presence,
-        private ?int $powerId,
-        private ?string $powerLastname,
-        private ?string $powerFirstname,
+        private readonly int $id,
+        private readonly string $email,
+        private readonly string $login,
+        private readonly string $lastname,
+        private readonly string $firstname,
+        private readonly ?string $nearestOffice,
+        private readonly ?DateTimeImmutable $consultationDate,
+        private readonly int $presence,
+        private readonly ?int $powerId,
+        private readonly ?string $powerLastname,
+        private readonly ?string $powerFirstname,
     ) {}
 
     public function getId(): int

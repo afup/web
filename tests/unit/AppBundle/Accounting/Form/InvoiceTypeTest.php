@@ -24,6 +24,7 @@ use Symfony\Component\Validator\Validation;
 #[AllowMockObjectsWithoutExpectations] // TypeTestCase mocke l'EventDispatcher en interne
 class InvoiceTypeTest extends TypeTestCase
 {
+    #[\Override]
     protected function getExtensions(): array
     {
         $pays = $this->createMock(Pays::class);

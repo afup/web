@@ -62,7 +62,7 @@ final readonly class ArticleImageStorage
 
     private function generateFileName(UploadedFile $file, Article $article): string
     {
-        $slug = (new AsciiSlugger())->slug((string) $article->titre)
+        $slug = new AsciiSlugger()->slug((string) $article->titre)
             ->lower()
             ->truncate(60)
             ->trim('-')

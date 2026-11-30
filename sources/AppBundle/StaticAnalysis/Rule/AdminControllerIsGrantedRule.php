@@ -40,7 +40,7 @@ class AdminControllerIsGrantedRule implements Rule
     private const array ROLE_ADMIN_ALLOWED_CONTROLLERS = ['HomeAction', 'GetMenuAction'];
 
     /** Surpropriété utilisée par les tests pour analyser des fixtures dans le namespace des stubs. */
-    private string $controllerNamespace;
+    private readonly string $controllerNamespace;
 
     public function __construct(?string $controllerNamespace = null)
     {

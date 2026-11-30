@@ -218,7 +218,7 @@ class UserEditType extends AbstractType
                 'expanded' => true,
                 'choices' => self::MODULE_LEVEL_CHOICES,
                 'getter' => fn(User $user): int => $user->getModuleLevel($module),
-                'setter' => fn(User $user, ?int $level) => $user->setModuleLevel($module, (int) $level),
+                'setter' => fn(User $user, ?int $level): User => $user->setModuleLevel($module, (int) $level),
             ]);
         }
         $builder->add($access);

@@ -35,7 +35,7 @@ class EventThemeType extends AbstractType
             'choice_label' => 'title',
             'choice_value' => fn(?Event $event): ?string => $event?->getId() !== null ? (string) $event->getId() : null,
             'choices' => $this->eventHelper->sortEventsByStartDate($events),
-            'group_by' => fn(Event $choice): string => $this->eventHelper->groupByYear($choice),
+            'group_by' => $this->eventHelper->groupByYear(...),
         ]);
 
         $eventIdField->addModelTransformer(new CallbackTransformer(

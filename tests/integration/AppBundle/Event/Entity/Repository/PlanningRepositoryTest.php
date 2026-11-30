@@ -68,8 +68,8 @@ final class PlanningRepositoryTest extends IntegrationTestCase
         // Keynote : exclue même dans la plage
         $this->insertPlanning($connection, '1004', '1451606401', '1451608800', '1', '10', '1');
 
-        $since = (new \DateTime())->setTimestamp(1451606400);
-        $until = (new \DateTime())->setTimestamp(1451692800);
+        $since = new \DateTime()->setTimestamp(1451606400);
+        $until = new \DateTime()->setTimestamp(1451692800);
 
         $plannings = $planningRepository->findNonKeynotesBetween($since, $until);
 

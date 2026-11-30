@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 final class LegacyHasherTest extends TestCase
 {
-    private const PASSWORD_ALGO = PASSWORD_ARGON2ID;
+    private const string PASSWORD_ALGO = PASSWORD_ARGON2ID;
 
     #[DataProvider('verifyDataProvider')]
     public function testVerify(string $plain, string $hash, bool $expectedResult): void

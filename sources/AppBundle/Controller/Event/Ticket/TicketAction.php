@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Controller\Event\Ticket;
 
+use AppBundle\Event\Model\Event;
 use Afup\Site\Utils\Vat;
 use AppBundle\Event\Invoice\EventInvoiceReferenceGenerator;
 use AppBundle\Association\MemberType;
@@ -143,7 +144,7 @@ final class TicketAction extends AbstractController
      * Charge la billeterie privée depuis la session.
      * @return array{0: BilleteriePrivee|null, 1: bool} La billeterie, et true si elle existe mais sa fenêtre de vente est passée
      */
-    private function getBilleteriePriveeFromSession(Request $request, \AppBundle\Event\Model\Event $event): array
+    private function getBilleteriePriveeFromSession(Request $request, Event $event): array
     {
         $token = $request->getSession()->get('billeterie_privee_token');
         if (!is_string($token)) {

@@ -105,6 +105,7 @@ final class AdminAccessControlTest extends KernelTestCase
 
     private static ?KernelInterface $sharedKernel = null;
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         self::$sharedKernel = null;

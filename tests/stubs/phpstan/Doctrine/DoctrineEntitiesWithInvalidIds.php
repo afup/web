@@ -21,7 +21,7 @@ class EntityWithNullableIdWithoutDefaultValue
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    public ?int $b;
+    public ?int $b = null;
 }
 
 #[ORM\Entity]

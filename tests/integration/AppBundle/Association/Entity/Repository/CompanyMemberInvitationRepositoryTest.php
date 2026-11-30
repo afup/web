@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\IntegrationTests\Association\Entity\Repository;
 
+use Doctrine\DBAL\Connection;
 use Afup\Tests\Support\IntegrationTestCase;
 use AppBundle\Association\Entity\CompanyMemberInvitation;
 use AppBundle\Association\Entity\Repository\CompanyMemberInvitationRepository;
@@ -93,7 +94,7 @@ final class CompanyMemberInvitationRepositoryTest extends IntegrationTestCase
     {
         $companyMemberRepository = self::getContainer()->get(CompanyMemberRepository::class);
         $repository = self::getContainer()->get(CompanyMemberInvitationRepository::class);
-        $connection = self::getContainer()->get(\Doctrine\DBAL\Connection::class);
+        $connection = self::getContainer()->get(Connection::class);
 
         $company = $this->createCompany($companyMemberRepository, 'cycle@example.com');
 

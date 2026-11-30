@@ -203,7 +203,7 @@ class FeatureContext implements Context
     #[Then('/^the rows of table "(?P<selector>[^"]+)" should be in the following order:$/')]
     public function assertTableRowsInOrder(string $selector, PyStringNode $expectedRows): void
     {
-        $expected = array_values(array_filter(array_map('trim', $expectedRows->getStrings())));
+        $expected = array_values(array_filter(array_map(trim(...), $expectedRows->getStrings())));
         $rows = $this->minkContext->getSession()->getPage()->findAll('css', $selector . ' tbody tr');
 
         if (count($expected) !== count($rows)) {

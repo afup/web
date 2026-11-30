@@ -28,7 +28,7 @@ final class TalkWidgetAction extends AbstractController
         $widgetType = $request->query->get('type', 'all');
         $talks = $this->talkRepository->getBy(['id' => explode(',', (string) $request->query->get('ids'))]);
 
-        $talkIds = array_map(static fn($talk) => (int) $talk->getId(), iterator_to_array($talks, false));
+        $talkIds = array_map(static fn($talk): int => (int) $talk->getId(), iterator_to_array($talks, false));
         $plannings = $this->planningRepository->findIndexedByTalkIds($talkIds);
         $rooms = $this->planningRepository->findRoomsOf($plannings);
 

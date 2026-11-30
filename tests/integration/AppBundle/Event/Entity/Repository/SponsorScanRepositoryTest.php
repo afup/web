@@ -12,7 +12,7 @@ use Doctrine\DBAL\Connection;
 
 final class SponsorScanRepositoryTest extends IntegrationTestCase
 {
-    private const SPONSOR_TICKET_ID = 10;
+    private const int SPONSOR_TICKET_ID = 10;
 
     public function testGetBySponsorTicketReturnsActiveScansWithTicketInfo(): void
     {

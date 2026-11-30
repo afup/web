@@ -33,7 +33,7 @@ class IssueFactureAction extends AbstractController
 
         try {
             $this->invoiceService->markAsInvoiced($facture);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $this->addFlash('error', "La facture n'a pas pu être prise en compte");
         }
 

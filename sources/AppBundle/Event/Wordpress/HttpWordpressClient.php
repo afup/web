@@ -54,12 +54,12 @@ final readonly class HttpWordpressClient implements WordpressClient
         $slugger = new AsciiSlugger();
 
         $speakerNames = array_map(
-            fn(Speaker $speaker) => trim($speaker->firstname . ' ' . $speaker->lastname),
+            fn(Speaker $speaker): string => trim($speaker->firstname . ' ' . $speaker->lastname),
             $speakers,
         );
 
         $content = $this->twig->render('blog/interview.html.twig', [
-            'talkIds' => implode(',', array_unique(array_map(fn(Talk $talk) => $talk->getId(), $talks))),
+            'talkIds' => implode(',', array_unique(array_map(fn(Talk $talk): ?int => $talk->getId(), $talks))),
             'questions' => $interview->questions,
             'event' => $event,
             'category' => $category,
