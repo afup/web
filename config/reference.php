@@ -1494,33 +1494,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         i18n?: "symfony"|"jms"|Param, // Strategy used to create your i18n routes. // Default: "symfony"
  *     },
  * }
- * @psalm-type EwzRecaptchaConfig = array{
- *     public_key?: scalar|Param|null,
- *     private_key?: scalar|Param|null,
- *     enabled?: bool|Param, // Default: true
- *     verify_host?: bool|Param, // Default: false
- *     ajax?: bool|Param, // Default: false
- *     locale_key?: scalar|Param|null, // Default: "%kernel.default_locale%"
- *     api_host?: scalar|Param|null, // Default: "www.google.com"
- *     locale_from_request?: bool|Param, // Default: false
- *     version?: int|Param, // Default: 2
- *     hide_badge?: bool|Param, // Default: false
- *     score_threshold?: float|Param, // Default: 0.5
- *     timeout?: int|Param, // Default: null
- *     trusted_roles?: list<scalar|Param|null>,
- *     http_proxy?: array{
- *         host?: scalar|Param|null, // Default: null
- *         port?: scalar|Param|null, // Default: null
- *         auth?: scalar|Param|null, // Default: null
- *     },
- *     service_definition?: list<array{ // Default: []
- *         service_name?: scalar|Param|null,
- *         options?: array{
- *             action_name?: scalar|Param|null,
- *             script_nonce_csp?: scalar|Param|null,
- *         },
- *     }>,
- * }
  * @psalm-type TiimeNewRelicConfig = array{
  *     enabled?: bool|Param, // Default: true
  *     interactor?: scalar|Param|null,
@@ -1835,7 +1808,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     knpu_oauth2_client?: KnpuOauth2ClientConfig,
  *     jms_serializer?: JmsSerializerConfig,
  *     presta_sitemap?: PrestaSitemapConfig,
- *     ewz_recaptcha?: EwzRecaptchaConfig,
  *     tiime_new_relic?: TiimeNewRelicConfig,
  *     valinor?: ValinorConfig,
  *     doctrine?: DoctrineConfig,
@@ -1856,7 +1828,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         knpu_oauth2_client?: KnpuOauth2ClientConfig,
  *         jms_serializer?: JmsSerializerConfig,
  *         presta_sitemap?: PrestaSitemapConfig,
- *         ewz_recaptcha?: EwzRecaptchaConfig,
  *         tiime_new_relic?: TiimeNewRelicConfig,
  *         debug?: DebugConfig,
  *         web_profiler?: WebProfilerConfig,
@@ -1880,7 +1851,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         knpu_oauth2_client?: KnpuOauth2ClientConfig,
  *         jms_serializer?: JmsSerializerConfig,
  *         presta_sitemap?: PrestaSitemapConfig,
- *         ewz_recaptcha?: EwzRecaptchaConfig,
  *         tiime_new_relic?: TiimeNewRelicConfig,
  *         valinor?: ValinorConfig,
  *         doctrine?: DoctrineConfig,
@@ -1902,7 +1872,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         knpu_oauth2_client?: KnpuOauth2ClientConfig,
  *         jms_serializer?: JmsSerializerConfig,
  *         presta_sitemap?: PrestaSitemapConfig,
- *         ewz_recaptcha?: EwzRecaptchaConfig,
  *         tiime_new_relic?: TiimeNewRelicConfig,
  *         debug?: DebugConfig,
  *         web_profiler?: WebProfilerConfig,

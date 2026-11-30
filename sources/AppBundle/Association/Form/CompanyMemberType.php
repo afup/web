@@ -7,8 +7,7 @@ namespace AppBundle\Association\Form;
 use AppBundle\Association\CompanyMembership\SubscriptionManagement;
 use AppBundle\Association\Entity\CompanyMemberInvitation;
 use AppBundle\Association\Entity\CompanyMember;
-use EWZ\Bundle\RecaptchaBundle\Form\Type\EWZRecaptchaType;
-use EWZ\Bundle\RecaptchaBundle\Validator\Constraints\IsTrue as RecaptchaIsValid;
+use AppBundle\Recaptcha\RecaptchaType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
@@ -118,13 +117,7 @@ class CompanyMemberType extends AbstractType
                     }),
                 ],
             ])
-            ->add('recaptcha', EWZRecaptchaType::class, [
-                'label' => false,
-                'mapped' => false,
-                'constraints' => [
-                    new RecaptchaIsValid(),
-                ],
-            ])
+            ->add('recaptcha', RecaptchaType::class, ['label' => false])
             ->add('save', SubmitType::class, ['label' => 'saveMembership'])
         ;
 

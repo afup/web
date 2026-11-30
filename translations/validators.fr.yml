@@ -9,3 +9,4 @@
 'Please, upload a photo.': "Veuillez ajouter une photo de profil."
 'You can only order one ticket "{{ ticket_pretty_name }}".': Vous ne pouvez commander qu'un seul billet "{{ ticket_pretty_name }}"
 'You can only order one early bird ticket "{{ ticket_pretty_name }}".': Vous ne pouvez commander qu'un seul billet early bird "{{ ticket_pretty_name }}"
+'This value is not a valid captcha.': 'Le captcha est invalide.'
