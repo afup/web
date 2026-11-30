@@ -43,6 +43,12 @@ RewriteRule ^enquete$ "https://docs.google.com/forms/d/e/1FAIpQLSdtPRqp7AL73RhUS
 RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
+# Les URL /index.php et /index.php/… dupliquent tout le site : 301 vers l'URL sans front controller.
+# Le test porte sur la ligne de requête d'origine (THE_REQUEST) : les réécritures internes vers /index.php,
+# plus bas, ne sont pas concernées. Le chemin est repris tel que le client l'a encodé, la query string est conservée.
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s/index\.php(?:/+([^\s?]*))?(?:\?\S*)?\s [NC]
+RewriteRule ^index\.php(?:/|$) /%1 [R=301,L,NE,NC]
+
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [END]
 
