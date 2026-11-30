@@ -25,6 +25,17 @@ final class ListAction extends AbstractController
      */
     private const array SEARCH_PARAMETERS = ['q', 'fR', 'dFR', 'hFR', 'nR', 'tR', 'fE'];
 
+    /**
+     * Paramètres que seul l'ancien instantsearch v1 écrivait dans l'URL : leur présence signe une ancienne URL.
+     */
+    private const array LEGACY_MARKERS = ['idx', 'hPP'];
+
+    /**
+     * Paramètres d'une ancienne URL instantsearch sans équivalent sur la page d'un speaker ou d'une édition,
+     * qui liste tous ses talks : taille de page, index, version et page de résultats.
+     */
+    private const array LEGACY_IGNORED_PARAMETERS = ['hPP', 'idx', 'is_v', 'p'];
+
     public function __construct(
         private readonly ViewRenderer $view,
         #[Autowire(env: 'ALGOLIA_APP_ID')]
@@ -83,7 +94,8 @@ final class ListAction extends AbstractController
     }
 
     /**
-     * L'ancienne URL d'un speaker, `/talks/?fR[speakers.label][0]=…` sans aucun autre paramètre,
+     * L'ancienne URL d'un speaker, `/talks/?fR[speakers.label][0]=…` sans aucun autre paramètre
+     * (hormis ceux d'une ancienne URL instantsearch),
      * redirige vers sa page. Une facette combinée à d'autres filtres reste une recherche.
      */
     private function redirectSpeakerFacet(Request $request): ?RedirectResponse
@@ -102,7 +114,8 @@ final class ListAction extends AbstractController
     }
 
     /**
-     * L'ancienne URL d'une édition, `/talks/?fR[event.title][0]=…` sans aucun autre paramètre,
+     * L'ancienne URL d'une édition, `/talks/?fR[event.title][0]=…` sans aucun autre paramètre
+     * (hormis ceux d'une ancienne URL instantsearch),
      * redirige vers sa page si elle a des talks publiés. Une facette combinée à d'autres filtres reste une recherche.
      */
     private function redirectEventFacet(Request $request): ?RedirectResponse
@@ -139,17 +152,41 @@ final class ListAction extends AbstractController
     }
 
     /**
-     * La valeur de la facette quand la requête n'a aucun autre paramètre que `fR[$facet][0]`.
+     * La valeur de la facette quand la requête n'a aucun autre paramètre que `fR[$facet][0]`,
+     * une fois écartés ceux d'une ancienne URL instantsearch.
      */
     private function getSingleFacet(Request $request, string $facet): ?string
     {
-        $values = $request->query->all('fR')[$facet] ?? null;
+        $query = $this->normalizeLegacyQuery($request);
+        $refinements = $query['fR'] ?? null;
+        $values = is_array($refinements) ? $refinements[$facet] ?? null : null;
         $value = is_array($values) ? $values[0] ?? null : null;
 
-        if (!is_string($value) || $request->query->all() !== ['fR' => [$facet => [$value]]]) {
+        if (!is_string($value) || $query !== ['fR' => [$facet => [$value]]]) {
             return null;
         }
 
         return $value;
+    }
+
+    /**
+     * La query string sans les paramètres qu'instantsearch v1 (urlSync) ajoutait à chaque URL :
+     * `/talks/?q=&hPP=7&idx=afup_talks&p=0&fR[…][0]=…` désigne la même facette que `/talks/?fR[…][0]=…`.
+     * Sans `idx` ni `hPP`, l'URL n'est pas une ancienne URL instantsearch : elle est rendue telle quelle.
+     *
+     * @return array<string, mixed>
+     */
+    private function normalizeLegacyQuery(Request $request): array
+    {
+        $query = $request->query->all();
+        if ([] === array_intersect_key($query, array_flip(self::LEGACY_MARKERS))) {
+            return $query;
+        }
+
+        if ('' === ($query['q'] ?? '')) {
+            unset($query['q']);
+        }
+
+        return array_diff_key($query, array_flip(self::LEGACY_IGNORED_PARAMETERS));
     }
 }
