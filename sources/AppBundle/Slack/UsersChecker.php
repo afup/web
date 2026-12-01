@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AppBundle\Slack;
 
 use AppBundle\Association\Model\Repository\UserRepository;
+use AppBundle\Slack\Enum\MemberCheckReason;
 use CCMBenchmark\Ting\Query\QueryException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 
@@ -18,7 +19,11 @@ class UsersChecker
     ) {}
 
     /**
-     * Retourne la liste des utilisateurs devant être supprimé du slack membre
+     * Retourne la liste des utilisateurs devant être supprimé du slack membre,
+     * avec la raison de leur présence dans la liste (reason).
+     *
+     * @return list<array{slack_username: mixed, slack_realname: mixed, slack_email: string, user_found: bool, afup_last_subscription: ?\DateTimeImmutable, afup_user_id: mixed, reason: MemberCheckReason}>
+     *
      * @throws QueryException
      * @throws \RuntimeException si l'API Slack ne peut pas être interrogée
      */
@@ -57,6 +62,7 @@ class UsersChecker
                     $lastSubscription = $userDb->getLastSubscription();
 
                     if (null === $lastSubscription) {
+                        $userInfo['reason'] = MemberCheckReason::NoSubscription;
                         $result[] = $userInfo;
                     } else {
                         //Issue 1133 : on n'ajoute que les utilisateurs dont la date de fin de souscription est dépassée de 15 jours.
@@ -66,11 +72,13 @@ class UsersChecker
 
                         if ($dateAlarm < $today) {
                             //Utilisateur inactif ou sans souscription : a supprimer
+                            $userInfo['reason'] = MemberCheckReason::Expired;
                             $result[] = $userInfo;
                         }
                     }
                 } catch (UserNotFoundException) {
                     //User Not found ! A supprimer de slack !
+                    $userInfo['reason'] = MemberCheckReason::NotFound;
                     $result[] = $userInfo;
                 }
             }

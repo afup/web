@@ -6518,12 +6518,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Slack\\\\UsersChecker\\:\\:checkUsersValidity\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Slack/UsersChecker.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to string\\.$#',
 	'identifier' => 'cast.string',
 	'count' => 1,

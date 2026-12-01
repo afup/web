@@ -64,4 +64,37 @@ final class SlackNotifierTest extends TestCase
             $mockResponse->getRequestOptions()['body'],
         );
     }
+
+    public function testSendMessageWithBlocks(): void
+    {
+        $mockResponse = new MockResponse();
+        $client = new MockHttpClient([$mockResponse]);
+
+        $notifier = new SlackNotifier(
+            'http://fake-slack-endpoint',
+            new MessageFactory(new Translator('fr'), $this->createStub(UrlGeneratorInterface::class)),
+            SerializerBuilder::create()->build(),
+            $client,
+        );
+
+        $message = new Message();
+        $message->setChannel('m1');
+        $message->addBlock([
+            'type' => 'actions',
+            'elements' => [
+                ['type' => 'button', 'text' => ['type' => 'plain_text', 'text' => 'b1'], 'url' => 'u1', 'action_id' => 'a1'],
+            ],
+        ]);
+
+        $notifier->sendMessage($message);
+
+        $body = $mockResponse->getRequestOptions()['body'];
+        self::assertIsString($body);
+        parse_str($body, $parsed);
+
+        self::assertSame(
+            '{"channel":"m1","attachments":[],"blocks":[{"type":"actions","elements":[{"type":"button","text":{"type":"plain_text","text":"b1"},"url":"u1","action_id":"a1"}]}]}',
+            $parsed['payload'],
+        );
+    }
 }
