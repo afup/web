@@ -44,7 +44,8 @@ Feature: Site Public - Sitemaps
   @reloadDbWithTestData
   Scenario: On accède sitemap members
     Given I am on "/sitemap.members.xml"
-    And the response should contain "<loc>https://apachephptest:80/profile/company/1-mycorp</loc>"
+    And the response should contain "<loc>https://apachephptest:80/profile/company/2-helios-aerospace</loc>"
+    And the response should not contain "1-mycorp"
 
   @reloadDbWithTestData
   Scenario: On accède sitemap default
@@ -74,7 +75,7 @@ Feature: Site Public - Sitemaps
     And I should see "Le site" in the "section#pages h2" element
     And I should see "Adhérer à l'AFUP" in the "section#adherer h2" element
     And I should see "Association" in the "section#association h2" element
-    And the response should contain "href=\"/profile/company/1-mycorp\""
+    And the response should contain "href=\"/profile/company/2-helios-aerospace\""
     And the response should contain "href=\"/news/1-les-videos-du-forum-2018-en-ligne\""
 
   @reloadDbWithTestData

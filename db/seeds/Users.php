@@ -46,6 +46,7 @@ class Users extends AbstractSeed
                 'prenom' => 'Dev',
                 'email' => 'dev.ayesa@helios-aerospace.com',
                 'raison_sociale' => 'Helios Aerospace',
+                'logo_url' => '2.png',
                 'siret' => '789456123',
                 'adresse' => '8, main road',
                 'code_postal' => '77201',

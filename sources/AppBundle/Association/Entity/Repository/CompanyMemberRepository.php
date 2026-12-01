@@ -30,6 +30,7 @@ final class CompanyMemberRepository extends EntityRepository
     {
         $rows = $this->createQueryBuilderWithLastSubscription()
             ->where('c.publicProfileEnabled = :enabled')
+            ->andWhere("c.logoUrl IS NOT NULL AND c.logoUrl <> ''")
             ->setParameter('enabled', true)
             ->getQuery()
             ->getResult();

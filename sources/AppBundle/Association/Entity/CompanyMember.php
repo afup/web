@@ -126,7 +126,32 @@ class CompanyMember
 
     public function hasLogoUrl(): bool
     {
-        return null !== $this->logoUrl;
+        return null !== $this->logoUrl && '' !== $this->logoUrl;
+    }
+
+    /**
+     * Informations à renseigner pour que l'entreprise apparaisse correctement dans l'annuaire
+     * des entreprises adhérentes (vide si le profil public est complet).
+     *
+     * @return list<string>
+     */
+    public function getMissingPublicProfileInformation(): array
+    {
+        $missing = [];
+
+        if (!$this->hasLogoUrl()) {
+            $missing[] = 'le logo';
+        }
+
+        if (null === $this->description || trim($this->description) === '') {
+            $missing[] = 'la description';
+        }
+
+        if (true !== $this->publicProfileEnabled) {
+            $missing[] = "l'activation de la page publique";
+        }
+
+        return $missing;
     }
 
     public function getCleanedTwitterHandle(): ?string

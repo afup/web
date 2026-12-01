@@ -6,8 +6,10 @@ Feature: Site Public - Membres
     Given I am on the homepage
     When I follow "Membres"
     Then I should see "Entreprises adhérentes"
-    And I should see "MyCorp"
-    When I follow "MyCorp"
-    Then I should see "MyCorp"
+    And I should see "Helios Aerospace"
+    # Sans logo, l'entreprise n'apparaît pas dans l'annuaire
+    And I should not see "MyCorp"
+    When I follow "Helios Aerospace"
+    Then I should see "Helios Aerospace"
     Then I should see "L'entreprise"
-    Then I should see "MyCorp n'a pas renseigné d'antenne à proximité."
+    Then I should see "Helios Aerospace n'a pas renseigné d'antenne à proximité."
