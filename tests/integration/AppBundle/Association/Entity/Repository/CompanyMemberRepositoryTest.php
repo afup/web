@@ -111,6 +111,12 @@ final class CompanyMemberRepositoryTest extends IntegrationTestCase
 
         $this->createCompany('Sans cotisation', publicProfile: true);
 
+        $withoutLogo = $this->createCompany('Sans logo', publicProfile: true, logoUrl: null);
+        $this->createMembershipFee(MemberType::MemberCompany, $withoutLogo->id, new \DateTime('+1 month'));
+
+        $emptyLogo = $this->createCompany('Logo vide', publicProfile: true, logoUrl: '');
+        $this->createMembershipFee(MemberType::MemberCompany, $emptyLogo->id, new \DateTime('+1 month'));
+
         $companies = $this->repository->findDisplayableCompanies();
 
         self::assertSame(['À jour'], array_map(static fn(CompanyMember $c): string => $c->companyName, $companies));
@@ -231,6 +237,7 @@ final class CompanyMemberRepositoryTest extends IntegrationTestCase
         PersonneMoraleEtat $status = PersonneMoraleEtat::Active,
         bool $publicProfile = false,
         ?string $email = null,
+        ?string $logoUrl = 'logo.png',
     ): CompanyMember {
         static $counter = 0;
         $counter++;
@@ -248,6 +255,7 @@ final class CompanyMemberRepositoryTest extends IntegrationTestCase
         $company->status = $status;
         $company->maxMembers = 3;
         $company->publicProfileEnabled = $publicProfile;
+        $company->logoUrl = $logoUrl;
         $this->repository->save($company);
 
         return $company;
