@@ -10,6 +10,8 @@ Feature: Event pages - CFP
     And I should see "Vous n'avez pas encore rempli votre profil conférencier."
     When I follow "Mon profil conférencier"
     Then I should see "Photo de profil"
+    And I should see "Rédigez votre biographie à la troisième personne"
+    And I should see "Choisissez une photo de type portrait"
     Then The "speaker[genre]" field should only contain the follow values '["Ne se prononce pas", "Femme", "Homme", "Non-binaire"]'
     When I fill in "speaker[firstname]" with "Mon prénom"
     And I fill in "speaker[lastname]" with "Mon prénom"

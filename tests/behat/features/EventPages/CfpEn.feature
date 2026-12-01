@@ -10,6 +10,8 @@ Feature: Event pages - CFP - en anglais
     And I should see "Your speaker profile is empty."
     When I follow "My speaker profile"
     Then I should see "Profile picture"
+    And I should see "Write your biography in the third person"
+    And I should see "Choose a portrait-style photo"
     Then The "speaker[genre]" field should only contain the follow values '["Prefer not to say", "Woman", "Man", "Nonbinary"]'
     When I fill in "speaker[firstname]" with "Mon prénom"
     And I fill in "speaker[lastname]" with "Mon nom de famille"
