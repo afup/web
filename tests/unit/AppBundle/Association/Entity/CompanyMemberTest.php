@@ -101,4 +101,21 @@ class CompanyMemberTest extends TestCase
 
         self::assertSame([1 => $invitation], $companyMember->getValidInvitations());
     }
+
+    public function testMissingPublicProfileInformation(): void
+    {
+        $companyMember = new CompanyMember();
+        $companyMember->description = '   ';
+
+        self::assertSame(
+            ['le logo', 'la description', "l'activation de la page publique"],
+            $companyMember->getMissingPublicProfileInformation(),
+        );
+
+        $companyMember->logoUrl = '1.png';
+        $companyMember->description = 'Une entreprise PHP';
+        $companyMember->publicProfileEnabled = true;
+
+        self::assertSame([], $companyMember->getMissingPublicProfileInformation());
+    }
 }

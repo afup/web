@@ -8,6 +8,7 @@ use AppBundle\Antennes\Entity\Repository\AntenneRepository;
 use AppBundle\AssembleeGenerale\Entity\Repository\AssembleeGeneraleRepository;
 use AppBundle\AssembleeGenerale\Entity\Repository\QuestionRepository;
 use AppBundle\Association\Form\NearestOfficeType;
+use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
 use AppBundle\Association\UserMembership\BadgesComputer;
 use AppBundle\Association\UserMembership\UserService;
 use AppBundle\AssembleeGenerale\Entity\Repository\PresenceRepository;
@@ -32,6 +33,7 @@ final class IndexAction extends AbstractController
         private readonly NewsletterInscriptionRepository $newsletterInscriptionRepository,
         private readonly Authentication $authentication,
         private readonly AntenneRepository $antenneRepository,
+        private readonly CompanyMemberRepository $companyMemberRepository,
     ) {}
 
     public function __invoke(): Response
@@ -67,8 +69,18 @@ final class IndexAction extends AbstractController
             ])->createView();
         }
 
+        // Seules les entreprises à jour de cotisation apparaissent dans l'annuaire.
+        $companyPublicProfileMissing = [];
+        if ($this->isGranted('ROLE_COMPANY_MANAGER') && $user->getCompanyId()) {
+            $companyMember = $this->companyMemberRepository->findWithLastSubscription((int) $user->getCompanyId());
+            if (null !== $companyMember && $companyMember->hasUpToDateMembershipFee()) {
+                $companyPublicProfileMissing = $companyMember->getMissingPublicProfileInformation();
+            }
+        }
+
         return $this->view->render('site/member/index.html.twig', [
             'nearest_office_form' => $nearestOfficeForm,
+            'company_public_profile_missing' => $companyPublicProfileMissing,
             'badges' => $this->badgesComputer->getBadges($user),
             'user' => $user,
             'has_member_subscribed_to_techletter' => $this->newsletterInscriptionRepository->hasUserSubscribed($user),

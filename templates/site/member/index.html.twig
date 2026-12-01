@@ -22,6 +22,15 @@
             </twig:Alert>
         {% endif %}
 
+        {% if company_public_profile_missing %}
+            <twig:Alert type="warning" class="flex flex-col gap-3">
+                <p class="font-semibold">Le profil public de votre entreprise est incomplet.</p>
+                <p class="text-sm">Pour que votre entreprise soit bien visible dans l’annuaire des entreprises adhérentes, il manque : {{ company_public_profile_missing|join(', ', ' et ') }}.</p>
+                <twig:Button as="a" variant="primary" class="flex self-start"
+                             href="{{ path('member_company_public_profile') }}">Compléter le profil public</twig:Button>
+            </twig:Alert>
+        {% endif %}
+
         {% if display_link_to_general_meeting_vote %}
             <twig:Button as="a" variant="primary" class="flex self-start px-8 py-3 text-xl"
                          href="{{ path('member_general_meeting') }}">Voter lors de l'assemblée générale</twig:Button>
