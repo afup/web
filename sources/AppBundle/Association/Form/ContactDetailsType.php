@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace AppBundle\Association\Form;
 
 use Afup\Site\Utils\Pays;
-use AppBundle\Antennes\Entity\Repository\AntenneRepository;
 use AppBundle\Association\Model\User;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -23,10 +22,7 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 
 class ContactDetailsType extends AbstractType
 {
-    public function __construct(
-        private readonly Pays $countryService,
-        private readonly AntenneRepository $antenneRepository,
-    ) {}
+    public function __construct(private readonly Pays $countryService) {}
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -70,8 +66,8 @@ class ContactDetailsType extends AbstractType
                     new Length(max: 20),
                 ],
             ])
-            ->add('nearest_office', ChoiceType::class, [
-                'choices' => $this->getOfficesList(),
+            ->add('nearest_office', NearestOfficeChoiceType::class, [
+                'required' => false,
             ])
             ->add('username', TextType::class, [
                 'attr' => [
@@ -99,18 +95,6 @@ class ContactDetailsType extends AbstractType
         $resolver->setDefaults([
             'data_class' => User::class,
         ]);
-    }
-
-    /**
-     * @return mixed[]
-     */
-    private function getOfficesList(): array
-    {
-        $offices = ['' => '-Aucune-'];
-        foreach ($this->antenneRepository->getAllSortedByLabels() as $antenne) {
-            $offices[$antenne->libelle] = $antenne->code;
-        }
-        return $offices;
     }
 
     /**

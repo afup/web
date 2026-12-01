@@ -209,8 +209,7 @@ class User implements NotifyPropertyInterface, NotifiableInterface, UserInterfac
     {
         $code = $this->getNearestOffice();
 
-        // FIXME corriger ça dans le formulaire
-        return null !== $code && '-Aucune-' !== $code && trim($code) !== '';
+        return null !== $code && trim($code) !== '';
     }
 
     public function getNearestOfficeLabel(AntenneRepository $antenneRepository): ?string
