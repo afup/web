@@ -2,6 +2,8 @@ Feature: Espace membre > Personne morale > Avertissement profil public incomplet
 
   @reloadDbWithTestData
   Scenario: Le manager d'une entreprise sans logo est averti jusqu'à ce qu'il complète le profil
+    Given I am on "/profile/company"
+    Then I should not see "MyCorp"
     Given I am logged-in with the user "edmonddupont" and the password "edmonddupont"
     And I follow "Espace membre"
     Then I should see "Le profil public de votre entreprise est incomplet."
@@ -13,12 +15,14 @@ Feature: Espace membre > Personne morale > Avertissement profil public incomplet
     Then I should see "Modifications enregistrées"
     When I follow "Espace membre"
     Then I should not see "Le profil public de votre entreprise est incomplet."
+    When I am on "/profile/company"
+    Then I should see "MyCorp"
 
   @reloadDbWithTestData
-  Scenario: Toutes les informations manquantes sont listées
+  Scenario: Les autres informations manquantes sont listées
     Given I am logged-in with the user "dayesa" and the password "dayesa"
     And I follow "Espace membre"
-    Then I should see "il manque : le logo et la description."
+    Then I should see "il manque : la description."
 
   @reloadDbWithTestData
   Scenario: Un membre rattaché non manager n'est pas averti

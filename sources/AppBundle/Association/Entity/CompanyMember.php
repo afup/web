@@ -126,7 +126,7 @@ class CompanyMember
 
     public function hasLogoUrl(): bool
     {
-        return null !== $this->logoUrl;
+        return null !== $this->logoUrl && '' !== $this->logoUrl;
     }
 
     /**
