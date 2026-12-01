@@ -53,7 +53,7 @@ class SpeakerType extends AbstractType
             ->add('company', TextType::class, ['required' => false])
             ->add('locality', TextType::class, ['required' => false, 'help' => 'Indiquer votre ville nous permet de mieux anticiper les déplacements'])
             ->add('phone_number', TextType::class, ['required' => false, 'property_path' => 'phoneNumber', 'label' => 'Phone', 'help' => 'Utilisé uniquement pour vous contacter avant et durant de l\'évènement.'])
-            ->add('biography', TextareaType::class)
+            ->add('biography', TextareaType::class, ['help' => 'cfp_speaker_biography_help'])
             ->add('twitter', TextType::class, ['required' => false])
             ->add('mastodon', UrlType::class, ['required' => false, 'help' => 'Exemple https://mastodon.online/@afup', 'default_protocol' => 'https'])
             ->add('linkedin', UrlType::class, ['required' => false, 'help' => 'Exemple https://www.linkedin.com/in/votrepseudo', 'default_protocol' => 'https'])
@@ -86,7 +86,7 @@ class SpeakerType extends AbstractType
         }
 
         $builder
-            ->add('photoFile', FileType::class, ['label' => 'Photo de profil', 'data_class' => null, 'required' => $options[self::OPT_PHOTO_REQUIRED]])
+            ->add('photoFile', FileType::class, ['label' => 'Photo de profil', 'help' => 'cfp_speaker_photo_help', 'data_class' => null, 'required' => $options[self::OPT_PHOTO_REQUIRED]])
             ->add('save', SubmitType::class, ['label' => 'Sauvegarder'])
         ;
 
