@@ -15,6 +15,8 @@ use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -105,6 +107,25 @@ class PurchaseType extends AbstractType
                 'mapped' => false,
             ])
         ;
+
+        $builder->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event): void {
+            $data = $event->getData();
+            if (!is_array($data) || !is_array($data['tickets'] ?? null)) {
+                return;
+            }
+
+            $nbPersonnes = filter_var($data['nbPersonnes'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($nbPersonnes === false) {
+                return;
+            }
+
+            $data['tickets'] = array_filter(
+                $data['tickets'],
+                static fn($index): bool => (int) $index < $nbPersonnes,
+                ARRAY_FILTER_USE_KEY,
+            );
+            $event->setData($data);
+        });
     }
 
     public function configureOptions(OptionsResolver $resolver): void
