@@ -33,6 +33,9 @@ class InvoiceRepository extends Repository implements MetadataInitializer
          */
         $tickets = $invoice->getTickets();
 
+        $status = $invoice->getPaymentType() === Ticket::PAYMENT_BANKWIRE ? Ticket::STATUS_WAITING : Ticket::STATUS_CREATED;
+        $invoice->setStatus($status);
+
         try {
             $this->startTransaction();
             $this->unitOfWork->pushSave($invoice);
@@ -46,7 +49,7 @@ class InvoiceRepository extends Repository implements MetadataInitializer
                     ->setReference($invoice->getReference())
                     ->setDate(new \DateTime())
                     ->setAmount($ticket->getTicketEventType()->price ?? 0.0)
-                    ->setStatus(Ticket::STATUS_CREATED)
+                    ->setStatus($status)
                     ->setInvoiceStatus(Ticket::INVOICE_TODO)
                     ->setForumId($invoice->getForumId())
                     ->setComments('<tag>' . implode(';', $ticket->getTags()) . '</tag>')
@@ -118,7 +121,7 @@ class InvoiceRepository extends Repository implements MetadataInitializer
             ->innerJoin('afup_inscription_forum as inscriptions', 'ON inscriptions.reference = invoices.reference')
             ->where('invoices.id_forum = :event_id')
             ->where('invoices.type_reglement = :paymentType')
-            ->where('invoices.etat = :state')
+            ->where('invoices.etat IN (' . Ticket::STATUS_CREATED . ', ' . Ticket::STATUS_WAITING . ')')
             ->orderBy(['invoices.reference'])
         ;
 
@@ -131,7 +134,6 @@ class InvoiceRepository extends Repository implements MetadataInitializer
             ->setParams([
                 'event_id' => $event->getId(),
                 'paymentType' => Ticket::PAYMENT_BANKWIRE,
-                'state' => Ticket::STATUS_CREATED,
             ])
             ->query($this->getCollection($hydrator))
         ;
