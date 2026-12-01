@@ -73,6 +73,15 @@ Feature: Event pages - Ticketing
     And I should see "Nous avons bien reçu votre inscription et nous vous en remercions !"
     And I should see "Pour les paiements par virement, merci d'envoyer le virement d'un montant de 250€ aux coordonnées suivantes :"
     And I should see "Pensez à indiquer dans le libellé du virement la référence suivante:"
+    # La commande est en attente de règlement et apparaît dans les virements à recevoir
+    Given I am logged in as admin and on the Administration
+    And I follow "Inscriptions"
+    When I fill in "filter" with "Nom personne 1"
+    And I press "Filtrer"
+    Then I should see "Nom personne 1 Prénom personne 1"
+    And I should see "Attente règlement"
+    When I follow "Virements en attente"
+    Then I should see "Prénom personne 1 Nom personne 1"
 
   @reloadDbWithTestData
   Scenario: Achat de billet tarif membre
