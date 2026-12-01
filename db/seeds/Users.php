@@ -60,7 +60,10 @@ class Users extends AbstractSeed
 
         $table = $this->table('afup_personnes_morales');
 
+        // Table référencée par une clé étrangère (afup_sponsoring_annuel) : MySQL refuse sinon le TRUNCATE.
+        $table->getAdapter()->execute('SET FOREIGN_KEY_CHECKS=0;');
         $table->truncate();
+        $table->getAdapter()->execute('SET FOREIGN_KEY_CHECKS=1;');
 
         $table
             ->insert($data)

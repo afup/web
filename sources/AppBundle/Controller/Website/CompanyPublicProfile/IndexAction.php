@@ -6,6 +6,7 @@ namespace AppBundle\Controller\Website\CompanyPublicProfile;
 
 use AppBundle\Antennes\Entity\Antenne;
 use AppBundle\Antennes\Entity\Repository\AntenneRepository;
+use AppBundle\Association\CompanyMembership\AnnuaireEntreprisesLoader;
 use AppBundle\Association\Entity\CompanyMember;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
 use AppBundle\Association\UserMembership\BadgesComputer;
@@ -19,6 +20,7 @@ final class IndexAction extends CompanyPublicProfileController
         private readonly ViewRenderer $view,
         private readonly BadgesComputer $badgesComputer,
         private readonly AntenneRepository $antenneRepository,
+        private readonly AnnuaireEntreprisesLoader $annuaireEntreprisesLoader,
     ) {
         parent::__construct($companyMemberRepository);
     }
@@ -29,6 +31,7 @@ final class IndexAction extends CompanyPublicProfileController
 
         return $this->view->render('site/company_public_profile.html.twig', [
             'company_member' => $companyMember,
+            'niveau_sponsoring' => $this->annuaireEntreprisesLoader->getNiveauSponsoringEnCours($companyMember),
             'antennes' => $this->getRelatedAfupAntennes($companyMember),
             'badges' => $this->badgesComputer->getCompanyBadges($companyMember),
         ]);

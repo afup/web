@@ -11,6 +11,10 @@
             <i class="money bill icon"></i>
             Voir les cotisations
         </a>
+        <a href="{{ path('admin_members_sponsoring_annuel_list', {entrepriseId: company.id}) }}" class="item">
+            <i class="star icon"></i>
+            Voir les parrainages
+        </a>
     </div>
     {% include 'admin/members/company/form.html.twig' %}
 

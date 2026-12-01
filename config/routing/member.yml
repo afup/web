@@ -63,3 +63,7 @@ member_company_members:
 member_company_public_profile:
   path: /company/public_profile
   defaults: { _controller: AppBundle\Controller\Website\Member\CompanyPublicProfileAction }
+
+member_sponsoring_annuel:
+  path: /company/sponsoring
+  defaults: { _controller: AppBundle\Controller\Website\Member\SponsoringAnnuelAction }

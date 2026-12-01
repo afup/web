@@ -1,0 +1,21 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% form_theme form 'form_theme_admin.html.twig' %}
+
+{% block content %}
+    <h2>{{ title }} de {{ entreprise.companyName }}</h2>
+
+    {{ form_start(form) }}
+    <div class="ui segment">
+        <div class="ui form">
+            {{ form_row(form.niveau) }}
+            {{ form_row(form.dateDebut) }}
+            {{ form_row(form.dateFin) }}
+        </div>
+    </div>
+    <div class="ui segment">
+        <input type="submit" value="{{ submitLabel }}" class="ui primary button">
+        <a href="{{ path('admin_members_sponsoring_annuel_list', {entrepriseId: entreprise.id}) }}" class="ui button">Annuler</a>
+    </div>
+    {{ form_end(form) }}
+{% endblock %}

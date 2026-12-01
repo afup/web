@@ -62,3 +62,28 @@ admin_members_badges_index:
 admin_members_badges_new:
   path: /badges/new
   defaults: {_controller: AppBundle\Controller\Admin\Members\BadgeNewAction}
+
+admin_members_sponsoring_annuel_list:
+  path: /companies/{entrepriseId}/sponsorings
+  defaults: {_controller: AppBundle\Controller\Admin\Members\SponsoringAnnuel\ListAction}
+  requirements: {entrepriseId: \d+}
+
+admin_members_sponsoring_annuel_add:
+  path: /companies/{entrepriseId}/sponsorings/add
+  defaults: {_controller: AppBundle\Controller\Admin\Members\SponsoringAnnuel\AddAction}
+  requirements: {entrepriseId: \d+}
+
+admin_members_sponsoring_annuel_edit:
+  path: /companies/{entrepriseId}/sponsorings/{sponsoringId}/edit
+  defaults: {_controller: AppBundle\Controller\Admin\Members\SponsoringAnnuel\EditAction}
+  requirements: {entrepriseId: \d+, sponsoringId: \d+}
+
+admin_members_sponsoring_annuel_avantages:
+  path: /companies/{entrepriseId}/sponsorings/{sponsoringId}/avantages
+  defaults: {_controller: AppBundle\Controller\Admin\Members\SponsoringAnnuel\AvantagesAction}
+  requirements: {entrepriseId: \d+, sponsoringId: \d+}
+
+admin_members_sponsoring_annuel_delete:
+  path: /companies/{entrepriseId}/sponsorings/{sponsoringId}/delete/{token}
+  defaults: {_controller: AppBundle\Controller\Admin\Members\SponsoringAnnuel\DeleteAction}
+  requirements: {entrepriseId: \d+, sponsoringId: \d+}
