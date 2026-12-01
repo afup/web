@@ -205,13 +205,19 @@ class User implements NotifyPropertyInterface, NotifiableInterface, UserInterfac
         return $this;
     }
 
+    public function hasNearestOffice(): bool
+    {
+        $code = $this->getNearestOffice();
+
+        return null !== $code && trim($code) !== '';
+    }
+
     public function getNearestOfficeLabel(AntenneRepository $antenneRepository): ?string
     {
         $code = $this->getNearestOffice();
 
-        // FIXME corriger ça dans le formulaire
-        if (null === $code || '-Aucune-' === $code || trim($code) === '') {
-            return  null;
+        if (null === $code || !$this->hasNearestOffice()) {
+            return null;
         }
 
         return $antenneRepository->findByCode($code)->libelle;

@@ -2,6 +2,11 @@ member_index:
   path: /
   defaults: { _controller: AppBundle\Controller\Website\Member\IndexAction }
 
+member_nearest_office:
+  path: /nearest-office
+  defaults: { _controller: AppBundle\Controller\Website\Member\NearestOfficeAction }
+  methods: [ "POST" ]
+
 member_contact:
   path: /contact
   defaults: { _controller: AppBundle\Controller\Website\Membership\ContactDetailsAction }

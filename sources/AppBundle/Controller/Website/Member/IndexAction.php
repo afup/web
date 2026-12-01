@@ -7,6 +7,7 @@ namespace AppBundle\Controller\Website\Member;
 use AppBundle\Antennes\Entity\Repository\AntenneRepository;
 use AppBundle\AssembleeGenerale\Entity\Repository\AssembleeGeneraleRepository;
 use AppBundle\AssembleeGenerale\Entity\Repository\QuestionRepository;
+use AppBundle\Association\Form\NearestOfficeType;
 use AppBundle\Association\UserMembership\BadgesComputer;
 use AppBundle\Association\UserMembership\UserService;
 use AppBundle\AssembleeGenerale\Entity\Repository\PresenceRepository;
@@ -59,7 +60,15 @@ final class IndexAction extends AbstractController
             $displayLinkToGeneralMeetingVote = true;
         }
 
+        $nearestOfficeForm = null;
+        if (!$user->hasNearestOffice()) {
+            $nearestOfficeForm = $this->createForm(NearestOfficeType::class, $user, [
+                'action' => $this->generateUrl('member_nearest_office'),
+            ])->createView();
+        }
+
         return $this->view->render('site/member/index.html.twig', [
+            'nearest_office_form' => $nearestOfficeForm,
             'badges' => $this->badgesComputer->getBadges($user),
             'user' => $user,
             'has_member_subscribed_to_techletter' => $this->newsletterInscriptionRepository->hasUserSubscribed($user),
