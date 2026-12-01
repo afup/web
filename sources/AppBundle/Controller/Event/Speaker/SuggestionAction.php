@@ -11,6 +11,7 @@ use AppBundle\Event\Form\SpeakerSuggestionType;
 use AppBundle\Event\Model\Event;
 use AppBundle\Event\Entity\Repository\SpeakerSuggestionRepository;
 use AppBundle\Event\Entity\SpeakerSuggestion;
+use AppBundle\Security\Authentication;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -22,6 +23,7 @@ final class SuggestionAction extends AbstractController
         private readonly Mailer $mailer,
         private readonly EventActionHelper $eventActionHelper,
         private readonly SpeakerSuggestionRepository $speakerSuggestionRepository,
+        private readonly Authentication $authentication,
     ) {}
 
     public function __invoke(Request $request, string $eventSlug): Response
@@ -34,7 +36,7 @@ final class SuggestionAction extends AbstractController
             ]);
         }
 
-        $form = $this->createForm(SpeakerSuggestionType::class);
+        $form = $this->createForm(SpeakerSuggestionType::class, $this->suggesterData());
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -58,6 +60,25 @@ final class SuggestionAction extends AbstractController
                 'event' => $event,
             ],
         );
+    }
+
+    /**
+     * Préremplit l'email et le nom de la personne qui suggère quand elle est connectée avec son compte AFUP.
+     *
+     * @return array{suggester_email?: string, suggester_name?: string}
+     */
+    private function suggesterData(): array
+    {
+        $user = $this->authentication->getAfupUserOrNull();
+
+        if ($user === null) {
+            return [];
+        }
+
+        return [
+            'suggester_email' => $user->getEmail(),
+            'suggester_name' => $user->getLabel(),
+        ];
     }
 
     private function createSpeakerSuggestion(Event $event, array $data): SpeakerSuggestion
