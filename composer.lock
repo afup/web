@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9c7dbbcc4cab4891f5a7f23948da7f90",
+    "content-hash": "1cd45f5eab20d6e35787c51f187042f5",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -4404,6 +4404,19 @@
             },
             "require": {
                 "npm-asset/types--offscreencanvas": ">=2019.6.4,<2020.0.0"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/sass-embedded-linux-arm64",
+            "version": "1.108.2",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/sass-embedded-linux-arm64/-/sass-embedded-linux-arm64-1.108.2.tgz",
+                "shasum": "926e66ee37fd135f43bd0c0463e19dc01f164e0c"
             },
             "type": "npm-asset",
             "license": [
