@@ -17,6 +17,20 @@ Feature: Espace membre, accueil
     Then I should see "Mes coordonnées"
 
   @reloadDbWithTestData
+  Scenario: Un avertissement permet de choisir son antenne tant qu'aucune n'est définie
+    Given I am logged in as admin
+    And I follow "Espace membre"
+    Then I should see "Vous n'avez pas encore indiqué votre antenne la plus proche."
+    When I press "Valider"
+    Then I should see "Veuillez choisir une antenne."
+    And I should see "Vous n'avez pas encore indiqué votre antenne la plus proche."
+    When I select "lyon" from "nearest_office[nearestOffice]"
+    And I press "Valider"
+    Then I should see "Votre antenne a été enregistrée !"
+    And I should see "Antenne la plus proche : Lyon"
+    And I should not see "Vous n'avez pas encore indiqué votre antenne la plus proche."
+
+  @reloadDbWithTestData
   Scenario: On arrive bien à définir changer ses coordonnées
     Given I am logged in as admin
     And I follow "Espace membre"

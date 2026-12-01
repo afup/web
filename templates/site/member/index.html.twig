@@ -8,6 +8,20 @@
 
         <h1 class="font-titre text-afup-800 text-2xl sm:text-4xl">Espace membre</h1>
 
+        {% if nearest_office_form %}
+            <twig:Alert type="warning" class="flex flex-col gap-3">
+                <p class="font-semibold">Vous n'avez pas encore indiqué votre antenne la plus proche.</p>
+                <p class="text-sm">Choisissez l’antenne AFUP la plus proche de chez vous : une information utile pour votre badge lors des événements de l’AFUP, mais aussi pour suivre les actualités de votre antenne locale !</p>
+                {{ form_start(nearest_office_form, {attr: {class: 'flex flex-col sm:flex-row sm:items-end gap-3'}}) }}
+                    <div class="flex flex-col gap-1">
+                        {{ form_label(nearest_office_form.nearestOffice, null, {label_attr: {class: 'text-sm font-semibold'}}) }}
+                        {{ form_widget(nearest_office_form.nearestOffice, {attr: {class: 'rounded border border-neutre-300 bg-white px-3 py-2 text-neutre-800'}}) }}
+                    </div>
+                    <twig:Button type="submit" variant="primary" class="flex self-start sm:self-auto">Valider</twig:Button>
+                {{ form_end(nearest_office_form) }}
+            </twig:Alert>
+        {% endif %}
+
         {% if display_link_to_general_meeting_vote %}
             <twig:Button as="a" variant="primary" class="flex self-start px-8 py-3 text-xl"
                          href="{{ path('member_general_meeting') }}">Voter lors de l'assemblée générale</twig:Button>
