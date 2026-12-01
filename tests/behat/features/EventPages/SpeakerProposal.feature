@@ -27,3 +27,17 @@ Parle très bien des sabres laser
 
 """
 
+  Scenario: Les informations du soumetteur sont préremplies quand on est connecté
+    Given I am logged-in with the user "paul" and the password "paul"
+    And I am on "/event/forum/speaker-suggestion"
+    Then the "speaker_suggestion[suggester_email]" field should contain "paul.personne@mycorp.fr"
+    And the "speaker_suggestion[suggester_name]" field should contain "Personne Paul"
+
+  Scenario: L'erreur sur le conférencier suggéré est affichée
+    Given I am on "/event/forum/speaker-suggestion"
+    When I fill in "speaker_suggestion[suggester_email]" with "mailspeaker@yahoo.fr"
+    And I fill in "speaker_suggestion[suggester_name]" with "Dark Vador"
+    And I fill in "speaker_suggestion[comment]" with "Parle très bien des sabres laser"
+    And I press "Suggérer"
+    Then I should not see "Merci pour votre suggestion"
+    And I should see "Cette valeur ne doit pas être vide."
