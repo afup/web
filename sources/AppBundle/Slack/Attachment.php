@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Slack;
 
-final class Attachment
+final class Attachment implements \JsonSerializable
 {
     private ?string $fallback = null;
     private ?string $pretext = null;
@@ -150,5 +150,27 @@ final class Attachment
     {
         $this->mrkdwnIn = $mrkdwnIn;
         return $this;
+    }
+
+    /**
+     * Pièce jointe du payload Slack : clés en snake_case, valeurs nulles omises.
+     *
+     * @return array<string, mixed>
+     */
+    public function jsonSerialize(): array
+    {
+        return array_filter([
+            'fallback' => $this->fallback,
+            'pretext' => $this->pretext,
+            'author_name' => $this->authorName,
+            'author_link' => $this->authorLink,
+            'author_icon' => $this->authorIcon,
+            'title' => $this->title,
+            'title_link' => $this->titleLink,
+            'text' => $this->text,
+            'color' => $this->color,
+            'fields' => $this->fields,
+            'mrkdwn_in' => $this->mrkdwnIn,
+        ], static fn(mixed $value): bool => $value !== null);
     }
 }

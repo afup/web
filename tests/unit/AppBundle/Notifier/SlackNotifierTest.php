@@ -9,7 +9,6 @@ use AppBundle\Slack\Attachment;
 use AppBundle\Slack\Field;
 use AppBundle\Slack\Message;
 use AppBundle\Slack\MessageFactory;
-use JMS\Serializer\SerializerBuilder;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -28,7 +27,6 @@ final class SlackNotifierTest extends TestCase
         $notifier = new SlackNotifier(
             'http://fake-slack-endpoint',
             $messageFactory,
-            SerializerBuilder::create()->build(),
             $client,
         );
 
@@ -73,7 +71,6 @@ final class SlackNotifierTest extends TestCase
         $notifier = new SlackNotifier(
             'http://fake-slack-endpoint',
             new MessageFactory(new Translator('fr'), $this->createStub(UrlGeneratorInterface::class)),
-            SerializerBuilder::create()->build(),
             $client,
         );
 

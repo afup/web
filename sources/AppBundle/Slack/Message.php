@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Slack;
 
-final class Message
+final class Message implements \JsonSerializable
 {
     private ?string $channel = null;
     private ?string $username = null;
@@ -94,5 +94,23 @@ final class Message
     {
         $this->blocks[] = $block;
         return $this;
+    }
+
+    /**
+     * Payload envoyé à Slack : clés en snake_case, valeurs nulles omises.
+     * Les blocs Block Kit partent tels quels, nulls imbriqués compris.
+     *
+     * @return array<string, mixed>
+     */
+    public function jsonSerialize(): array
+    {
+        return array_filter([
+            'channel' => $this->channel,
+            'username' => $this->username,
+            'text' => $this->text,
+            'icon_url' => $this->iconUrl,
+            'attachments' => $this->attachments,
+            'blocks' => $this->blocks,
+        ], static fn(mixed $value): bool => $value !== null);
     }
 }

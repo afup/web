@@ -9,7 +9,6 @@ use AppBundle\Event\Model\Event;
 use AppBundle\Event\Model\Talk;
 use AppBundle\Slack\Message;
 use AppBundle\Slack\MessageFactory;
-use JMS\Serializer\SerializerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -19,8 +18,6 @@ final readonly class SlackNotifier
         #[Autowire(env: 'SLACK_URL')]
         private string $postUrl,
         private MessageFactory $messageFactory,
-        #[Autowire('@jms_serializer.serializer')]
-        private SerializerInterface $serializer,
         private HttpClientInterface $httpClient,
     ) {}
 
@@ -38,7 +35,7 @@ final readonly class SlackNotifier
     {
         $this->httpClient->request('POST', $this->postUrl, [
             'body' => [
-                'payload' => $this->serializer->serialize($message, 'json'),
+                'payload' => json_encode($message, JSON_THROW_ON_ERROR),
             ],
         ]);
     }
