@@ -212,6 +212,17 @@ class CompanyMember
         return $this->lastSubscription > $now;
     }
 
+    /**
+     * Même règle que CompanyMemberRepository::findDisplayableCompanies() : profil activé, logo renseigné
+     * et cotisation à jour. Nécessite que lastSubscription soit renseigné (findWithLastSubscription()).
+     */
+    public function isPublicProfileDisplayable(?\DateTimeInterface $now = null): bool
+    {
+        return true === $this->publicProfileEnabled
+            && $this->hasLogoUrl()
+            && $this->hasUpToDateMembershipFee($now);
+    }
+
     public function getMembershipFee(int $default = SubscriptionManagement::AFUP_PERSONNE_MORALE_SEUIL): float
     {
         $max = max((int) $this->maxMembers, $default);

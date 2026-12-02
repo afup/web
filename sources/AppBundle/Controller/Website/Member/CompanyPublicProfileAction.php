@@ -25,7 +25,7 @@ final class CompanyPublicProfileAction extends AbstractController
 
     public function __invoke(Request $request): Response
     {
-        $companyMember = $this->companyMemberRepository->find($this->authentication->getAfupUser()->getCompanyId());
+        $companyMember = $this->companyMemberRepository->findWithLastSubscription($this->authentication->getAfupUser()->getCompanyId());
 
         if ($companyMember === null) {
             throw $this->createNotFoundException("Company member not found");
@@ -91,6 +91,7 @@ final class CompanyPublicProfileAction extends AbstractController
             [
                 'form' => $form->createView(),
                 'company_member' => $companyMember,
+                'public_profile_displayable' => $companyMember->isPublicProfileDisplayable(),
             ],
         );
     }

@@ -37,7 +37,7 @@ final class CompanyMemberRepository extends EntityRepository
 
         return array_values(array_filter(
             $this->hydrateLastSubscription($rows),
-            static fn(CompanyMember $companyMember): bool => $companyMember->hasUpToDateMembershipFee(),
+            static fn(CompanyMember $companyMember): bool => $companyMember->isPublicProfileDisplayable(),
         ));
     }
 

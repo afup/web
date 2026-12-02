@@ -18,8 +18,7 @@ abstract class CompanyPublicProfileController extends AbstractController
 
         if ($companyMember === null
             || $companyMember->getSlug() != $slug
-            || true !== $companyMember->publicProfileEnabled
-            || false === $companyMember->hasUpToDateMembershipFee()
+            || false === $companyMember->isPublicProfileDisplayable()
         ) {
             throw $this->createNotFoundException("Company member not found");
         }

@@ -50,6 +50,33 @@ class CompanyMemberTest extends TestCase
         self::assertFalse($companyMember->hasUpToDateMembershipFee($now));
     }
 
+    #[DataProvider('publicProfileDisplayability')]
+    public function testIsPublicProfileDisplayable(?bool $enabled, ?string $logoUrl, ?string $lastSubscription, bool $expected): void
+    {
+        $now = new \DateTimeImmutable('2026-06-15 12:00:00');
+        $companyMember = new CompanyMember();
+        $companyMember->publicProfileEnabled = $enabled;
+        $companyMember->logoUrl = $logoUrl;
+        $companyMember->lastSubscription = null !== $lastSubscription ? $now->modify($lastSubscription) : null;
+
+        self::assertSame($expected, $companyMember->isPublicProfileDisplayable($now));
+    }
+
+    /**
+     * @return array<string, array{?bool, ?string, ?string, bool}>
+     */
+    public static function publicProfileDisplayability(): array
+    {
+        return [
+            'complet' => [true, '1.png', '+1 day', true],
+            'logo null' => [true, null, '+1 day', false],
+            'logo vide' => [true, '', '+1 day', false],
+            'profil désactivé' => [false, '1.png', '+1 day', false],
+            'cotisation expirée' => [true, '1.png', '-1 day', false],
+            'sans cotisation' => [true, '1.png', null, false],
+        ];
+    }
+
     public function testFormattedRelatedAfupOffices(): void
     {
         $companyMember = new CompanyMember();
