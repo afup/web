@@ -17,6 +17,14 @@
     Options -MultiViews
 </IfModule>
 
+# Les fichiers publiés par AssetMapper (/dist/) portent un hash de leur contenu dans leur nom (app-fVmzwsY.js) :
+# une nouvelle version change d'URL, ils peuvent donc être mis en cache sans limite. Les fichiers sans hash
+# (manifest.json, importmap.json, entrypoint.*.json) ne sont pas concernés.
+# THE_REQUEST (ligne de requête d'origine) reste valable quand la requête est réécrite vers index.php.
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{THE_REQUEST} =~ m#^[A-Z]+ /dist/\S+-[\w-]{7}\.\w+[ ?]# && %{REQUEST_STATUS} == 200"
+</IfModule>
+
 RewriteEngine On
 
 RewriteRule ^super-apero$  "/association/super-apero" [L,R=302]
