@@ -2,8 +2,8 @@
 
 {% block javascript %}
     {{ parent() }}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@4.7.1/dist/event-calendar.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@4.7.1/dist/event-calendar.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('npm-asset/event-calendar--build/dist/event-calendar.min.css') }}">
+    <script defer src="{{ asset('npm-asset/event-calendar--build/dist/event-calendar.min.js') }}"></script>
 
     <script>
         window.onload = () => {

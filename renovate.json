@@ -54,6 +54,12 @@
             "matchManagers": [ "composer" ],
             "matchPackageNames": [ "npm-asset/jquery" ],
             "allowedVersions": "<4"
+        },
+        {
+            "description": "event-calendar 5.x change la mise en page et la gestion des fuseaux horaires (le planning relit les dates en UTC, cf. event/session/index.html.twig)",
+            "matchManagers": [ "composer" ],
+            "matchPackageNames": [ "npm-asset/event-calendar--build" ],
+            "allowedVersions": "<5"
         }
     ]
 }
