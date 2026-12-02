@@ -1,5 +1,7 @@
 {% extends 'admin/base_with_header.html.twig' %}
 
+{% block importmap %}{{ importmap(['admin', 'techletter']) }}{% endblock %}
+
 {% block content %}
     <h2>Veille de l'AFUP du {{ envoi.dateEnvoi|date("d/m/Y") }}</h2>
 
@@ -85,6 +87,5 @@
             w.techletter = {{ tech_letter|json_encode|raw }};
         })(window);
     </script>
-    {{ importmap('techletter') }}
 
 {% endblock %}
