@@ -11,5 +11,5 @@
 {% for item in items %}
     <twig:MainMenu:SubItem
         href="{{ path(item.route, item.params|default({})) }}"
-        :variant="current_route in item.matches|default([item.route]) ? 'active' : null">{{ item.label }}</twig:MainMenu:SubItem>
+        :variant="current_route in item.matches|default([item.route]) ? 'active' : 'default'">{{ item.label }}</twig:MainMenu:SubItem>
 {% endfor %}
