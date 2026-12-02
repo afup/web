@@ -1,6 +1,7 @@
 Feature: Site Public - Mise en cache des assets
 
   # Le nom des fichiers publiés par AssetMapper contient un hash de leur contenu.
+  @reloadDbWithTestData
   Scenario: Un asset versionné est mis en cache sans limite
     When I go to "/dist/fonts/glegoo-latin-400-normal-P5HlPE0.woff2"
     Then the response status code should be 200
