@@ -23,12 +23,12 @@ final class NewArticleNotifierTest extends TestCase
     protected function setUp(): void
     {
         $this->imageDirectory = sys_get_temp_dir() . '/afup-new-article-notifier-' . bin2hex(random_bytes(4));
-        (new Filesystem())->mkdir($this->imageDirectory);
+        new Filesystem()->mkdir($this->imageDirectory);
     }
 
     protected function tearDown(): void
     {
-        (new Filesystem())->remove($this->imageDirectory);
+        new Filesystem()->remove($this->imageDirectory);
     }
 
     public function testPostsMessageOnGeneralChannel(): void
@@ -44,7 +44,7 @@ final class NewArticleNotifierTest extends TestCase
 
         self::assertTrue($this->createNotifier($client)->notify($article));
         self::assertSame(1, $client->getRequestsCount());
-        $body = json_decode($response->getRequestOptions()['body'], true);
+        $body = json_decode((string) $response->getRequestOptions()['body'], true);
 
         self::assertSame('C0GENERAL', $body['channel']);
         self::assertSame(
@@ -96,7 +96,7 @@ final class NewArticleNotifierTest extends TestCase
         $article->chapeau = "Un **chapeau** en <em>Markdown</em> &\nsur deux lignes";
 
         self::assertTrue($this->createNotifier($client)->notify($article));
-        $body = json_decode($response->getRequestOptions()['body'], true);
+        $body = json_decode((string) $response->getRequestOptions()['body'], true);
 
         self::assertSame(['header', 'section', 'context', 'actions'], array_column($body['blocks'], 'type'));
         self::assertSame('Un chapeau en Markdown & sur deux lignes', $body['blocks'][1]['text']['text']);
@@ -113,14 +113,14 @@ final class NewArticleNotifierTest extends TestCase
         $article->description = str_repeat('mot ', 100);
 
         self::assertTrue($this->createNotifier($client)->notify($article));
-        $body = json_decode($response->getRequestOptions()['body'], true);
+        $body = json_decode((string) $response->getRequestOptions()['body'], true);
 
         $header = $body['blocks'][0]['text']['text'];
-        self::assertSame(150, mb_strlen($header));
+        self::assertSame(150, mb_strlen((string) $header));
         self::assertStringEndsWith('…', $header);
 
         $summary = $body['blocks'][1]['text']['text'];
-        self::assertLessThanOrEqual(300, mb_strlen($summary));
+        self::assertLessThanOrEqual(300, mb_strlen((string) $summary));
         self::assertStringEndsWith('mot…', $summary);
     }
 
