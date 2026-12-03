@@ -1,5 +1,7 @@
 {% extends 'admin/base_with_header.html.twig' %}
 
+{% block importmap %}{{ importmap(['admin', 'accounting-journal']) }}{% endblock %}
+
 {% block content %}
     <h2>Journal</h2>
 

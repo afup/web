@@ -22,6 +22,10 @@ return [
         'path' => './assets/admin.js',
         'entrypoint' => true,
     ],
+    'accounting-journal' => [
+        'path' => './assets/admin/accounting/journal/list.js',
+        'entrypoint' => true,
+    ],
     'techletter' => [
         'path' => './assets/techletter/techletter.js',
         'entrypoint' => true,
@@ -34,6 +38,10 @@ return [
     // dynamique, doit rester à côté de la lib.
     'qr-scanner' => [
         'path' => 'npm-asset/qr-scanner/qr-scanner.min.js',
+    ],
+    // Installé par Composer (npm-asset/dropzone).
+    'dropzone' => [
+        'path' => 'npm-asset/dropzone/dist/dropzone.mjs',
     ],
     'semantic-ui/dist/semantic.min.css' => [
         'version' => '2.5.0',
