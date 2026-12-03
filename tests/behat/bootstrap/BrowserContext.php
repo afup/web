@@ -12,6 +12,7 @@ use Facebook\WebDriver\Exception\NoAlertOpenException;
 use Facebook\WebDriver\Exception\NoSuchAlertException;
 use Facebook\WebDriver\Exception\TimeoutException;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverExpectedCondition;
 
 /**
@@ -82,6 +83,40 @@ trait BrowserContext
                 $this->minkContext->getSession()->getDriver(),
             );
         }
+    }
+
+    /**
+     * Dropzone ajoute à la page un `input[type=file]` caché, sans nom, par zone de dépôt :
+     * l'étape lui donne un id pour y joindre le fichier. Dropzone remplace ce champ dès qu'un
+     * fichier y est choisi : un seul envoi de touches, sans autre accès à l'élément ensuite.
+     */
+    #[When('I attach the file :file to the dropzone of the line :line')]
+    public function attachFileToDropzone(string $file, string $line): void
+    {
+        $session = $this->minkContext->getSession();
+        $session->executeScript(sprintf(
+            "document.evaluate(%s, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null)"
+            . ".singleNodeValue.dropzone.hiddenFileInput.id = 'behat-dropzone-input';",
+            json_encode(sprintf(
+                "//tr[contains(normalize-space(.), '%s')]//form[contains(concat(' ', normalize-space(@class), ' '), ' js-dropzone ')]",
+                $line,
+            )),
+        ));
+
+        $path = rtrim((string) $this->minkContext->getMinkParameter('files_path'), '/') . '/' . $file;
+        $this->webDriver()->findElement(WebDriverBy::id('behat-dropzone-input'))->sendKeys($path);
+    }
+
+    #[Then('the line :line should have an attachment')]
+    public function assertLineHasAttachment(string $line): void
+    {
+        $this->waitForCondition(
+            fn(): bool => $this->minkContext->getSession()->getPage()->find(
+                'xpath',
+                sprintf("//tr[contains(normalize-space(.), '%s')]//a[contains(@class, 'js-has-attachment')]", $line),
+            )?->isVisible() ?? false,
+            sprintf('The line "%s" has no attachment', $line),
+        );
     }
 
     /**
