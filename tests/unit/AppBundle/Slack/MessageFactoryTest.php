@@ -6,7 +6,6 @@ namespace AppBundle\Tests\Slack;
 
 use AppBundle\Slack\Enum\MemberCheckReason;
 use AppBundle\Slack\MessageFactory;
-use JMS\Serializer\SerializerBuilder;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\Translator;
@@ -86,7 +85,7 @@ final class MessageFactoryTest extends TestCase
             $this->checkResult('jane.doe@example.com', MemberCheckReason::Expired),
         ]);
 
-        $json = SerializerBuilder::create()->build()->serialize($message, 'json');
+        $json = json_encode($message, JSON_THROW_ON_ERROR);
 
         self::assertStringNotContainsString('jane', $json);
         self::assertStringNotContainsString('example.com', $json);

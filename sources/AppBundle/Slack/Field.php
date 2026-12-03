@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Slack;
 
-final class Field
+final class Field implements \JsonSerializable
 {
     private ?string $title = null;
     private ?string $value = null;
@@ -41,5 +41,19 @@ final class Field
     {
         $this->short = $short;
         return $this;
+    }
+
+    /**
+     * Champ d'une pièce jointe Slack : clés en snake_case, valeurs nulles omises.
+     *
+     * @return array<string, mixed>
+     */
+    public function jsonSerialize(): array
+    {
+        return array_filter([
+            'title' => $this->title,
+            'value' => $this->value,
+            'short' => $this->short,
+        ], static fn(mixed $value): bool => $value !== null);
     }
 }
