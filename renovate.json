@@ -13,6 +13,28 @@
     ],
     "prConcurrentLimit": 5,
     "minimumReleaseAge": "3 days",
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "importmap.php (AssetMapper) : entrées distantes dont la clé est le specifier npm",
+            "managerFilePatterns": [ "/^importmap\\.php$/" ],
+            "matchStrings": [
+                "'(?<depName>(?:@[^/'\\s]+/)?[^/'\\s]+)(?:/[^'\\s]*)?'\\s*=>\\s*\\[\\s*'version'\\s*=>\\s*'(?<currentValue>[^'\\s]+)',?\\s*(?:'type'|'entrypoint'|\\])"
+            ],
+            "datasourceTemplate": "npm",
+            "versioningTemplate": "npm"
+        },
+        {
+            "customType": "regex",
+            "description": "importmap.php (AssetMapper) : entrées distantes avec package_specifier",
+            "managerFilePatterns": [ "/^importmap\\.php$/" ],
+            "matchStrings": [
+                "'version'\\s*=>\\s*'(?<currentValue>[^'\\s]+)',\\s*'package_specifier'\\s*=>\\s*'(?<depName>(?:@[^/'\\s]+/)?[^/'\\s]+)(?:/[^'\\s]*)?'"
+            ],
+            "datasourceTemplate": "npm",
+            "versioningTemplate": "npm"
+        }
+    ],
     "packageRules": [
         {
             "dependencyDashboardApproval": true,
