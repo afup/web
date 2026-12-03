@@ -77,6 +77,51 @@
             {% endif %}
         </section>
 
+        {% set attended_events_by_year = contributions.attendedEventsByYear %}
+        {% if contributions.memberCount > 0 or attended_events_by_year is not empty %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>Son implication à l'AFUP</twig:SectionTitle>
+                {% if contributions.memberCount > 0 %}
+                    <p class="text-neutre-700">
+                        {{ contributions.memberCount > 1
+                            ? contributions.memberCount ~ " personnes adhèrent à l'AFUP"
+                            : "Une personne adhère à l'AFUP" }} au titre de {{ company_member.companyName }}.
+                    </p>
+                {% endif %}
+                {% if attended_events_by_year is not empty %}
+                    <h3 class="font-titre font-bold text-afup-800">Présente aux évènements de l'AFUP</h3>
+                    <dl class="flex flex-col gap-3">
+                        {% for year, events in attended_events_by_year %}
+                            <div class="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                                <dt class="font-semibold text-afup-800 sm:w-16 shrink-0">{{ year }}</dt>
+                                <dd class="flex flex-wrap gap-2">
+                                    {% for event in events %}
+                                        <span class="rounded-lg bg-afup-100 px-2 py-1 text-sm font-medium text-afup-500">{{ event.title }}</span>
+                                    {% endfor %}
+                                </dd>
+                            </div>
+                        {% endfor %}
+                    </dl>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        {% if contributions.talks is not empty %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>Les talks de ses speakers</twig:SectionTitle>
+                {% for year, talks in contributions.talksByYear %}
+                    <h3 class="font-titre font-bold text-afup-800">{{ year }}</h3>
+                    <ul class="flex flex-col gap-4">
+                        {% for company_talk in talks %}
+                            <li>
+                                {% include 'site/talks/_talk_card.html.twig' with {talk: company_talk.talk, speakers: company_talk.speakers, speaker_slugs: speaker_slugs, event: company_talk.event, date: company_talk.startsAt} only %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endfor %}
+            </section>
+        {% endif %}
+
         <section class="flex flex-col gap-4">
             <twig:SectionTitle>Présente dans les antennes</twig:SectionTitle>
             {% if antennes is not empty %}
