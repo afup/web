@@ -7,6 +7,12 @@ Feature: Site Public - Meta descriptions des gabarits
 
   @reloadDbWithTestData
   Scenario: Meta description d'une entreprise tirée de sa description
+    # MyCorp n'a pas de logo dans les données de test : sa fiche publique n'est visible qu'une fois le logo ajouté
+    Given I am logged-in with the user "edmonddupont" and the password "edmonddupont"
+    And I am on "/member/company/public_profile"
+    When I attach the file "badge1.png" to "company_public_profile[logo]"
+    And I press "Enregistrer"
+    Then I should see "Modifications enregistrées"
     Given I am on "/profile/company/1-mycorp"
     Then the meta description should be "MyCorp développe des applications PHP sur mesure & accompagne les équipes dans leurs migrations."
 

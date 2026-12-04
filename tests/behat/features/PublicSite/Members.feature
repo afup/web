@@ -13,3 +13,8 @@ Feature: Site Public - Membres
     Then I should see "Helios Aerospace"
     Then I should see "L'entreprise"
     Then I should see "Helios Aerospace n'a pas renseigné d'antenne à proximité."
+
+  @reloadDbWithTestData
+  Scenario: La fiche d'une entreprise sans logo n'est pas accessible
+    Given I am on "/profile/company/1-mycorp"
+    Then the response status code should be 404

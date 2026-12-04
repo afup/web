@@ -17,7 +17,7 @@
             <twig:Card:Section title="Profil public : {{ company_member.companyName }}">
                 {{ form_row(form.enabled) }}
 
-                {% if company_member.publicProfileEnabled %}
+                {% if public_profile_displayable %}
                     <p>
                         <a href="{{ path('company_public_profile', {id: company_member.id, slug: company_member.slug}) }}"
                            class="text-afup-500 underline hover:no-underline">Voir mon profil public</a>
