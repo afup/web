@@ -28,9 +28,12 @@
 {% block javascripts %}
     {{ parent() }}
     <script>
-		var easymde = new EasyMDE({
-			spellChecker: false,
-			hideIcons: ['side-by-side', 'fullscreen', 'check-list']
+		document.addEventListener('DOMContentLoaded', function () {
+			new EasyMDE({
+				spellChecker: false,
+				autoDownloadFontAwesome: false,
+				hideIcons: ['side-by-side', 'fullscreen', 'check-list']
+			});
 		});
     </script>
 {% endblock %}

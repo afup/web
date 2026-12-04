@@ -56,6 +56,12 @@
             "allowedVersions": "<4"
         },
         {
+            "description": "asset-packagist publie les préversions npm d'EasyMDE (2.21.1-215.0) en « -patchN », vues comme des versions stables",
+            "matchManagers": [ "composer" ],
+            "matchPackageNames": [ "npm-asset/easymde" ],
+            "allowedVersions": "!/-patch/"
+        },
+        {
             "description": "event-calendar 5.x change la mise en page et la gestion des fuseaux horaires (le planning relit les dates en UTC, cf. event/session/index.html.twig)",
             "matchManagers": [ "composer" ],
             "matchPackageNames": [ "npm-asset/event-calendar--build" ],

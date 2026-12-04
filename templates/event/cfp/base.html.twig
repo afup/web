@@ -23,6 +23,7 @@
 {% block javascripts %}
     {{ parent() }}
     <script src="{{ asset('event/cfp/vote.js') }}" defer></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('npm-asset/font-awesome/css/font-awesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('npm-asset/easymde/dist/easymde.min.css') }}">
+    <script src="{{ asset('npm-asset/easymde/dist/easymde.min.js') }}" defer></script>
 {% endblock %}

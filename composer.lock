@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e8705db54bd1b6f024316679715a91a",
+    "content-hash": "15c7a730aba3e6df4b175d6fe517ed5d",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -4119,6 +4119,55 @@
             "time": "2026-05-11T20:49:54+00:00"
         },
         {
+            "name": "npm-asset/codemirror",
+            "version": "5.65.21",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/codemirror/-/codemirror-5.65.21.tgz",
+                "shasum": "cacf320606c5450ad3b3da34bb9c666afec21068"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/codemirror-spell-checker",
+            "version": "1.1.2",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/codemirror-spell-checker/-/codemirror-spell-checker-1.1.2.tgz",
+                "shasum": "1c660f9089483ccb5113b9ba9ca19c3f4993371e"
+            },
+            "require": {
+                "npm-asset/typo-js": "*"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/easymde",
+            "version": "2.21.0",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/easymde/-/easymde-2.21.0.tgz",
+                "shasum": "12e77962e27d401f9572296189bee21e0be086a8"
+            },
+            "require": {
+                "npm-asset/codemirror": ">=5.65.15,<6.0.0",
+                "npm-asset/codemirror-spell-checker": "1.1.2",
+                "npm-asset/marked": ">=4.1.0,<5.0.0",
+                "npm-asset/types--codemirror": ">=5.60.10,<6.0.0",
+                "npm-asset/types--marked": ">=4.0.7,<5.0.0"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
             "name": "npm-asset/event-calendar--build",
             "version": "4.7.1",
             "dist": {
@@ -4132,12 +4181,38 @@
             ]
         },
         {
+            "name": "npm-asset/font-awesome",
+            "version": "4.7.0",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/font-awesome/-/font-awesome-4.7.0.tgz",
+                "shasum": "8fa8cf0411a1a31afd07b06d2902bb9fc815a133"
+            },
+            "type": "npm-asset",
+            "license": [
+                "(OFL-1.1 AND MIT)"
+            ]
+        },
+        {
             "name": "npm-asset/jquery",
             "version": "3.8.0",
             "dist": {
                 "type": "tar",
                 "url": "https://registry.npmjs.org/jquery/-/jquery-3.8.0.tgz",
                 "shasum": "3bf83324052cc9e7148718e9d6ea3cde1b2b9f5a"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/marked",
+            "version": "4.3.0",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/marked/-/marked-4.3.0.tgz",
+                "shasum": "796362821b019f734054582038b116481b456cf3"
             },
             "type": "npm-asset",
             "license": [
@@ -4200,6 +4275,48 @@
             ]
         },
         {
+            "name": "npm-asset/types--codemirror",
+            "version": "5.60.18",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/@types/codemirror/-/codemirror-5.60.18.tgz",
+                "shasum": "576ae29f292af976cb21f63b17deaa57e2639baf"
+            },
+            "require": {
+                "npm-asset/types--tern": "*"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/types--estree",
+            "version": "1.0.11",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+                "shasum": "34689679c1d4868100519b746d3f9d21d4a6954b"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/types--marked",
+            "version": "4.3.2",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/@types/marked/-/marked-4.3.2.tgz",
+                "shasum": "e2e0ad02ebf5626bd215c5bae2aff6aff0ce9eac"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
             "name": "npm-asset/types--offscreencanvas",
             "version": "2019.7.3",
             "dist": {
@@ -4210,6 +4327,35 @@
             "type": "npm-asset",
             "license": [
                 "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/types--tern",
+            "version": "0.23.9",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/@types/tern/-/tern-0.23.9.tgz",
+                "shasum": "6f6093a4a9af3e6bb8dde528e024924d196b367c"
+            },
+            "require": {
+                "npm-asset/types--estree": "*"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/typo-js",
+            "version": "2.0.0",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/typo-js/-/typo-js-2.0.0.tgz",
+                "shasum": "14fc79f38045cf02172439c3bddb0f890f42208e"
+            },
+            "type": "npm-asset",
+            "license": [
+                "BSD-3-Clause"
             ]
         },
         {

@@ -172,8 +172,9 @@
             {# jQuery reste un script classique synchrone : Semantic UI et les scripts inline de l'admin l'utilisent dès leur exécution #}
             <script src="{{ asset('npm-asset/jquery/dist/jquery.min.js') }}"></script>
 
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.css">
-            <script src="https://cdn.jsdelivr.net/npm/easymde@2.21.0/dist/easymde.min.js"></script>
+            <link rel="stylesheet" href="{{ asset('npm-asset/font-awesome/css/font-awesome.min.css') }}">
+            <link rel="stylesheet" href="{{ asset('npm-asset/easymde/dist/easymde.min.css') }}">
+            <script src="{{ asset('npm-asset/easymde/dist/easymde.min.js') }}" defer></script>
 
                 <script type="text/javascript" src="/javascript/dropzone/dropzone.min.js"></script>
 
@@ -206,15 +207,18 @@
                         element.easymde = new EasyMDE({
                             element: element,
                             spellChecker: false,
+                            autoDownloadFontAwesome: false,
                             hideIcons: ['side-by-side', 'fullscreen', 'check-list']
                         });
                     }
                 };
 
-                var easyMdeList = document.getElementsByClassName('easymde');
-                for (var i = 0; i < easyMdeList.length; i++) {
-                    window.initEasyMDE(easyMdeList[i]);
-                }
+                document.addEventListener('DOMContentLoaded', function () {
+                    var easyMdeList = document.getElementsByClassName('easymde');
+                    for (var i = 0; i < easyMdeList.length; i++) {
+                        window.initEasyMDE(easyMdeList[i]);
+                    }
+                });
 
             </script>
             {% endblock %}
