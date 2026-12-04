@@ -58,6 +58,9 @@ class Article
     #[ORM\Column(nullable: true)]
     public ?int $idPersonnePhysique = null;
 
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    public ?\DateTimeImmutable $slackNotifiedAt = null;
+
     public function __construct()
     {
         $this->datePublication = new \DateTime();
