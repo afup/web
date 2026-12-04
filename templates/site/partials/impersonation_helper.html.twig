@@ -1,7 +1,7 @@
 {% if app.user and is_granted('IS_IMPERSONATOR') and app.token.originalToken is defined %}
     <div id="afup-impersonation-helper">
         <div class="impersonation-icon">
-            <i class="fa fa-user-secret fa-fw"></i>
+            <twig:ux:icon name="fa-solid:user-secret" width="1em" height="1em" />
         </div>
 
         <div class="impersonation-details">
