@@ -3,6 +3,7 @@ framework:
     # The paths to make available to the asset mapper.
     paths:
       '%kernel.project_dir%/assets/': ''
+      '%kernel.project_dir%/vendor/npm-asset/dropzone/dist/': 'npm-asset/dropzone/dist'
       '%kernel.project_dir%/vendor/npm-asset/event-calendar--build/dist/': 'npm-asset/event-calendar--build/dist'
       '%kernel.project_dir%/vendor/npm-asset/jquery/dist/': 'npm-asset/jquery/dist'
       '%kernel.project_dir%/vendor/npm-asset/easymde/dist/': 'npm-asset/easymde/dist'
