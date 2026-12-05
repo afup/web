@@ -128,6 +128,12 @@
                         <twig:Button as="a" variant="secondary" class="flex self-start"
                                      href="{{ path('member_company_public_profile') }}" title="Modifier le profil public">Modifier</twig:Button>
                     </twig:Card>
+
+                    <twig:Card class="flex flex-col gap-3">
+                        <p class="text-afup-800 font-semibold grow">Sponsoring</p>
+                        <twig:Button as="a" variant="secondary" class="flex self-start"
+                                     href="{{ path('member_sponsoring_annuel') }}" title="Suivre le sponsoring">Suivre</twig:Button>
+                    </twig:Card>
                 </div>
             </section>
         {% endif %}

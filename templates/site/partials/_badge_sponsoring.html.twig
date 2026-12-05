@@ -1,0 +1,11 @@
+{# Pastille « Sponsor <niveau> » ; `niveau` : AppBundle\Association\Enum\NiveauSponsoring. #}
+{% set couleurs_badge = {
+    'or': 'bg-amber-100 text-amber-800',
+    'argent': 'bg-neutre-300 text-neutre-700',
+    'bronze': 'bg-orange-100 text-orange-800',
+    'chocolat': 'bg-amber-900 text-amber-50',
+} %}
+<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-sm font-medium {{ couleurs_badge[niveau.value] }}">
+    <twig:ux:icon name="mingcute:star-fill" class="size-4" aria-hidden="true" />
+    Sponsor {{ niveau.label }}
+</span>

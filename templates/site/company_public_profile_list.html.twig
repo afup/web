@@ -23,19 +23,28 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-8">
-            {% for company_member in company_member_list %}
-                {# Un seul lien par entreprise : le legacy en posait deux (logo puis nom) vers la même cible. #}
-                <a href="{{ path('company_public_profile', { id: company_member.id, slug: company_member.slug }) }}"
-                   class="group">
-                    <twig:Card class="flex flex-col items-center gap-4 h-full group-hover:border-afup-300">
-                        <img src="{{ path('company_public_profile_logo', { id: company_member.id, slug: company_member.slug }) }}"
-                             alt="" class="h-20 w-full object-contain" />
-                        <span class="text-center text-afup-800 font-semibold">{{ company_member.companyName }}</span>
-                    </twig:Card>
-                </a>
-            {% endfor %}
-        </div>
+        {% for section in annuaire.sections %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>{{ section.niveau ? 'Sponsors ' ~ section.niveau.label : 'Nos entreprises adhérentes' }}</twig:SectionTitle>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-8">
+                    {% for company_member in section.entreprises %}
+                        {# Un seul lien par entreprise : le legacy en posait deux (logo puis nom) vers la même cible. #}
+                        <a href="{{ path('company_public_profile', { id: company_member.id, slug: company_member.slug }) }}"
+                           class="group">
+                            <twig:Card class="flex flex-col items-center gap-4 h-full group-hover:border-afup-300">
+                                <img src="{{ path('company_public_profile_logo', { id: company_member.id, slug: company_member.slug }) }}"
+                                     alt="" class="h-20 w-full object-contain" />
+                                <span class="text-center text-afup-800 font-semibold">{{ company_member.companyName }}</span>
+                                {% if section.niveau %}
+                                    {% include 'site/partials/_badge_sponsoring.html.twig' with { niveau: section.niveau } only %}
+                                {% endif %}
+                            </twig:Card>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
 
     </div>
 
