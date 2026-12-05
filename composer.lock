@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a304e0eb2e63279f69f65fbdfc9a263d",
+    "content-hash": "705d64afdd8a3bf399e0e8d7b745fe9e",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -3788,6 +3788,19 @@
             },
             "require": {
                 "npm-asset/typo-js": "*"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/dropzone",
+            "version": "6.3.5",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/dropzone/-/dropzone-6.3.5.tgz",
+                "shasum": "9b60d2abf121b65da62651063a1bd537af06eeb9"
             },
             "type": "npm-asset",
             "license": [
