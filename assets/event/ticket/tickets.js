@@ -438,12 +438,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const toggle = document.getElementById('alt-payment-toggle');
         toggle.addEventListener('click', function() {
             const alternatives = document.querySelector('.payment-alternative-options');
-            const icon = toggle.querySelector('i');
             const opening = alternatives.style.display === 'none';
 
             alternatives.style.display = opening ? '' : 'none';
-            icon.classList.toggle('fa-plus-circle', !opening);
-            icon.classList.toggle('fa-minus-circle', opening);
+            toggle.querySelector('.js-alt-payment-closed').toggleAttribute('hidden', opening);
+            toggle.querySelector('.js-alt-payment-opened').toggleAttribute('hidden', !opening);
         });
     }
 

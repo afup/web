@@ -612,7 +612,7 @@ button {
   text-decoration: none;
 }
 
-.payment-alternative-button i {
+.payment-alternative-button .ticket-icon {
   margin-right: 8px;
   font-size: 1.1rem;
 }
@@ -693,26 +693,31 @@ button {
   background-color: rgba(80, 160, 221, 0.05);
 }
 
+/* Icônes UX Icons (SVG), à la taille du texte comme l'étaient les icônes Font Awesome */
+.ticket-icon {
+  height: 1em;
+  width: auto;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+
+.ticket-icon[hidden] {
+  display: none;
+}
+
 /* Payment option icons */
 .payment-option-title {
   display: flex;
   align-items: center;
 }
 
-.payment-option.primary .payment-option-title:before {
-  content: '\f09d';
-  font-family: 'Font Awesome 5 Free';
-  margin-right: 8px;
-  color: var(--primary-color);
-  font-weight: 900;
-}
-
-.payment-option:not(.primary) .payment-option-title:before {
-  content: '\f0d6';
-  font-family: 'Font Awesome 5 Free';
+.payment-option-title .ticket-icon {
   margin-right: 8px;
   color: var(--primary-dark);
-  font-weight: 900;
+}
+
+.payment-option.primary .payment-option-title .ticket-icon {
+  color: var(--primary-color);
 }
 
 /* Transport section */
@@ -827,15 +832,11 @@ button {
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-.btn-next i, .btn-primary i {
+.btn-next .ticket-icon, .btn-primary .ticket-icon {
   margin-left: 0.5rem;
 }
-.btn-prev i {
+.btn-prev .ticket-icon {
   margin-right: 0.5rem;
-}
-
-.btn-primary i {
-  font-weight: 900;
 }
 
 .btn-primary[type="submit"] {
@@ -875,10 +876,7 @@ button {
   position: relative;
 }
 
-.tickets--errors li:before {
-  content: '\f071';
-  font-family: 'Font Awesome 5 Free';
-  font-weight: 900;
+.tickets--errors li .ticket-icon {
   margin-right: 8px;
   color: var(--danger-color);
 }
@@ -935,10 +933,7 @@ button {
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-#clone_transport:before {
-  content: '\f0c5';
-  font-family: 'Font Awesome 5 Free';
-  font-weight: 900;
+#clone_transport .ticket-icon {
   margin-right: 8px;
 }
 
@@ -1035,7 +1030,7 @@ button {
     padding: 0.6rem 1.25rem;
   }
   
-  .payment-alternative-button i {
+  .payment-alternative-button .ticket-icon {
     margin-right: 6px;
   }
   
