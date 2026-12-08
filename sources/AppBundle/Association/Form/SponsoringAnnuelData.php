@@ -54,11 +54,11 @@ final class SponsoringAnnuelData
 
     private function validNiveau(): NiveauSponsoring
     {
-        return $this->niveau ?? throw new \LogicException('Saisie de parrainage non validée');
+        return $this->niveau ?? throw new \LogicException('Saisie de sponsoring non validée');
     }
 
     private function validDate(?\DateTimeImmutable $date): \DateTimeImmutable
     {
-        return $date ?? throw new \LogicException('Saisie de parrainage non validée');
+        return $date ?? throw new \LogicException('Saisie de sponsoring non validée');
     }
 }

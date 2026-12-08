@@ -2,7 +2,7 @@
 
 {% block content %}
     {% set token_delete = csrf_token('admin_sponsoring_annuel_delete') %}
-    <h2>Parrainages de {{ entreprise.companyName }}</h2>
+    <h2>Sponsorings de {{ entreprise.companyName }}</h2>
 
     <div class="ui menu">
         <a href="{{ path('admin_members_sponsoring_annuel_add', {entrepriseId: entreprise.id}) }}" class="item">
@@ -45,22 +45,22 @@
                     </a>
                     <a href="{{ path('admin_members_sponsoring_annuel_edit', {entrepriseId: entreprise.id, sponsoringId: sponsoring.id}) }}"
                        data-position="left center"
-                       data-tooltip="Modifier le parrainage"
+                       data-tooltip="Modifier le sponsoring"
                        class="compact ui icon button">
                         <i class="pencil alternate icon"></i>
                     </a>
                     <a href="{{ path('admin_members_sponsoring_annuel_delete', {entrepriseId: entreprise.id, sponsoringId: sponsoring.id, token: token_delete}) }}"
                        data-position="left center"
-                       data-tooltip="Supprimer le parrainage"
+                       data-tooltip="Supprimer le sponsoring"
                        class="compact ui red icon button confirmable"
-                       data-confirmable-label="Êtes-vous sûr de vouloir supprimer ce parrainage ?">
+                       data-confirmable-label="Êtes-vous sûr de vouloir supprimer ce sponsoring ?">
                         <i class="trash icon"></i>
                     </a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="5"><em>Aucun parrainage</em></td>
+                <td colspan="5"><em>Aucun sponsoring</em></td>
             </tr>
         {% endfor %}
         </tbody>

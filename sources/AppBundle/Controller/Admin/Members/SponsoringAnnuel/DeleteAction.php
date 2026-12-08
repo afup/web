@@ -33,8 +33,8 @@ final class DeleteAction extends SponsoringAnnuelController
         $sponsoring = $this->getSponsoring($entreprise, $sponsoringId);
         $description = $this->describe($sponsoring);
         $this->sponsoringAnnuelRepository->delete($sponsoring);
-        $this->audit->log('Suppression du parrainage ' . $sponsoringId . ' : ' . $description);
-        $this->addFlash('notice', 'Le parrainage a été supprimé');
+        $this->audit->log('Suppression du sponsoring ' . $sponsoringId . ' : ' . $description);
+        $this->addFlash('notice', 'Le sponsoring a été supprimé');
 
         return $this->redirectToList($entreprise);
     }
