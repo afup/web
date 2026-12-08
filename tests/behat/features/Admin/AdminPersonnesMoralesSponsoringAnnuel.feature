@@ -62,3 +62,22 @@ Feature: Administration - Partie Personnes morales - sponsorings
     And I press "Enregistrer"
     Then I should see "Les avantages utilisés ont été enregistrés"
     And I should see "3 sur 18"
+
+  @reloadDbWithTestData
+  Scenario: Un lecteur des membres voit les avantages sans pouvoir les modifier
+    Given I am logged-in with the user "lecteurmembres" and the password "lecteurmembres"
+    And I follow "Administration"
+    And I follow "Personnes morales"
+    When I follow the button of tooltip "Gérer les sponsorings de Helios Aerospace"
+    Then I should see "1 sur 18"
+    And I should not see an "a[href$='/sponsorings/add']" element
+    And I should not see a "[data-tooltip='Modifier le sponsoring']" element
+    And I should not see a "[data-tooltip='Supprimer le sponsoring']" element
+    When I follow the button of tooltip "Voir les avantages utilisés"
+    Then I should see "Avantages utilisés par Helios Aerospace"
+    And the "avantages_utilises[notre_sponsor_presente]" field should contain "1"
+    And I should see a "input[name='avantages_utilises[notre_sponsor_presente]'][disabled]" element
+    And I should see a "input[name='avantages_utilises[annonce_signature]'][disabled]" element
+    And I should not see an "input[type='submit']" element
+    When I follow "Retour"
+    Then I should see "Sponsorings de Helios Aerospace"

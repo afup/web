@@ -64,7 +64,9 @@
             {% endfor %}
         </tbody>
     </table>
-    <input type="submit" value="Enregistrer" class="ui primary button">
-    <a href="{{ path('admin_members_sponsoring_annuel_list', {entrepriseId: entreprise.id}) }}" class="ui button">Annuler</a>
+    {% if peut_modifier %}
+        <input type="submit" value="Enregistrer" class="ui primary button">
+    {% endif %}
+    <a href="{{ path('admin_members_sponsoring_annuel_list', {entrepriseId: entreprise.id}) }}" class="ui button">{{ peut_modifier ? 'Annuler' : 'Retour' }}</a>
     {{ form_end(form) }}
 {% endblock %}

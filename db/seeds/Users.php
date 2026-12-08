@@ -17,6 +17,7 @@ class Users extends AbstractSeed
     public const ID_USER_PERSONNE_LIE_PERSONNE_MORALE_FIXED_COTISATIONS = 7;
     public const ID_USER_GESTIONNAIRE_MEMBRES = 8;
     public const ID_USER_LECTEUR_ANTENNES = 9;
+    public const ID_USER_LECTEUR_MEMBRES = 10;
 
     public const ID_PERSONNE_MORALE_MY_CORP = 1;
     public const ID_PERSONNE_MORALE_HELIOS_AEROSPACE = 2;
@@ -173,6 +174,18 @@ class Users extends AbstractSeed
                 'prenom' => 'Antennes',
                 'email' => 'lecteur.antennes@afup.test',
                 'roles' => json_encode(['ROLE_ANTENNES_READER']),
+                'etat' => User::STATUS_ACTIVE,
+                'adresse' => '',
+            ],
+            // lecteur du module Membres, sans droit d'écriture
+            [
+                'id'    => self::ID_USER_LECTEUR_MEMBRES,
+                'login' => 'lecteurmembres',
+                'mot_de_passe' => md5('lecteurmembres'),
+                'nom' => 'Lecteur',
+                'prenom' => 'Membres',
+                'email' => 'lecteur.membres@afup.test',
+                'roles' => json_encode(['ROLE_MEMBRES_READER']),
                 'etat' => User::STATUS_ACTIVE,
                 'adresse' => '',
             ],

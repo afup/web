@@ -12,7 +12,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[IsGranted('ROLE_MEMBRES_WRITER')]
+/**
+ * Un lecteur du module Membres voit les avantages sans pouvoir les modifier.
+ */
+#[IsGranted('ROLE_MEMBRES_READER')]
 final class AvantagesAction extends SponsoringAnnuelController
 {
     public function __construct(
@@ -33,7 +36,15 @@ final class AvantagesAction extends SponsoringAnnuelController
             $data[$avantage->code] = $avantage->quantifiable ? $avantage->getQuantiteUtilisee() : $avantage->isRealise();
         }
 
-        $form = $this->createForm(AvantagesUtilisesType::class, $data, ['sponsoring' => $sponsoring]);
+        $peutModifier = $this->isGranted('ROLE_MEMBRES_WRITER');
+        if ($request->isMethod('POST') && !$peutModifier) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $form = $this->createForm(AvantagesUtilisesType::class, $data, [
+            'sponsoring' => $sponsoring,
+            'disabled' => !$peutModifier,
+        ]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             foreach ($sponsoring->getAvantagesASaisir() as $avantage) {
@@ -52,6 +63,7 @@ final class AvantagesAction extends SponsoringAnnuelController
             'entreprise' => $entreprise,
             'sponsoring' => $sponsoring,
             'form' => $form->createView(),
+            'peut_modifier' => $peutModifier,
         ]);
     }
 }
