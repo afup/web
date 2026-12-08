@@ -42,7 +42,7 @@ final class AvantagesAction extends SponsoringAnnuelController
                 $avantage->enregistrerUtilisation((int) $utilise);
             }
             $this->sponsoringAnnuelRepository->save($sponsoring);
-            $this->audit->log('Utilisation des avantages du parrainage ' . $sponsoring->id . ' : ' . $this->describe($sponsoring));
+            $this->audit->log('Utilisation des avantages du sponsoring ' . $sponsoring->id . ' : ' . $this->describe($sponsoring));
             $this->addFlash('notice', 'Les avantages utilisés ont été enregistrés');
 
             return $this->redirectToList($entreprise);

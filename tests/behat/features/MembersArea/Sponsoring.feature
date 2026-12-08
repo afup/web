@@ -13,7 +13,7 @@ Feature: Espace membre > Personne morale > Sponsoring
     And I should see "« Notre sponsor présente » dans la veille 1 / 4"
     And I should see "Proposition de bêta-test aux membres À venir"
     And I should see "Page dédiée aux sponsors sur afup.org Inclus"
-    # Le parrainage se termine dans onze mois : pas encore d'invitation à le renouveler.
+    # Le sponsoring se termine dans onze mois : pas encore d'invitation à le renouveler.
     And I should not see "Pour le renouveler"
     And I should not see "Sponsorings précédents"
 

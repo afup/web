@@ -31,7 +31,7 @@ abstract class SponsoringAnnuelController extends AbstractController
     {
         $sponsoring = $this->sponsoringAnnuelRepository->find($sponsoringId);
         if ($sponsoring === null || $sponsoring->entreprise->id !== $entreprise->id) {
-            throw $this->createNotFoundException('Parrainage non trouvé');
+            throw $this->createNotFoundException('Sponsoring non trouvé');
         }
 
         return $sponsoring;

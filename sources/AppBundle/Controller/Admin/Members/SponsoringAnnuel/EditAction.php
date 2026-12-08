@@ -35,8 +35,8 @@ final class EditAction extends SponsoringAnnuelController
         if ($form->isSubmitted() && $form->isValid()) {
             $data->applyTo($sponsoring);
             $this->sponsoringAnnuelRepository->save($sponsoring);
-            $this->audit->log('Modification du parrainage ' . $sponsoring->id . ' : ' . $this->describe($sponsoring));
-            $this->addFlash('notice', 'Le parrainage a été modifié');
+            $this->audit->log('Modification du sponsoring ' . $sponsoring->id . ' : ' . $this->describe($sponsoring));
+            $this->addFlash('notice', 'Le sponsoring a été modifié');
 
             return $this->redirectToList($entreprise);
         }
@@ -44,7 +44,7 @@ final class EditAction extends SponsoringAnnuelController
         return $this->render('admin/members/company/sponsoring_annuel/form.html.twig', [
             'entreprise' => $entreprise,
             'form' => $form->createView(),
-            'title' => 'Modifier un parrainage',
+            'title' => 'Modifier un sponsoring',
             'submitLabel' => 'Modifier',
         ]);
     }

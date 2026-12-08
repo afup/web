@@ -40,8 +40,8 @@ final class AddAction extends SponsoringAnnuelController
         if ($form->isSubmitted() && $form->isValid()) {
             $sponsoring = $data->toSponsoring($entreprise);
             $this->sponsoringAnnuelRepository->save($sponsoring);
-            $this->audit->log('Ajout du parrainage : ' . $this->describe($sponsoring));
-            $this->addFlash('notice', 'Le parrainage a été ajouté');
+            $this->audit->log('Ajout du sponsoring : ' . $this->describe($sponsoring));
+            $this->addFlash('notice', 'Le sponsoring a été ajouté');
 
             return $this->redirectToList($entreprise);
         }
@@ -49,7 +49,7 @@ final class AddAction extends SponsoringAnnuelController
         return $this->render('admin/members/company/sponsoring_annuel/form.html.twig', [
             'entreprise' => $entreprise,
             'form' => $form->createView(),
-            'title' => 'Ajouter un parrainage',
+            'title' => 'Ajouter un sponsoring',
             'submitLabel' => 'Ajouter',
         ]);
     }
