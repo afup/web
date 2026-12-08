@@ -40,13 +40,16 @@ Feature: Administration - Partie Personnes morales - sponsorings
     Given I am logged in as admin and on the Administration
     And I follow "Personnes morales"
     When I follow the button of tooltip "Gérer les sponsorings de Helios Aerospace"
-    # Seed : annonce faite, 2 personnes sur 9, 1 « Notre sponsor présente » sur 4 ; 7 avantages inclus d'office sur 21.
-    Then I should see "1 sur 14"
+    # Seed : annonce faite, 2 personnes sur 9, 1 « Notre sponsor présente » sur 4 ; 3 avantages inclus d'office sur 21.
+    # L'annuaire n'est pas fait : le profil public de Helios n'a pas de description.
+    Then I should see "1 sur 18"
     When I follow the button of tooltip "Saisir les avantages utilisés"
     Then I should see "Avantages utilisés par Helios Aerospace"
     And I should see "Activités du sponsor"
-    And I should see "Inclus d'office : Présence dans l'annuaire des entreprises"
-    And I should not see a "#avantages_utilises_page_sponsors" element
+    And I should see "Inclus d'office : Logo en bas des mailings"
+    And I should not see a "#avantages_utilises_logo_mailings" element
+    And I should not see a "#avantages_utilises_presence_annuaire" element
+    And I should see "Disponible"
     And the "avantages_utilises[notre_sponsor_presente]" field should contain "1"
     And the "avantages_utilises[annonce_signature]" checkbox should be checked
     When I fill in "avantages_utilises[notre_sponsor_presente]" with "5"
@@ -54,7 +57,8 @@ Feature: Administration - Partie Personnes morales - sponsorings
     Then I should see "Cette valeur doit être comprise entre 0 et 4."
     When I fill in "avantages_utilises[notre_sponsor_presente]" with "4"
     And I check "avantages_utilises[beta_test]"
+    And I check "avantages_utilises[page_sponsors]"
     And I uncheck "avantages_utilises[annonce_signature]"
     And I press "Enregistrer"
     Then I should see "Les avantages utilisés ont été enregistrés"
-    And I should see "2 sur 14"
+    And I should see "3 sur 18"

@@ -57,10 +57,19 @@
                                                         <twig:ux:icon name="mingcute:check-fill" class="size-4" aria-hidden="true" />
                                                         Fait
                                                     </span>
+                                                {% elseif avantage.suiviParProfilPublic %}
+                                                    <span class="whitespace-nowrap text-neutre-700">Disponible</span>
                                                 {% else %}
                                                     <span class="whitespace-nowrap text-neutre-400">À venir</span>
                                                 {% endif %}
                                             </div>
+                                            {% if avantage.suiviParProfilPublic and not avantage.realise %}
+                                                <p class="text-sm text-neutre-700">
+                                                    Pour apparaître dans l'annuaire, complétez
+                                                    <a href="{{ path('member_company_public_profile') }}" class="underline hover:no-underline">votre profil public</a> :
+                                                    il manque {{ avantage.sponsoring.entreprise.missingPublicProfileInformation|join(', ') }}.
+                                                </p>
+                                            {% endif %}
                                             {% if avantage.quantifiable %}
                                                 <div class="h-2 rounded-full bg-neutre-300" role="progressbar" aria-label="{{ avantage.libelle }}"
                                                      aria-valuemin="0" aria-valuemax="{{ avantage.quantitePrevue }}" aria-valuenow="{{ avantage.quantiteUtilisee }}">

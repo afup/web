@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Utilisation de chaque avantage à suivre du sponsoring : une quantité pour un avantage compté,
- * une case « fait » pour les autres. Les avantages inclus d'office n'ont rien à saisir.
+ * une case « fait » pour les autres. Les avantages inclus d'office ou suivis par le profil public n'ont rien à saisir.
  *
  * @extends AbstractType<array<string, int|bool|null>>
  */
@@ -25,7 +25,7 @@ final class AvantagesUtilisesType extends AbstractType
         /** @var SponsoringAnnuel $sponsoring */
         $sponsoring = $options['sponsoring'];
 
-        foreach ($sponsoring->getAvantagesASuivre() as $avantage) {
+        foreach ($sponsoring->getAvantagesASaisir() as $avantage) {
             if (!$avantage->quantifiable) {
                 $builder->add($avantage->code, CheckboxType::class, [
                     'label' => $avantage->libelle,

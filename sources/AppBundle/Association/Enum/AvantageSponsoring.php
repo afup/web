@@ -91,10 +91,17 @@ enum AvantageSponsoring: string
     public function isInclusDOffice(): bool
     {
         return match ($this) {
-            self::PresenceAnnuaire, self::LogoPageAccueil, self::LogoMailings, self::LogoBanniereYoutube,
-            self::LogoSlidesMeetup, self::PageSponsors, self::BarometreRecapitulatif => true,
+            self::LogoMailings, self::LogoSlidesMeetup, self::BarometreRecapitulatif => true,
             default => false,
         };
+    }
+
+    /**
+     * Réalisé quand l'entreprise a complété son profil public, sans saisie en admin.
+     */
+    public function isSuiviParProfilPublic(): bool
+    {
+        return $this === self::PresenceAnnuaire;
     }
 
     /**

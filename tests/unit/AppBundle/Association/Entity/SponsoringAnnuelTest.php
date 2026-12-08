@@ -50,11 +50,13 @@ final class SponsoringAnnuelTest extends TestCase
         $chocolat = $this->sponsoring(NiveauSponsoring::Chocolat);
         $bronze = $this->sponsoring(NiveauSponsoring::Bronze);
 
-        self::assertSame(['presence_annuaire', 'logo_slides_meetup', 'page_sponsors', 'barometre_recapitulatif'], self::codes($chocolat->getAvantagesInclus()));
-        // Le logo en bas de la page d'accueil n'est inclus qu'à partir de Bronze.
-        self::assertContains('logo_page_accueil', self::codes($bronze->getAvantagesInclus()));
+        self::assertSame(['logo_slides_meetup', 'barometre_recapitulatif'], self::codes($chocolat->getAvantagesInclus()));
+        // Le logo en bas des mailings n'est inclus qu'à partir de Bronze.
+        self::assertContains('logo_mailings', self::codes($bronze->getAvantagesInclus()));
 
-        self::assertSame(['adhesion_entreprise', 'annonce_signature', 'presence_evenements'], self::codes($chocolat->getAvantagesASuivre()));
+        self::assertSame(['adhesion_entreprise', 'presence_annuaire', 'annonce_signature', 'page_sponsors', 'presence_evenements'], self::codes($chocolat->getAvantagesASuivre()));
+        // La présence dans l'annuaire suit le profil public : rien à saisir en admin.
+        self::assertSame(['adhesion_entreprise', 'annonce_signature', 'page_sponsors', 'presence_evenements'], self::codes($chocolat->getAvantagesASaisir()));
         self::assertSame(
             ['Adhésion', 'Visibilité du logo', 'Évènements'],
             array_map(static fn(SponsoringAnnuelAvantageGroup $group): string => $group->rubrique, $chocolat->getAvantagesASuivreParRubrique()),
@@ -82,7 +84,21 @@ final class SponsoringAnnuelTest extends TestCase
 
     public function testAnIncludedBenefitIsDoneWithoutRecordedUsage(): void
     {
-        self::assertTrue(self::avantage($this->sponsoring(NiveauSponsoring::Chocolat), AvantageSponsoring::PageSponsors)->isRealise());
+        self::assertTrue(self::avantage($this->sponsoring(NiveauSponsoring::Chocolat), AvantageSponsoring::LogoSlidesMeetup)->isRealise());
+    }
+
+    public function testDirectoryPresenceIsDoneOnceThePublicProfileIsComplete(): void
+    {
+        $sponsoring = $this->sponsoring(NiveauSponsoring::Chocolat);
+        $annuaire = self::avantage($sponsoring, AvantageSponsoring::PresenceAnnuaire);
+        self::assertFalse($annuaire->isRealise());
+
+        $sponsoring->entreprise->logoUrl = 'logo.png';
+        $sponsoring->entreprise->description = 'Une description';
+        self::assertFalse($annuaire->isRealise());
+
+        $sponsoring->entreprise->publicProfileEnabled = true;
+        self::assertTrue($annuaire->isRealise());
     }
 
     public function testBenefitIsDoneOncePlannedQuantityIsReached(): void
