@@ -9,6 +9,7 @@ use AppBundle\Association\Entity\SponsoringAnnuel;
 use AppBundle\Association\Entity\SponsoringAnnuelAvantage;
 use AppBundle\Association\Enum\AvantageSponsoring;
 use AppBundle\Association\Enum\NiveauSponsoring;
+use AppBundle\Association\Enum\RappelRenouvellement;
 use AppBundle\Association\SponsoringAnnuel\SponsoringAnnuelAvantageGroup;
 use PHPUnit\Framework\TestCase;
 
@@ -109,6 +110,17 @@ final class SponsoringAnnuelTest extends TestCase
         self::assertFalse($avantage->isRealise());
         $avantage->enregistrerUtilisation(4);
         self::assertTrue($avantage->isRealise());
+    }
+
+    public function testEachRenewalReminderIsMarkedSentOnItsOwn(): void
+    {
+        $sponsoring = $this->sponsoring(NiveauSponsoring::Or);
+        self::assertFalse($sponsoring->isRappelEnvoye(RappelRenouvellement::J45));
+
+        $sponsoring->marquerRappelEnvoye(RappelRenouvellement::J45, new \DateTimeImmutable('2026-11-16'));
+
+        self::assertTrue($sponsoring->isRappelEnvoye(RappelRenouvellement::J45));
+        self::assertFalse($sponsoring->isRappelEnvoye(RappelRenouvellement::J20));
     }
 
     public function testPercentIsCappedAndRounded(): void

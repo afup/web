@@ -5,17 +5,13 @@ declare(strict_types=1);
 namespace AppBundle\Association\SponsoringAnnuel;
 
 use AppBundle\Association\Entity\SponsoringAnnuel;
+use AppBundle\Association\Enum\RappelRenouvellement;
 
 /**
  * Sponsorings d'une entreprise vus depuis un jour donné : en cours, à venir et passés.
  */
 final readonly class SuiviSponsoring
 {
-    /**
-     * Nombre de mois avant la fin d'un sponsoring à partir duquel on invite à le renouveler.
-     */
-    private const int MOIS_AVANT_RENOUVELLEMENT = 1;
-
     /**
      * @param list<SponsoringAnnuel> $enCours
      * @param list<SponsoringAnnuel> $aVenir
@@ -62,14 +58,15 @@ final readonly class SuiviSponsoring
     }
 
     /**
-     * Le sponsoring finit bientôt et aucun sponsoring n'est prévu après lui.
+     * Rappel à faire si le sponsoring finit bientôt et qu'aucun sponsoring n'est prévu après lui. Le seuil porte sur les
+     * jours restants affichés au gestionnaire : l'alerte rouge apparaît à « 20 jours restants », comme le mail J-20.
      */
-    public function isRenouvellementAPrevoir(SponsoringAnnuel $sponsoring): bool
+    public function getRappelRenouvellement(SponsoringAnnuel $sponsoring): ?RappelRenouvellement
     {
-        if ($this->aVenir !== []) {
-            return false;
+        if ($this->aVenir !== [] || $sponsoring->dateFin < $this->aujourdhui) {
+            return null;
         }
 
-        return $sponsoring->dateFin <= $this->aujourdhui->modify(sprintf('+%d month', self::MOIS_AVANT_RENOUVELLEMENT));
+        return RappelRenouvellement::pourJoursRestants($this->getJoursRestants($sponsoring));
     }
 }

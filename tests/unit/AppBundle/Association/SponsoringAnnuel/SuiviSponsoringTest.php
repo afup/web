@@ -7,6 +7,7 @@ namespace AppBundle\Tests\Association\SponsoringAnnuel;
 use AppBundle\Association\Entity\CompanyMember;
 use AppBundle\Association\Entity\SponsoringAnnuel;
 use AppBundle\Association\Enum\NiveauSponsoring;
+use AppBundle\Association\Enum\RappelRenouvellement;
 use AppBundle\Association\SponsoringAnnuel\SuiviSponsoring;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -55,23 +56,26 @@ final class SuiviSponsoringTest extends TestCase
     }
 
     #[DataProvider('renewalCases')]
-    public function testRenewalIsDueDuringTheLastMonth(string $dateFin, bool $expected): void
+    public function testRenewalReminderGetsMoreUrgentAsTheEndApproaches(string $dateFin, ?RappelRenouvellement $expected): void
     {
         $sponsoring = $this->sponsoring('2026-01-01', $dateFin);
 
-        $suivi = SuiviSponsoring::fromSponsorings([$sponsoring], new \DateTimeImmutable('2026-06-15'));
+        $suivi = SuiviSponsoring::fromSponsorings([$sponsoring], new \DateTimeImmutable('2026-06-15 18:00'));
 
-        self::assertSame($expected, $suivi->isRenouvellementAPrevoir($sponsoring));
+        self::assertSame($expected, $suivi->getRappelRenouvellement($sponsoring));
     }
 
     /**
-     * @return iterable<string, array{string, bool}>
+     * @return iterable<string, array{string, ?RappelRenouvellement}>
      */
     public static function renewalCases(): iterable
     {
-        yield 'dernier jour' => ['2026-06-15', true];
-        yield 'fin dans un mois jour pour jour' => ['2026-07-15', true];
-        yield 'fin dans un mois et un jour' => ['2026-07-16', false];
+        yield '46 jours restants' => ['2026-07-30', null];
+        yield '45 jours restants' => ['2026-07-29', RappelRenouvellement::J45];
+        yield '21 jours restants' => ['2026-07-05', RappelRenouvellement::J45];
+        yield '20 jours restants' => ['2026-07-04', RappelRenouvellement::J20];
+        yield 'dernier jour, 1 jour restant' => ['2026-06-15', RappelRenouvellement::J20];
+        yield 'terminé la veille' => ['2026-06-14', null];
     }
 
     public function testRenewalIsNotDueWhenTheNextSponsoringIsAlreadyPlanned(): void
@@ -81,7 +85,7 @@ final class SuiviSponsoringTest extends TestCase
 
         $suivi = SuiviSponsoring::fromSponsorings([$suivant, $enCours], new \DateTimeImmutable('2026-06-15'));
 
-        self::assertFalse($suivi->isRenouvellementAPrevoir($enCours));
+        self::assertNull($suivi->getRappelRenouvellement($enCours));
     }
 
     private function sponsoring(string $dateDebut, string $dateFin): SponsoringAnnuel
