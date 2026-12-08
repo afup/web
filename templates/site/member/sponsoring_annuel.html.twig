@@ -1,0 +1,104 @@
+{% extends 'layouts/member_company.html.twig' %}
+
+{% block title %}Sponsoring - AFUP{% endblock %}
+
+{% block page_body %}
+
+    <div class="container mx-auto flex flex-col px-4 py-6 gap-6 sm:px-28 sm:py-10 sm:gap-10">
+
+        <h1 class="font-titre text-afup-800 text-2xl sm:text-4xl">Sponsoring de {{ entreprise.companyName }}</h1>
+
+        {% if suivi.vide %}
+            <p class="text-neutre-700">
+                {{ entreprise.companyName }} n'a pas encore sponsorisé l'AFUP.
+                Pour devenir sponsor, écrivez-nous à <a href="mailto:sponsors@afup.org" class="text-afup-500 underline hover:no-underline">sponsors@afup.org</a>.
+            </p>
+        {% endif %}
+
+        {% for sponsoring in suivi.enCours %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>Sponsoring en cours</twig:SectionTitle>
+
+                <twig:Card class="flex flex-col gap-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                        {% include 'site/partials/_badge_sponsoring.html.twig' with { niveau: sponsoring.niveau } only %}
+                        <p class="text-neutre-700">
+                            Du {{ sponsoring.dateDebut|date('d/m/Y') }} au {{ sponsoring.dateFin|date('d/m/Y') }} inclus
+                            ({% set restants = suivi.joursRestants(sponsoring) %}{{ restants }} jour{{ restants > 1 ? 's' }} restant{{ restants > 1 ? 's' }})
+                        </p>
+                    </div>
+
+                    {% if suivi.renouvellementAPrevoir(sponsoring) %}
+                        <twig:Alert type="warning">
+                            Votre sponsoring se termine le {{ sponsoring.dateFin|date('d/m/Y') }}.
+                            Pour le renouveler, écrivez-nous à <a href="mailto:sponsors@afup.org" class="underline hover:no-underline">sponsors@afup.org</a>.
+                        </twig:Alert>
+                    {% endif %}
+
+                    <div class="flex flex-col gap-4">
+                        <h3 class="font-semibold text-afup-800">Vos avantages</h3>
+                        {% for group in sponsoring.avantagesParRubrique %}
+                            <div class="flex flex-col gap-3">
+                                <h4 class="text-sm font-semibold uppercase text-neutre-700">{{ group.rubrique }}</h4>
+                                <ul class="flex flex-col gap-3">
+                                    {% for avantage in group.avantages %}
+                                        <li class="flex flex-col gap-1">
+                                            <div class="flex justify-between gap-4 text-neutre-700">
+                                                <span>{{ avantage.libelle }}</span>
+                                                {% if avantage.quantifiable %}
+                                                    <span class="whitespace-nowrap">{{ avantage.quantiteUtilisee }} / {{ avantage.quantitePrevue }}</span>
+                                                {% elseif avantage.inclusDOffice %}
+                                                    <span class="inline-flex items-center gap-1 whitespace-nowrap text-green-700">
+                                                        <twig:ux:icon name="mingcute:check-fill" class="size-4" aria-hidden="true" />
+                                                        Inclus
+                                                    </span>
+                                                {% elseif avantage.realise %}
+                                                    <span class="inline-flex items-center gap-1 whitespace-nowrap text-green-700">
+                                                        <twig:ux:icon name="mingcute:check-fill" class="size-4" aria-hidden="true" />
+                                                        Fait
+                                                    </span>
+                                                {% else %}
+                                                    <span class="whitespace-nowrap text-neutre-400">À venir</span>
+                                                {% endif %}
+                                            </div>
+                                            {% if avantage.quantifiable %}
+                                                <div class="h-2 rounded-full bg-neutre-300" role="progressbar" aria-label="{{ avantage.libelle }}"
+                                                     aria-valuemin="0" aria-valuemax="{{ avantage.quantitePrevue }}" aria-valuenow="{{ avantage.quantiteUtilisee }}">
+                                                    <div class="h-2 rounded-full bg-afup-500" style="width: {{ avantage.pourcentage }}%"></div>
+                                                </div>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </twig:Card>
+            </section>
+        {% endfor %}
+
+        {% if suivi.aVenir %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>Sponsoring à venir</twig:SectionTitle>
+                <ul class="flex flex-col gap-2 text-neutre-700">
+                    {% for sponsoring in suivi.aVenir %}
+                        <li>Sponsor {{ sponsoring.niveau.label }} du {{ sponsoring.dateDebut|date('d/m/Y') }} au {{ sponsoring.dateFin|date('d/m/Y') }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        {% if suivi.passes %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>Sponsorings précédents</twig:SectionTitle>
+                <ul class="flex flex-col gap-2 text-neutre-700">
+                    {% for sponsoring in suivi.passes %}
+                        <li>Sponsor {{ sponsoring.niveau.label }} du {{ sponsoring.dateDebut|date('d/m/Y') }} au {{ sponsoring.dateFin|date('d/m/Y') }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+    </div>
+
+{% endblock %}

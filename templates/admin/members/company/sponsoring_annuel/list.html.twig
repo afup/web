@@ -1,0 +1,68 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% block content %}
+    {% set token_delete = csrf_token('admin_sponsoring_annuel_delete') %}
+    <h2>Parrainages de {{ entreprise.companyName }}</h2>
+
+    <div class="ui menu">
+        <a href="{{ path('admin_members_sponsoring_annuel_add', {entrepriseId: entreprise.id}) }}" class="item">
+            <i class="icon plus square"></i>
+            Ajouter
+        </a>
+        <a href="{{ path('admin_members_company_edit', {id: entreprise.id}) }}" class="item">
+            <i class="building icon"></i>
+            Voir la fiche de la personne morale
+        </a>
+    </div>
+
+    <div class="ui message">
+        L'entreprise apparaît comme sponsor dans l'annuaire du premier au dernier jour de la période, à condition que son profil public soit activé et sa cotisation à jour.
+    </div>
+
+    <table class="ui table striped compact celled">
+        <thead>
+        <tr>
+            <th>Niveau</th>
+            <th>Date de début</th>
+            <th>Date de fin</th>
+            <th>Avantages réalisés</th>
+            <th class="right aligned">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for sponsoring in sponsorings %}
+            <tr>
+                <td>{{ sponsoring.niveau.label }}</td>
+                <td>{{ sponsoring.dateDebut|date('d/m/Y') }}</td>
+                <td>{{ sponsoring.dateFin|date('d/m/Y') }}</td>
+                <td>{{ sponsoring.avantagesASuivre|filter(avantage => avantage.realise)|length }} sur {{ sponsoring.avantagesASuivre|length }}</td>
+                <td class="right aligned">
+                    <a href="{{ path('admin_members_sponsoring_annuel_avantages', {entrepriseId: entreprise.id, sponsoringId: sponsoring.id}) }}"
+                       data-position="left center"
+                       data-tooltip="Saisir les avantages utilisés"
+                       class="compact ui icon button">
+                        <i class="gift icon"></i>
+                    </a>
+                    <a href="{{ path('admin_members_sponsoring_annuel_edit', {entrepriseId: entreprise.id, sponsoringId: sponsoring.id}) }}"
+                       data-position="left center"
+                       data-tooltip="Modifier le parrainage"
+                       class="compact ui icon button">
+                        <i class="pencil alternate icon"></i>
+                    </a>
+                    <a href="{{ path('admin_members_sponsoring_annuel_delete', {entrepriseId: entreprise.id, sponsoringId: sponsoring.id, token: token_delete}) }}"
+                       data-position="left center"
+                       data-tooltip="Supprimer le parrainage"
+                       class="compact ui red icon button confirmable"
+                       data-confirmable-label="Êtes-vous sûr de vouloir supprimer ce parrainage ?">
+                        <i class="trash icon"></i>
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5"><em>Aucun parrainage</em></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

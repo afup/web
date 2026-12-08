@@ -1,0 +1,56 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% form_theme form 'form_theme_admin.html.twig' %}
+
+{% block content %}
+    <h2>Avantages utilisés par {{ entreprise.companyName }}</h2>
+
+    <div class="ui message">
+        Sponsor {{ sponsoring.niveau.label }} du {{ sponsoring.dateDebut|date('d/m/Y') }} au {{ sponsoring.dateFin|date('d/m/Y') }}.
+        Les gestionnaires de l'entreprise suivent cette utilisation depuis leur espace membre.
+        {% if sponsoring.avantagesInclus %}
+            <p>
+                <strong>Inclus d'office :</strong>
+                {{ sponsoring.avantagesInclus|map(avantage => avantage.libelle)|join(' · ') }}
+            </p>
+        {% endif %}
+    </div>
+
+    {{ form_start(form) }}
+    <table class="ui compact celled table">
+        <thead>
+            <tr>
+                <th>Avantage</th>
+                <th class="collapsing center aligned">Prévu</th>
+                <th class="collapsing">Utilisé</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for group in sponsoring.avantagesASuivreParRubrique %}
+                <tr class="active">
+                    <th colspan="3">{{ group.rubrique }}</th>
+                </tr>
+                {% for avantage in group.avantages %}
+                    {% set field = form[avantage.code] %}
+                    <tr{% if not field.vars.valid %} class="error"{% endif %}>
+                        <td>
+                            <label for="{{ field.vars.id }}">{{ avantage.libelle }}</label>
+                            {{ form_errors(field) }}
+                        </td>
+                        <td class="center aligned">{{ avantage.quantifiable ? avantage.quantitePrevue : '—' }}</td>
+                        <td>
+                            {% if avantage.quantifiable %}
+                                <div class="ui mini input">{{ form_widget(field, {attr: field.vars.attr|merge({style: 'width: 5em'})}) }}</div>
+                            {% else %}
+                                {{ form_widget(field) }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+    <input type="submit" value="Enregistrer" class="ui primary button">
+    <a href="{{ path('admin_members_sponsoring_annuel_list', {entrepriseId: entreprise.id}) }}" class="ui button">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}
