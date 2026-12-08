@@ -7,7 +7,7 @@ namespace AppBundle\Controller\Admin\Members\SponsoringAnnuel;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[IsGranted('ROLE_MEMBRES_WRITER')]
+#[IsGranted('ROLE_MEMBRES_READER')]
 final class ListAction extends SponsoringAnnuelController
 {
     public function __invoke(int $entrepriseId): Response
