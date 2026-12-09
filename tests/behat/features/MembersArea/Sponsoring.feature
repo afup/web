@@ -20,6 +20,12 @@ Feature: Espace membre > Personne morale > Sponsoring
     # Le sponsoring se termine dans onze mois : pas encore d'invitation à le renouveler.
     And I should not see "Pour le renouveler"
     And I should not see "Sponsorings précédents"
+    And I should see "Formations mises en avant"
+    And I should see "Helios Aerospace apparaît parmi les entreprises qui proposent des formations"
+    And I should see "Frameworks PHP"
+    And I should see "Page formations : https://formations.helios-aerospace.example/"
+    When I follow "Modifier les formations"
+    Then I should see "Formations : Helios Aerospace"
 
   @reloadDbWithTestData
   Scenario: Le gestionnaire d'un ancien sponsor ne voit que l'historique
@@ -29,6 +35,8 @@ Feature: Espace membre > Personne morale > Sponsoring
     And I should not see "Sponsoring en cours"
     And I should see "Sponsorings précédents"
     And I should see "Sponsor Argent du"
+    # Les formations mises en avant concernent les sponsors en cours.
+    And I should not see "Formations mises en avant"
 
   @reloadDbWithTestData
   Scenario: Le sponsoring est réservé aux gestionnaires de l'entreprise

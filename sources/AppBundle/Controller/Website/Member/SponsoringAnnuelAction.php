@@ -25,7 +25,7 @@ final class SponsoringAnnuelAction extends AbstractController
 
     public function __invoke(): Response
     {
-        $entreprise = $this->companyMemberRepository->find($this->authentication->getAfupUser()->getCompanyId())
+        $entreprise = $this->companyMemberRepository->findWithLastSubscription($this->authentication->getAfupUser()->getCompanyId())
             ?? throw $this->createNotFoundException('Company member not found');
 
         return $this->render('site/member/sponsoring_annuel.html.twig', [
