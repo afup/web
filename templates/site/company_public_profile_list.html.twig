@@ -23,6 +23,38 @@
             </p>
         </div>
 
+        {# Filtres en liens : l'URL filtrée se partage telle quelle. Masqués tant qu'aucune entreprise ne propose de formations. #}
+        {% if annuaire.formationsDisponibles %}
+            {% set filtre = annuaire.filtre %}
+            <nav class="flex flex-col gap-3" aria-label="Filtrer les entreprises">
+                <div class="flex flex-wrap gap-2">
+                    <twig:Button as="a" variant="{{ filtre.formations ? 'secondary' : 'tertiary' }}"
+                                 href="{{ path('company_public_profile_list') }}"
+                                 aria-current="{{ filtre.formations ? 'false' : 'page' }}">Toutes les entreprises</twig:Button>
+                    <twig:Button as="a" variant="{{ filtre.formations ? 'tertiary' : 'secondary' }}" class="flex gap-2"
+                                 href="{{ path('company_public_profile_list', {formations: 1}) }}"
+                                 aria-current="{{ filtre.formations and filtre.domaine is null ? 'page' : 'false' }}">
+                        <twig:ux:icon name="mdi:school" class="size-5" aria-hidden="true" />
+                        Proposent des formations
+                    </twig:Button>
+                </div>
+
+                {% if filtre.formations and annuaire.domainesFormation is not empty %}
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm text-neutre-700">Domaine :</span>
+                        <a href="{{ path('company_public_profile_list', {formations: 1}) }}"
+                           class="rounded-lg px-2 py-1 text-sm font-medium {{ filtre.domaine is null ? 'bg-afup-500 text-white' : 'bg-afup-100 text-afup-500 hover:bg-afup-500 hover:text-white' }}"
+                           {% if filtre.domaine is null %}aria-current="page"{% endif %}>Tous</a>
+                        {% for domaine in annuaire.domainesFormation %}
+                            <a href="{{ path('company_public_profile_list', {formations: 1, domaine: domaine.slug}) }}"
+                               class="rounded-lg px-2 py-1 text-sm font-medium {{ filtre.domaine == domaine.slug ? 'bg-afup-500 text-white' : 'bg-afup-100 text-afup-500 hover:bg-afup-500 hover:text-white' }}"
+                               {% if filtre.domaine == domaine.slug %}aria-current="page"{% endif %}>{{ domaine.libelle }}</a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </nav>
+        {% endif %}
+
         {% for section in annuaire.sections %}
             <section class="flex flex-col gap-4">
                 <twig:SectionTitle>{{ section.niveau ? 'Sponsors ' ~ section.niveau.label : 'Nos entreprises adhérentes' }}</twig:SectionTitle>
@@ -38,6 +70,12 @@
                                 <span class="text-center text-afup-800 font-semibold">{{ company_member.companyName }}</span>
                                 {% if section.niveau %}
                                     {% include 'site/partials/_badge_sponsoring.html.twig' with { niveau: section.niveau } only %}
+                                {% endif %}
+                                {% if company_member.proposeDesFormations %}
+                                    <span class="text-afup-500" title="Propose des formations">
+                                        <twig:ux:icon name="mdi:school" class="size-6" aria-hidden="true" />
+                                        <span class="sr-only">Propose des formations</span>
+                                    </span>
                                 {% endif %}
                             </twig:Card>
                         </a>

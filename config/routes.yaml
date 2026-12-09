@@ -62,6 +62,11 @@ company_public_profile_logo:
     path: /profile/company/{id}-{slug}/logo
     defaults: { _controller: AppBundle\Controller\Website\CompanyPublicProfile\LogoAction }
 
+# Compte le clic avant de rediriger vers la page formations de l'entreprise : exclue de robots.txt.
+company_public_profile_formations:
+    path: /profile/company/{id}-{slug}/formations
+    defaults: { _controller: AppBundle\Controller\Website\CompanyPublicProfile\FormationsRedirectAction }
+
 company_public_profile:
     path: /profile/company/{id}-{slug}
     defaults: { _controller: AppBundle\Controller\Website\CompanyPublicProfile\IndexAction }

@@ -1,0 +1,75 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% form_theme form 'form_theme_admin.html.twig' %}
+
+{% block content %}
+    <h2>Formations de {{ entreprise.companyName }}</h2>
+
+    <div class="ui menu">
+        <a href="{{ path('admin_members_company_edit', {id: entreprise.id}) }}" class="item">
+            <i class="building icon"></i>
+            Voir la fiche de la personne morale
+        </a>
+        <a href="{{ path('admin_members_formations') }}" class="item">
+            <i class="graduation cap icon"></i>
+            Toutes les entreprises qui proposent des formations
+        </a>
+    </div>
+
+    <div class="ui message">
+        L'entreprise apparaît parmi celles qui proposent des formations dès que l'URL de sa page formations est renseignée,
+        avec au moins un domaine. Les deux se vident ensemble.
+    </div>
+
+    {{ form_start(form) }}
+    <div class="ui segment">
+        <div class="ui form">
+            {{ form_row(form.url, {label: 'URL de la page formations'}) }}
+            <div data-max-checked="{{ constant('AppBundle\\Association\\Entity\\CompanyMember::MAX_TAGS_FORMATION') }}">
+                {{ form_row(form.tags) }}
+            </div>
+        </div>
+    </div>
+    {% if is_granted('ROLE_MEMBRES_WRITER') %}
+        <div class="ui segment">
+            {{ form_widget(form.submit, {attr: {class: 'ui primary button'}}) }}
+        </div>
+    {% else %}
+        {% do form.submit.setRendered() %}
+    {% endif %}
+    {{ form_end(form) }}
+
+    <h3>Clics vers la page formations</h3>
+    <p>Visible uniquement dans le back-office. Les robots ne sont pas comptés.</p>
+
+    <table class="ui table striped compact celled collapsing">
+        <thead>
+        <tr>
+            <th>Mois</th>
+            <th class="right aligned">Clics</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for mois, nb in clics_par_mois %}
+            <tr>
+                <td>{{ (mois ~ '-01')|date('m/Y') }}</td>
+                <td class="right aligned">{{ nb }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="2"><em>Aucun clic</em></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        {% if clics_par_mois is not empty %}
+            <tfoot>
+            <tr>
+                <th>Total</th>
+                <th class="right aligned">{{ clics_total }}</th>
+            </tr>
+            </tfoot>
+        {% endif %}
+    </table>
+
+    <script defer src="{{ asset('max-checked.js') }}"></script>
+{% endblock %}

@@ -87,3 +87,31 @@ admin_members_sponsoring_annuel_delete:
   path: /companies/{entrepriseId}/sponsorings/{sponsoringId}/delete/{token}
   defaults: {_controller: AppBundle\Controller\Admin\Members\SponsoringAnnuel\DeleteAction}
   requirements: {entrepriseId: \d+, sponsoringId: \d+}
+
+admin_members_company_formations:
+  path: /companies/{entrepriseId}/formations
+  defaults: {_controller: AppBundle\Controller\Admin\Members\FormationsEntrepriseAction}
+  requirements: {entrepriseId: \d+}
+
+admin_members_formations:
+  path: /formations
+  defaults: {_controller: AppBundle\Controller\Admin\Members\FormationsListAction}
+
+admin_members_tag_formation_list:
+  path: /tags-formation
+  defaults: {_controller: AppBundle\Controller\Admin\Members\TagFormation\ListAction}
+
+admin_members_tag_formation_add:
+  path: /tags-formation/add
+  defaults: {_controller: AppBundle\Controller\Admin\Members\TagFormation\AddAction}
+
+admin_members_tag_formation_edit:
+  path: /tags-formation/{id}/edit
+  defaults: {_controller: AppBundle\Controller\Admin\Members\TagFormation\EditAction}
+  requirements: {id: \d+}
+
+admin_members_tag_formation_delete:
+  path: /tags-formation/{id}/delete
+  methods: [GET, POST]
+  defaults: {_controller: AppBundle\Controller\Admin\Members\TagFormation\DeleteAction}
+  requirements: {id: \d+}
