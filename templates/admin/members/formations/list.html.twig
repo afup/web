@@ -1,0 +1,61 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% block content %}
+    <h2>Entreprises qui proposent des formations</h2>
+
+    <div class="ui menu">
+        <a href="{{ path('admin_members_tag_formation_list') }}" class="item">
+            <i class="tags icon"></i>
+            Domaines de formation
+        </a>
+    </div>
+
+    <div class="ui message">
+        Les clics sur le lien vers la page formations ne sont visibles que dans le back-office. Les robots ne sont pas comptés.
+    </div>
+
+    <table class="ui table striped compact celled">
+        <thead>
+        <tr>
+            <th>Entreprise</th>
+            <th>Domaines</th>
+            <th>Dans l'annuaire</th>
+            <th class="right aligned">Clics (30 jours)</th>
+            <th class="right aligned">Clics (total)</th>
+            <th class="right aligned">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for entreprise in entreprises %}
+            <tr>
+                <td>
+                    {{ entreprise.companyName }}<br>
+                    <a href="{{ entreprise.formationsUrl }}" target="_blank" rel="noopener noreferrer">{{ entreprise.formationsUrl }}</a>
+                </td>
+                <td>{{ entreprise.tagsFormation|map(tag => tag.libelle)|join(', ') }}</td>
+                <td>
+                    {% if entreprise.publicProfileDisplayable %}
+                        <span class="ui mini green label">Oui</span>
+                    {% else %}
+                        <span class="ui mini grey label">Non</span>
+                    {% endif %}
+                </td>
+                <td class="right aligned">{{ clics_30_jours[entreprise.id] ?? 0 }}</td>
+                <td class="right aligned">{{ clics_total[entreprise.id] ?? 0 }}</td>
+                <td class="right aligned">
+                    <a href="{{ path('admin_members_company_formations', {entrepriseId: entreprise.id}) }}"
+                       data-position="left center"
+                       data-tooltip="Voir les formations de {{ entreprise.companyName }}"
+                       class="compact ui icon button">
+                        <i class="graduation cap icon"></i>
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6"><em>Aucune entreprise ne propose de formations</em></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
