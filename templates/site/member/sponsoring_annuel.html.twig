@@ -86,6 +86,51 @@
             </section>
         {% endfor %}
 
+        {# Les formations font partie de la visibilité du sponsor dans l'annuaire. Les clics ne sont pas montrés aux entreprises. #}
+        {% if suivi.enCours is not empty %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>Formations mises en avant</twig:SectionTitle>
+
+                <twig:Card class="flex flex-col gap-4">
+                    {% if entreprise.proposeDesFormations %}
+                        <p class="text-neutre-700">
+                            {{ entreprise.companyName }} apparaît parmi les entreprises qui proposent des formations :
+                            dans l'annuaire, sur sa fiche publique et depuis la page d'accueil du site.
+                        </p>
+                        <ul class="flex flex-wrap gap-2" aria-label="Domaines de formation">
+                            {% for tag in entreprise.tagsFormation %}
+                                <li>
+                                    <a href="{{ path('company_public_profile_list', {formations: 1, domaine: tag.slug}) }}"
+                                       class="inline-flex rounded-lg px-2 py-1 text-sm font-medium bg-afup-100 text-afup-500 hover:bg-afup-500 hover:text-white">{{ tag.libelle }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <p class="text-sm text-neutre-700 break-all">Page formations : {{ entreprise.formationsUrl }}</p>
+                        {% if not entreprise.publicProfileDisplayable %}
+                            <twig:Alert type="warning">
+                                Votre entreprise n'apparaît pas dans l'annuaire : complétez votre
+                                <a href="{{ path('member_company_public_profile') }}" class="underline hover:no-underline">profil public</a>.
+                            </twig:Alert>
+                        {% endif %}
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <twig:Button as="a" variant="secondary" class="flex self-start"
+                                         href="{{ path('company_public_profile_list', {formations: 1}) }}">Voir dans l'annuaire</twig:Button>
+                            <twig:Button as="a" variant="secondary" class="flex self-start"
+                                         href="{{ path('member_company_formations') }}">Modifier les formations</twig:Button>
+                        </div>
+                    {% else %}
+                        <p class="text-neutre-700">
+                            Votre entreprise propose des formations ? En tant que sponsor, faites-les connaître :
+                            indiquez la page qui les présente et leurs domaines, et votre entreprise sera mise en avant
+                            dans l'annuaire auprès des personnes qui cherchent une formation.
+                        </p>
+                        <twig:Button as="a" variant="primary" class="flex self-start"
+                                     href="{{ path('member_company_formations') }}">Renseigner les formations</twig:Button>
+                    {% endif %}
+                </twig:Card>
+            </section>
+        {% endif %}
+
         {% if suivi.aVenir %}
             <section class="flex flex-col gap-4">
                 <twig:SectionTitle>Sponsoring à venir</twig:SectionTitle>

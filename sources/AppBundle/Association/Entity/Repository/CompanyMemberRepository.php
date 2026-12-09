@@ -35,10 +35,57 @@ final class CompanyMemberRepository extends EntityRepository
             ->getQuery()
             ->getResult();
 
-        return array_values(array_filter(
+        $companies = array_values(array_filter(
             $this->hydrateLastSubscription($rows),
             static fn(CompanyMember $companyMember): bool => $companyMember->isPublicProfileDisplayable(),
         ));
+        $this->loadTagsFormation($companies);
+
+        return $companies;
+    }
+
+    /**
+     * Charge en une requête les domaines de formation des entreprises qui proposent des formations,
+     * plutôt qu'une requête par entreprise (la jointure ne peut pas se faire avec le GROUP BY de la dernière cotisation).
+     *
+     * @param list<CompanyMember> $companies
+     */
+    private function loadTagsFormation(array $companies): void
+    {
+        $ids = [];
+        foreach ($companies as $company) {
+            if ($company->proposeDesFormations()) {
+                $ids[] = $company->id;
+            }
+        }
+        if ($ids === []) {
+            return;
+        }
+
+        // Les entreprises sont déjà chargées : la jointure initialise leur collection de tags.
+        $this->createQueryBuilder('c')
+            ->select('c', 't')
+            ->leftJoin('c.tagsFormation', 't')
+            ->where('c.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Entreprises qui proposent des formations, visibles dans l'annuaire ou non, par nom.
+     *
+     * @return list<CompanyMember>
+     */
+    public function findProposantDesFormations(): array
+    {
+        return $this->hydrateLastSubscription(
+            $this->createQueryBuilderWithLastSubscription()
+                ->where("c.formationsUrl IS NOT NULL AND c.formationsUrl <> ''")
+                ->orderBy('c.companyName', 'ASC')
+                ->getQuery()
+                ->getResult(),
+        );
     }
 
     /**

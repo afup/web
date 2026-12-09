@@ -99,6 +99,15 @@ class FeatureContext implements Context
         curl_exec($curl);
     }
 
+    /**
+     * Le client de test s'annonce « Symfony BrowserKit », reconnu comme un robot.
+     */
+    #[When('I browse with the User-Agent :userAgent')]
+    public function browseWithUserAgent(string $userAgent): void
+    {
+        $this->minkContext->getSession()->setRequestHeader('User-Agent', $userAgent);
+    }
+
     #[Then('the response header :arg1 should equal :arg2')]
     public function assertResponseHeaderEquals(string $headerName, string $expectedValue): void
     {

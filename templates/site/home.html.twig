@@ -155,6 +155,24 @@
         </div>
     </section>
 
+    <section>
+        <twig:Card class="flex flex-col sm:flex-row sm:items-center gap-6">
+            <div class="bg-afup-100 text-afup-500 rounded-2xl size-16 shrink-0 flex items-center justify-center">
+                <twig:ux:icon name="mdi:school" class="size-10" aria-hidden="true" />
+            </div>
+            <div class="flex flex-col gap-2 grow">
+                <twig:Card:Title size="big" class="mb-0">Se former avec les entreprises adhérentes</twig:Card:Title>
+                <p>
+                    Langage PHP, frameworks, architecture, tests, sécurité… Retrouvez dans l'annuaire les entreprises
+                    adhérentes à l'AFUP qui proposent des formations.
+                </p>
+            </div>
+            <twig:Button variant="tertiary" as="a" href="{{ path('company_public_profile_list', {formations: 1}) }}" class="flex gap-2 self-start sm:self-auto">
+                Voir les formations <twig:UX:Icon name="mingcute:arrow-right-fill" class="h-5" />
+            </twig:Button>
+        </twig:Card>
+    </section>
+
     <section class="flex flex-col sm:grid grid-flow-col grid-cols-2 gap-10">
         <twig:Card class="row-span-1">
             <twig:Card:Title size="big">Dans les antennes</twig:Card:Title>

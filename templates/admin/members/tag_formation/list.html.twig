@@ -1,0 +1,65 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% block content %}
+    <h2>Domaines de formation</h2>
+
+    {% set peut_modifier = is_granted('ROLE_MEMBRES_WRITER') %}
+
+    <div class="ui menu">
+        {% if peut_modifier %}
+            <a href="{{ path('admin_members_tag_formation_add') }}" class="item">
+                <i class="icon plus square"></i>
+                Ajouter
+            </a>
+        {% endif %}
+        <a href="{{ path('admin_members_formations') }}" class="item">
+            <i class="graduation cap icon"></i>
+            Entreprises qui proposent des formations
+        </a>
+    </div>
+
+    <div class="ui message">
+        Les entreprises choisissent jusqu'à {{ constant('AppBundle\\Association\\Entity\\CompanyMember::MAX_TAGS_FORMATION') }} domaines parmi cette liste.
+        Le renommage ne change pas l'adresse de l'annuaire filtré sur le domaine : les liens déjà partagés restent valides.
+    </div>
+
+    <table class="ui table striped compact celled">
+        <thead>
+        <tr>
+            <th>Libellé</th>
+            <th>Adresse</th>
+            <th class="right aligned">Entreprises</th>
+            {% if peut_modifier %}<th class="right aligned">Actions</th>{% endif %}
+        </tr>
+        </thead>
+        <tbody>
+        {% for tag in tags %}
+            <tr>
+                <td>{{ tag.libelle }}</td>
+                <td><code>?formations=1&amp;domaine={{ tag.slug }}</code></td>
+                <td class="right aligned">{{ nb_entreprises[tag.id] ?? 0 }}</td>
+                {% if peut_modifier %}
+                <td class="right aligned">
+                    <a href="{{ path('admin_members_tag_formation_edit', {id: tag.id}) }}"
+                       data-position="left center"
+                       data-tooltip="Renommer {{ tag.libelle }}"
+                       class="compact ui icon button">
+                        <i class="pencil alternate icon"></i>
+                    </a>
+                    <a href="{{ path('admin_members_tag_formation_delete', {id: tag.id}) }}"
+                       data-position="left center"
+                       data-tooltip="Supprimer {{ tag.libelle }}"
+                       class="compact ui red icon button">
+                        <i class="trash icon"></i>
+                    </a>
+                </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="{{ peut_modifier ? 4 : 3 }}"><em>Aucun domaine de formation</em></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

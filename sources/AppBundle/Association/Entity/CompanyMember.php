@@ -8,6 +8,8 @@ use AppBundle\Association\CompanyMembership\SubscriptionManagement;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
 use AppBundle\Association\Enum\PersonneMoraleEtat;
 use Cocur\Slugify\Slugify;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -15,6 +17,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: 'afup_personnes_morales')]
 class CompanyMember
 {
+    public const int MAX_TAGS_FORMATION = 5;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: 'smallint', options: ['unsigned' => true])]
@@ -98,6 +102,19 @@ class CompanyMember
     public ?string $membershipReason = null;
 
     /**
+     * Page formations de l'entreprise : renseignée avec au moins un domaine de formation (voir FormationsEntrepriseData).
+     */
+    #[ORM\Column(name: 'formations_url', nullable: true)]
+    public ?string $formationsUrl = null;
+
+    /** @var Collection<int, TagFormation> */
+    #[ORM\ManyToMany(targetEntity: TagFormation::class)]
+    #[ORM\JoinTable(name: 'afup_personne_morale_tag_formation')]
+    #[ORM\JoinColumn(name: 'id_personne_morale', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'id_tag_formation', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    private Collection $tagsFormation;
+
+    /**
      * Non persisté : invitations saisies dans le formulaire d'adhésion entreprise.
      *
      * @var array<int, CompanyMemberInvitation|null>
@@ -109,6 +126,43 @@ class CompanyMember
      * CompanyMemberRepository (findById, loadAll, search, findDisplayableCompanies).
      */
     public ?\DateTimeImmutable $lastSubscription = null;
+
+    public function __construct()
+    {
+        $this->tagsFormation = new ArrayCollection();
+    }
+
+    public function proposeDesFormations(): bool
+    {
+        return null !== $this->formationsUrl && '' !== $this->formationsUrl;
+    }
+
+    /**
+     * @return list<TagFormation> par ordre alphabétique
+     */
+    public function getTagsFormation(): array
+    {
+        $tags = $this->tagsFormation->toArray();
+        usort($tags, static fn(TagFormation $a, TagFormation $b): int => strcasecmp($a->libelle, $b->libelle));
+
+        return $tags;
+    }
+
+    /**
+     * @param list<TagFormation> $tags
+     */
+    public function setTagsFormation(array $tags): void
+    {
+        $this->tagsFormation->clear();
+        foreach ($tags as $tag) {
+            $this->tagsFormation->add($tag);
+        }
+    }
+
+    public function hasTagFormation(string $slug): bool
+    {
+        return $this->tagsFormation->exists(static fn(int $key, TagFormation $tag): bool => $tag->slug === $slug);
+    }
 
     /**
      * Invitations réellement saisies, en conservant leur position dans le formulaire
