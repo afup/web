@@ -86,6 +86,16 @@ class SponsoringAnnuel
     }
 
     /**
+     * Avantages à suivre dont l'utilisation se saisit en admin : ceux suivis par le profil public se mettent à jour seuls.
+     *
+     * @return list<SponsoringAnnuelAvantage>
+     */
+    public function getAvantagesASaisir(): array
+    {
+        return array_values(array_filter($this->getAvantagesASuivre(), static fn(SponsoringAnnuelAvantage $avantage): bool => !$avantage->isSuiviParProfilPublic()));
+    }
+
+    /**
      * @return list<SponsoringAnnuelAvantage>
      */
     public function getAvantagesInclus(): array

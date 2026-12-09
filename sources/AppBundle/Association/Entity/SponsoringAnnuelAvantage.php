@@ -91,9 +91,22 @@ class SponsoringAnnuelAvantage
         $this->quantiteUtilisee = $quantiteUtilisee;
     }
 
+    public function isSuiviParProfilPublic(): bool
+    {
+        return AvantageSponsoring::tryFrom($this->code)?->isSuiviParProfilPublic() ?? false;
+    }
+
     public function isRealise(): bool
     {
-        return $this->inclusDOffice || $this->quantiteUtilisee >= $this->quantitePrevue;
+        if ($this->inclusDOffice) {
+            return true;
+        }
+
+        if ($this->isSuiviParProfilPublic()) {
+            return $this->sponsoring->entreprise->getMissingPublicProfileInformation() === [];
+        }
+
+        return $this->quantiteUtilisee >= $this->quantitePrevue;
     }
 
     public function getPourcentage(): int

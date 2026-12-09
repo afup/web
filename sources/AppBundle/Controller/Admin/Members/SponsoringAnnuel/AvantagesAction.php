@@ -29,14 +29,14 @@ final class AvantagesAction extends SponsoringAnnuelController
         $sponsoring = $this->getSponsoring($entreprise, $sponsoringId);
 
         $data = [];
-        foreach ($sponsoring->getAvantagesASuivre() as $avantage) {
+        foreach ($sponsoring->getAvantagesASaisir() as $avantage) {
             $data[$avantage->code] = $avantage->quantifiable ? $avantage->getQuantiteUtilisee() : $avantage->isRealise();
         }
 
         $form = $this->createForm(AvantagesUtilisesType::class, $data, ['sponsoring' => $sponsoring]);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            foreach ($sponsoring->getAvantagesASuivre() as $avantage) {
+            foreach ($sponsoring->getAvantagesASaisir() as $avantage) {
                 $utilise = $form->get($avantage->code)->getData();
                 \assert(\is_int($utilise) || \is_bool($utilise));
                 $avantage->enregistrerUtilisation((int) $utilise);

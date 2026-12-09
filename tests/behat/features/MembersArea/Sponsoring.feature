@@ -12,7 +12,11 @@ Feature: Espace membre > Personne morale > Sponsoring
     And I should see "Annonce du sponsoring sur LinkedIn, Bluesky et Mastodon Fait"
     And I should see "« Notre sponsor présente » dans la veille 1 / 4"
     And I should see "Proposition de bêta-test aux membres À venir"
-    And I should see "Page dédiée aux sponsors sur afup.org Inclus"
+    And I should see "Page dédiée aux sponsors sur afup.org À venir"
+    And I should see "Logo dans les slides d'introduction des meetups des antennes Inclus"
+    # Le profil public de Helios n'a pas de description : l'annuaire reste à compléter.
+    And I should see "Présence dans l'annuaire des entreprises Disponible"
+    And I should see "il manque la description"
     # Le sponsoring se termine dans onze mois : pas encore d'invitation à le renouveler.
     And I should not see "Pour le renouveler"
     And I should not see "Sponsorings précédents"

@@ -57,6 +57,7 @@ final class NiveauSponsoringTest extends TestCase
     {
         foreach (AvantageSponsoring::cases() as $avantage) {
             self::assertFalse($avantage->isInclusDOffice() && $avantage->isQuantifiable(), $avantage->label());
+            self::assertFalse($avantage->isSuiviParProfilPublic() && ($avantage->isInclusDOffice() || $avantage->isQuantifiable()), $avantage->label());
         }
     }
 }
