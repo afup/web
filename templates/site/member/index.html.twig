@@ -31,6 +31,15 @@
             </twig:Alert>
         {% endif %}
 
+        {% if sponsor_without_formations %}
+            <twig:Alert type="warning" class="flex flex-col gap-3">
+                <p class="font-semibold">Votre entreprise est sponsor de l'AFUP mais n'a pas renseigné ses formations.</p>
+                <p class="text-sm">Si vous proposez des formations, indiquez la page qui les présente et leurs domaines : votre entreprise sera mise en avant dans l’annuaire auprès des personnes qui cherchent une formation.</p>
+                <twig:Button as="a" variant="primary" class="flex self-start"
+                             href="{{ path('member_company_formations') }}">Renseigner les formations</twig:Button>
+            </twig:Alert>
+        {% endif %}
+
         {% if display_link_to_general_meeting_vote %}
             <twig:Button as="a" variant="primary" class="flex self-start px-8 py-3 text-xl"
                          href="{{ path('member_general_meeting') }}">Voter lors de l'assemblée générale</twig:Button>
@@ -103,6 +112,13 @@
                     </twig:Card>
                 {% endif %}
 
+                <twig:Card class="flex flex-col gap-3">
+                    <p class="text-afup-800"><span class="font-semibold">Formations</span></p>
+                    <p class="text-sm text-neutre-700 grow">Langage PHP, frameworks, architecture, tests, sécurité… Trouvez une formation auprès des entreprises adhérentes à l’AFUP.</p>
+                    <twig:Button as="a" variant="secondary" class="flex self-start"
+                                 href="{{ path('company_public_profile_list', {formations: 1}) }}">Voir les entreprises qui proposent des formations</twig:Button>
+                </twig:Card>
+
             </div>
         </section>
 
@@ -127,6 +143,12 @@
                         <p class="text-afup-800 font-semibold grow">Profil public</p>
                         <twig:Button as="a" variant="secondary" class="flex self-start"
                                      href="{{ path('member_company_public_profile') }}" title="Modifier le profil public">Modifier</twig:Button>
+                    </twig:Card>
+
+                    <twig:Card class="flex flex-col gap-3">
+                        <p class="text-afup-800 font-semibold grow">Formations proposées</p>
+                        <twig:Button as="a" variant="secondary" class="flex self-start"
+                                     href="{{ path('member_company_formations') }}" title="Modifier les formations proposées">Modifier</twig:Button>
                     </twig:Card>
 
                     <twig:Card class="flex flex-col gap-3">

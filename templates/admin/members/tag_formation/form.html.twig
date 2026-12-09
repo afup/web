@@ -1,0 +1,19 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% form_theme form 'form_theme_admin.html.twig' %}
+
+{% block content %}
+    <h2>{{ title }}</h2>
+
+    {{ form_start(form) }}
+    <div class="ui segment">
+        <div class="ui form">
+            {{ form_row(form.libelle) }}
+        </div>
+    </div>
+    <div class="ui segment">
+        {{ form_widget(form.submit) }}
+        <a href="{{ path('admin_members_tag_formation_list') }}" class="ui button">Annuler</a>
+    </div>
+    {{ form_end(form) }}
+{% endblock %}
