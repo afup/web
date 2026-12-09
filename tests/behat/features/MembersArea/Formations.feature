@@ -74,6 +74,8 @@ Feature: Espace membre > Personne morale > Formations
     Then I should see "Votre entreprise est sponsor de l'AFUP mais n'a pas renseigné ses formations."
     When I follow "Renseigner les formations"
     Then I should see "Formations : Helios Aerospace"
+    When I am on "/member/company/sponsoring"
+    Then I should see "Votre entreprise propose des formations ? En tant que sponsor, faites-les connaître"
 
   @reloadDbWithTestData
   Scenario: Un ancien sponsor n'est pas invité à renseigner ses formations
