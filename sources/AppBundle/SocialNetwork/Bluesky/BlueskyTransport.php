@@ -35,7 +35,7 @@ final class BlueskyTransport implements Transport
         $record = [
             '$type' => 'app.bsky.feed.post',
             'text' => $status->text,
-            'createdAt' => date('Y-m-d\\TH:i:s.u\\Z'),
+            'createdAt' => gmdate('Y-m-d\\TH:i:s.u\\Z'),
         ];
 
         if ($status->embed !== null) {
