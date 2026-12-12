@@ -28,8 +28,9 @@
                         </p>
                     </div>
 
-                    {% if suivi.renouvellementAPrevoir(sponsoring) %}
-                        <twig:Alert type="warning">
+                    {% set rappel = suivi.rappelRenouvellement(sponsoring) %}
+                    {% if rappel %}
+                        <twig:Alert :type="rappel.typeAlerte">
                             Votre sponsoring se termine le {{ sponsoring.dateFin|date('d/m/Y') }}.
                             Pour le renouveler, écrivez-nous à <a href="mailto:sponsors@afup.org" class="underline hover:no-underline">sponsors@afup.org</a>.
                         </twig:Alert>
