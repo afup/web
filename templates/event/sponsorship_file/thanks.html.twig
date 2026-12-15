@@ -29,7 +29,7 @@
                 <a href="mailto:sponsors@afup.org" class="text-afup-500 hover:underline">sponsors@afup.org</a>
             </p>
 
-            <div class="flex flex-col sm:flex-row gap-4 mt-4">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:justify-center gap-4 mt-4">
                 {# Sans évènement à venir, on renvoie vers les actions de l'association #}
                 {% if event is defined and event.dateEnd is not null and event.dateEnd > date() %}
                     <twig:Button as="a" variant="primary" href="https://event.afup.org/{{ event.path|url_encode }}/" class="px-8 py-3 text-base">
@@ -40,7 +40,10 @@
                         {{ 'Découvrir nos actions'|trans }}
                     </twig:Button>
                 {% endif %}
-                <twig:Button as="a" variant="secondary" href="{{ path('home') }}" class="px-8 py-3 text-base">
+                <twig:Button as="a" variant="secondary" href="{{ path('company_public_profile_list') }}" class="px-8 py-3 text-base">
+                    {{ 'Découvrir nos entreprises partenaires'|trans }}
+                </twig:Button>
+                <twig:Button as="a" variant="secondary-outline" href="{{ path('home') }}" class="px-8 py-3 text-base">
                     {{ "Retour à l'accueil"|trans }}
                 </twig:Button>
             </div>
