@@ -20,6 +20,8 @@ Feature: Site Public - Devenir sponsor
     And I should not see "Cette valeur n'est pas une adresse e-mail valide."
     And I should see "Merci"
     And I should see "Vous allez recevoir le dossier par mail dans quelques minutes."
+    And I should see "Découvrir l'événement"
+    And I should not see "Découvrir nos actions"
     And I should only receive the following emails:
       | to                   | subject                                           |
       | <sponsors@afup.org>  | forum - Nouvelle demande de dossier de sponsoring |
@@ -70,6 +72,8 @@ Feature: Site Public - Devenir sponsor
     Then the url should match "/become-sponsor/thank-you"
     And I should see "Merci"
     And I should see "Vous allez recevoir le dossier par mail dans quelques minutes."
+    And I should see "Découvrir nos actions"
+    And I should not see "Découvrir l'événement"
     And I should only receive the following emails:
       | to                   | subject                                   |
       | <sponsors@afup.org>  | Nouvelle demande de dossier de sponsoring |
