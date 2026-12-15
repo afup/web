@@ -30,9 +30,16 @@
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4 mt-4">
-                <twig:Button as="a" variant="primary" href="https://event.afup.org" class="px-8 py-3 text-base">
-                    {{ "Découvrir l'événement"|trans }}
-                </twig:Button>
+                {# Sans évènement à venir, on renvoie vers les actions de l'association #}
+                {% if event is defined and event.dateEnd is not null and event.dateEnd > date() %}
+                    <twig:Button as="a" variant="primary" href="https://event.afup.org/{{ event.path|url_encode }}/" class="px-8 py-3 text-base">
+                        {{ "Découvrir l'événement"|trans }}
+                    </twig:Button>
+                {% else %}
+                    <twig:Button as="a" variant="primary" href="/association/techletter" class="px-8 py-3 text-base">
+                        {{ 'Découvrir nos actions'|trans }}
+                    </twig:Button>
+                {% endif %}
                 <twig:Button as="a" variant="secondary" href="{{ path('home') }}" class="px-8 py-3 text-base">
                     {{ "Retour à l'accueil"|trans }}
                 </twig:Button>
