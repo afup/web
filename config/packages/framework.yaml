@@ -51,3 +51,9 @@ when@test:
             only_exceptions: false
             collect: false
         ide: '%env(default::resolve:SYMFONY_IDE)%'
+
+when@prod:
+    framework:
+        router:
+            # Hôte des URL absolues générées hors requête web (commandes du cron : liens des messages Slack, mails)
+            default_uri: 'https://afup.org'
