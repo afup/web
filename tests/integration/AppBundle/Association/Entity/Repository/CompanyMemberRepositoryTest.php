@@ -8,11 +8,15 @@ use Afup\Tests\Support\IntegrationTestCase;
 use AppBundle\Association\Entity\CompanyMember;
 use AppBundle\Association\Enum\PersonneMoraleEtat;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
+use AppBundle\Association\Entity\Repository\TagFormationRepository;
+use AppBundle\Association\Entity\TagFormation;
 use AppBundle\Association\MemberType;
 use AppBundle\Association\Model\User;
 use AppBundle\MembershipFee\Entity\Cotisation;
 use AppBundle\MembershipFee\Entity\Repository\CotisationRepository;
 use Doctrine\DBAL\Connection;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\PersistentCollection;
 
 final class CompanyMemberRepositoryTest extends IntegrationTestCase
 {
@@ -120,6 +124,42 @@ final class CompanyMemberRepositoryTest extends IntegrationTestCase
         $companies = $this->repository->findDisplayableCompanies();
 
         self::assertSame(['À jour'], array_map(static fn(CompanyMember $c): string => $c->companyName, $companies));
+    }
+
+    public function testCompaniesOfferingTraining(): void
+    {
+        $tags = self::getContainer()->get(TagFormationRepository::class)->findAllOrdered();
+        $avecFormations = $this->createCompany('Avec formations', publicProfile: true);
+        $avecFormations->formationsUrl = 'https://example.com/formations';
+        $avecFormations->setTagsFormation([$tags[1], $tags[0]]);
+        $this->repository->save($avecFormations);
+        $this->createMembershipFee(MemberType::MemberCompany, $avecFormations->id, new \DateTime('+1 month'));
+        $sansFormations = $this->createCompany('Sans formations', publicProfile: true);
+        $this->createMembershipFee(MemberType::MemberCompany, $sansFormations->id, new \DateTime('+1 month'));
+        $privee = $this->createCompany('Privée avec formations');
+        $privee->formationsUrl = 'https://example.org/formations';
+        $privee->setTagsFormation([$tags[2]]);
+        $this->repository->save($privee);
+        self::getContainer()->get(EntityManagerInterface::class)->clear();
+
+        self::assertSame(
+            ['Avec formations', 'Privée avec formations'],
+            array_map(static fn(CompanyMember $c): string => $c->companyName, $this->repository->findProposantDesFormations()),
+        );
+
+        self::getContainer()->get(EntityManagerInterface::class)->clear();
+        $companies = $this->repository->findDisplayableCompanies();
+        $parNom = array_combine(array_map(static fn(CompanyMember $c): string => $c->companyName, $companies), $companies);
+
+        // Les tags sont chargés avec l'annuaire, sans requête par entreprise.
+        $collection = new \ReflectionProperty(CompanyMember::class, 'tagsFormation')->getValue($parNom['Avec formations']);
+        self::assertInstanceOf(PersistentCollection::class, $collection);
+        self::assertTrue($collection->isInitialized());
+        self::assertSame(
+            [$tags[0]->libelle, $tags[1]->libelle],
+            array_map(static fn(TagFormation $tag): string => $tag->libelle, $parNom['Avec formations']->getTagsFormation()),
+        );
+        self::assertFalse($parNom['Sans formations']->proposeDesFormations());
     }
 
     public function testLoadAll(): void

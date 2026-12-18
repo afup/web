@@ -15,6 +15,10 @@
             <i class="star icon"></i>
             Voir les sponsorings
         </a>
+        <a href="{{ path('admin_members_company_formations', {entrepriseId: company.id}) }}" class="item">
+            <i class="graduation cap icon"></i>
+            Voir les formations
+        </a>
     </div>
     {% include 'admin/members/company/form.html.twig' %}
 

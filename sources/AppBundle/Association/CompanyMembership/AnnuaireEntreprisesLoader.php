@@ -19,7 +19,7 @@ final readonly class AnnuaireEntreprisesLoader
         private ClockInterface $clock,
     ) {}
 
-    public function load(): AnnuaireEntreprises
+    public function load(FiltreAnnuaire $filtre = new FiltreAnnuaire()): AnnuaireEntreprises
     {
         $aujourdhui = $this->clock->now();
 
@@ -27,6 +27,7 @@ final readonly class AnnuaireEntreprisesLoader
             $this->companyMemberRepository->findDisplayableCompanies(),
             NiveauxSponsoringEnCours::fromSponsorings($this->sponsoringAnnuelRepository->findEnCours($aujourdhui)),
             $aujourdhui,
+            $filtre,
         );
     }
 

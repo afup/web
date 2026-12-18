@@ -2,3 +2,4 @@ Sitemap: https://afup.org/sitemap.xml
 
 User-agent: *
 Disallow: /talks/*/joindin
+Disallow: /profile/company/*/formations

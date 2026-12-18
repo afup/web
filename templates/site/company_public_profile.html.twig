@@ -82,6 +82,36 @@
             {% endif %}
         </section>
 
+        {% if company_member.proposeDesFormations %}
+            <section class="flex flex-col gap-4">
+                <twig:SectionTitle>Formations</twig:SectionTitle>
+                <p class="text-neutre-700">{{ company_member.companyName }} propose des formations.</p>
+
+                {% if company_member.tagsFormation is not empty %}
+                    <ul class="flex flex-wrap gap-2" aria-label="Domaines de formation">
+                        {% for tag in company_member.tagsFormation %}
+                            <li>
+                                <a href="{{ path('company_public_profile_list', {formations: 1, domaine: tag.slug}) }}"
+                                   class="inline-flex rounded-lg px-2 py-1 text-sm font-medium bg-afup-100 text-afup-500 hover:bg-afup-500 hover:text-white">{{ tag.libelle }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {# Lien de suivi des clics : la redirection compte le clic puis envoie vers la page formations de l'entreprise. #}
+                <twig:Button as="a" variant="primary" class="flex gap-2 self-start"
+                             href="{{ path('company_public_profile_formations', {id: company_member.id, slug: company_member.slug}) }}"
+                             target="_blank" rel="sponsored nofollow noopener noreferrer">
+                    Voir les formations
+                    <twig:ux:icon name="mingcute:external-link-fill" class="size-4" aria-hidden="true" />
+                </twig:Button>
+
+                <p class="text-sm text-neutre-400">
+                    L'AFUP référence les entreprises adhérentes qui proposent des formations, mais n'est pas responsable de ces formations.
+                </p>
+            </section>
+        {% endif %}
+
         <section class="flex flex-col gap-4">
             <twig:SectionTitle>Présente dans les antennes</twig:SectionTitle>
             {% if antennes is not empty %}
