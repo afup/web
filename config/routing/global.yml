@@ -11,6 +11,14 @@ old_home_redirect:
     route: 'home'
     permanent: true
 
+actions:
+  path: /actions
+  controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+  defaults:
+    template: 'site/actions.html.twig'
+  options:
+    sitemap: true
+
 become_sponsor_generic:
   path: /become-sponsor
   defaults: { _controller: AppBundle\Controller\Event\Lead\BecomeSponsorGenericAction }
