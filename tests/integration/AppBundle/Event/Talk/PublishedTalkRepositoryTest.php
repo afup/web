@@ -9,7 +9,9 @@ use AppBundle\Event\Model\Repository\SpeakerRepository;
 use AppBundle\Event\Model\Talk;
 use AppBundle\Event\Speaker\SpeakerProfileResolver;
 use AppBundle\Event\Speaker\SpeakerTalk;
+use AppBundle\Event\Talk\PublishedSpeaker;
 use AppBundle\Event\Talk\PublishedTalkRepository;
+use AppBundle\Event\Talk\TalkWithEvent;
 use Doctrine\DBAL\Connection;
 
 final class PublishedTalkRepositoryTest extends IntegrationTestCase
@@ -107,6 +109,30 @@ final class PublishedTalkRepositoryTest extends IntegrationTestCase
             ], $speakerTalks),
         );
         self::assertSame([], new PublishedTalkRepository($this->connection)->getSpeakerTalks([]));
+    }
+
+    public function testTalksBySpeakerEmailsReturnPublishedTalksWithAllTheirSpeakers(): void
+    {
+        // Talk publié co-animé : le speaker 30 (email cherché) et le speaker 40 (non cherché).
+        $this->insertTalk(110, 1, 30, 'Talk à deux', Talk::TYPE_FULL_LONG, strtotime('2019-10-24 14:00:00'));
+        $this->connection->insert('afup_conferenciers_sessions', ['session_id' => 110, 'conferencier_id' => 40]);
+
+        // Casse différente ; le talk à venir (300) du speaker 30 est exclu.
+        $talks = new PublishedTalkRepository($this->connection)->getTalksBySpeakerEmails(['Speaker10@Example.com', 'speaker30@example.com']);
+
+        self::assertSame(
+            [
+                [110, 'Forum PHP 2019', '2019-10-24 14:00', [30, 40]],
+                [100, 'Forum PHP 2019', '2019-10-24 10:00', [10]],
+            ],
+            array_map(static fn(TalkWithEvent $talk): array => [
+                $talk->talk->id,
+                $talk->event->title,
+                $talk->startsAt->format('Y-m-d H:i'),
+                array_map(static fn(PublishedSpeaker $speaker): int => $speaker->id, $talk->speakers),
+            ], $talks),
+        );
+        self::assertSame([], new PublishedTalkRepository($this->connection)->getTalksBySpeakerEmails([]));
     }
 
     public function testResolverBuildsTheProfileOfASpeakerAcrossEditions(): void
