@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace AppBundle\Controller\Admin\Members;
 
+use AppBundle\Association\Event\NewMemberEvent;
 use AppBundle\Association\Form\UserEditType;
 use AppBundle\Association\Model\Repository\UserRepository;
 use AppBundle\Association\Model\User;
 use AppBundle\Association\UserMembership\UserService;
 use AppBundle\AuditLog\Audit;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -23,6 +25,7 @@ class UserAddAction extends AbstractController
         private readonly UserService $userService,
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly Audit $audit,
+        private readonly EventDispatcherInterface $eventDispatcher,
     ) {}
 
     public function __invoke(Request $request): Response
@@ -46,6 +49,7 @@ class UserAddAction extends AbstractController
             }
 
             $this->userRepository->create($user);
+            $this->eventDispatcher->dispatch(new NewMemberEvent($user));
             $this->audit->log('Ajout de la personne physique ' . $user->getFirstName() . ' ' . $user->getLastName());
             $this->addFlash('notice', 'La personne physique a été ajoutée');
 

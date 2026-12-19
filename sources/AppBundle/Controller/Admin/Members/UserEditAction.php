@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace AppBundle\Controller\Admin\Members;
 
 use AppBundle\Association\Form\UserBadgeType;
+use AppBundle\Association\Event\UserUpdatedEvent;
 use AppBundle\Association\Form\UserEditType;
 use AppBundle\Association\Model\Repository\UserRepository;
 use AppBundle\AuditLog\Audit;
 use AppBundle\Security\ManageUserVoter;
 use AppBundle\Event\Entity\Repository\UserBadgeRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -24,6 +26,7 @@ class UserEditAction extends AbstractController
         private readonly UserBadgeRepository $userBadgeRepository,
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly Audit $audit,
+        private readonly EventDispatcherInterface $eventDispatcher,
     ) {}
 
     public function __invoke(Request $request): Response
@@ -51,6 +54,7 @@ class UserEditAction extends AbstractController
             }
 
             $this->userRepository->edit($user);
+            $this->eventDispatcher->dispatch(new UserUpdatedEvent($user));
             $this->audit->log('Modification de la personne physique ' . $user->getFirstName() . ' ' . $user->getLastName() . ' (' . $user->getId() . ')');
             // Redirection sur la liste filtrée
             $this->addFlash('notice', 'La personne physique a été modifiée');
