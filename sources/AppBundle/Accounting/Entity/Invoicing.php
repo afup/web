@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace AppBundle\Accounting\Entity;
 
-use Afup\Site\Utils\Utils;
 use AppBundle\Accounting\Entity\Repository\InvoicingRepository;
 use AppBundle\Accounting\InvoicingCurrency;
 use AppBundle\Accounting\InvoicingPaymentStatus;
@@ -129,14 +128,5 @@ class Invoicing
     {
         $this->details->add($detail);
         $detail->facture = $this;
-    }
-
-    public function getPaymentUrlRef(): string
-    {
-        if (empty($this->numeroFacture)) {
-            return '';
-        }
-
-        return urlencode(Utils::cryptFromText($this->id));
     }
 }

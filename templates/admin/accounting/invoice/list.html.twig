@@ -101,7 +101,7 @@
                                 <i class="check icon"></i>
                             </button>
                         </form>
-                        <a href="{{ url('payment_invoice', {ref: line.paymentUrlRef}) }}"
+                        <a href="{{ url('payment_invoice', {ref: invoicing_payment_ref(line)}) }}"
                            data-position="left center"
                            data-tooltip="Récupérer le lien de paiement en ligne"
                            class="compact ui icon button"

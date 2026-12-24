@@ -110,38 +110,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/Afup/Utils/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot cast mixed to string\\.$#',
-	'identifier' => 'cast.string',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/Afup/Utils/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Afup\\\\Site\\\\Utils\\\\Utils\\:\\:cryptFromText\\(\\) has parameter \\$text with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/Afup/Utils/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Afup\\\\Site\\\\Utils\\\\Utils\\:\\:decryptFromText\\(\\) has parameter \\$text with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/Afup/Utils/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Afup\\\\Site\\\\Utils\\\\Utils\\:\\:get_gravatar\\(\\) has parameter \\$atts with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/Afup/Utils/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function base64_encode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/Afup/Utils/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/Afup/Utils/Utils.php',
 ];
