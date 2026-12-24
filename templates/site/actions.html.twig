@@ -1,0 +1,92 @@
+{% extends 'layouts/site.html.twig' %}
+{% set menu_current_feuille_id = constant('Afup\\Site\\Corporate\\Feuille::ID_FEUILLE_NOS_ACTIONS') %}
+
+{% block title %}Nos actions - AFUP{% endblock %}
+
+{% block description %}En parallèle de ses événements, l'AFUP mène toute l'année des actions pour la communauté PHP : veille, mentorat, accompagnement des speakers, baromètre des salaires, jeu PUFA.{% endblock %}
+
+{% block content %}
+
+    <div class="bg-gradient-to-br from-afup-900 via-afup-800 to-afup-700">
+        <div class="container mx-auto px-4 py-12 sm:px-28 sm:py-16 flex flex-col items-start gap-6">
+            <h1 class="font-titre text-3xl sm:text-4xl leading-tight text-white">Nos actions</h1>
+
+            <p class="text-white/90 max-w-2xl">
+                En parallèle du Forum PHP et de l'AFUP Day, l'AFUP mène toute l'année des actions
+                pour la communauté PHP francophone.
+            </p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-6 sm:px-28 sm:py-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+
+            <twig:Card class="flex flex-col items-start gap-3 p-6 sm:p-8">
+                <div class="flex items-center justify-center self-center h-28">
+                    <img src="{{ asset('images/actions/veille.webp') }}" alt="" width="109" height="120" class="h-28 w-auto" />
+                </div>
+                <h2 class="font-titre font-bold text-lg text-afup-800">Veille</h2>
+                <p class="text-neutre-700 grow">
+                    Tous les 15 jours, une sélection des informations à ne pas rater sur PHP et les technologies
+                    connexes, faite par les expert·es de l'association. La Veille de l'AFUP est un avantage associé à
+                    l'adhésion à l'AFUP&nbsp;: elle est ainsi réservée aux membres, qui activent la réception depuis
+                    leur espace membre.
+                </p>
+                <a href="{{ path('techletter') }}" class="text-afup-500 underline hover:no-underline">Découvrir la veille</a>
+            </twig:Card>
+
+            <twig:Card class="flex flex-col items-start gap-3 p-6 sm:p-8">
+                <div class="flex items-center justify-center self-center h-28">
+                    <twig:ux:icon name="mingcute:message-3-fill" class="size-20 text-afup-600" />
+                </div>
+                <h2 class="font-titre font-bold text-lg text-afup-800">Mentorat</h2>
+                <p class="text-neutre-700 grow">
+                    Un programme gratuit pour les personnes en formation, en reconversion ou qui s'interrogent sur
+                    leur carrière&nbsp;: une ou deux heures d'échange, ou un suivi plus long avec un·e mentor·e bénévole
+                    de la communauté PHP.
+                </p>
+                <a href="{{ path('cms_page_display', {code: '1038-programme-mentorat'}) }}" class="text-afup-500 underline hover:no-underline">Découvrir le mentorat</a>
+            </twig:Card>
+
+            <twig:Card class="flex flex-col items-start gap-3 p-6 sm:p-8">
+                <div class="flex items-center justify-center self-center h-28">
+                    <twig:ux:icon name="mingcute:presentation-1-fill" class="size-20 text-afup-600" />
+                </div>
+                <h2 class="font-titre font-bold text-lg text-afup-800">Accompagnement des speakers</h2>
+                <p class="text-neutre-700 grow">
+                    Au Forum PHP et à l'AFUP Day, les personnes qui débutent comme speaker peuvent être
+                    accompagnées gratuitement par un·e conférencier·e expérimenté·e&nbsp;: conseils sur le fond
+                    et la forme, relecture des slides, répétition en meetup.
+                </p>
+                <a href="{{ path('cms_page_display', {code: '1061-accompagnement-speakers'}) }}" class="text-afup-500 underline hover:no-underline">Découvrir l'accompagnement</a>
+            </twig:Card>
+
+            <twig:Card class="flex flex-col items-start gap-3 p-6 sm:p-8">
+                <div class="flex items-center justify-center self-center h-28">
+                    <img src="{{ asset('images/actions/barometre.webp') }}" alt="" width="109" height="120" class="h-28 w-auto" />
+                </div>
+                <h2 class="font-titre font-bold text-lg text-afup-800">Baromètre des salaires</h2>
+                <p class="text-neutre-700 grow">
+                    Depuis 2013, une enquête annuelle auprès des développeurs et développeuses PHP sur les salaires
+                    et l'écosystème en France, avec des résultats filtrables pour permettre de se positionner dans
+                    le panorama actuel de notre secteur.
+                </p>
+                <a href="https://barometre.afup.org" class="text-afup-500 underline hover:no-underline">Consulter le baromètre</a>
+            </twig:Card>
+
+            <twig:Card class="flex flex-col items-start gap-3 p-6 sm:p-8">
+                <div class="flex items-center justify-center self-center h-28">
+                    <img src="{{ asset('images/actions/pufa.webp') }}" alt="" width="109" height="120" class="h-28 w-auto" />
+                </div>
+                <h2 class="font-titre font-bold text-lg text-afup-800">PUFA</h2>
+                <p class="text-neutre-700 grow">
+                    Vous pensez connaître PHP sur le bout des doigts&nbsp;? Prouvez-le&nbsp;! Devinez la fonction
+                    ou le mot-clé PHP caché en un minimum d'essais.
+                </p>
+                <a href="https://pufa.afup.org" class="text-afup-500 underline hover:no-underline">Relever le défi</a>
+            </twig:Card>
+
+        </div>
+    </div>
+
+{% endblock %}
