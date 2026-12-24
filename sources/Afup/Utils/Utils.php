@@ -38,31 +38,4 @@ class Utils
         }
         return $url;
     }
-
-    public static function cryptFromText($text): string
-    {
-        // return base64_encode(mcrypt_cbc(MCRYPT_TripleDES, 'PaiementFactureAFUP_AFUP', $text, MCRYPT_ENCRYPT, '@PaiFact'));
-        $text = (string) $text;
-        if (strlen($text) % 8 !== 0) {
-            $text = str_pad($text, strlen($text) + 8 - strlen($text) % 8, "\0");
-        }
-
-        $key = 'PaiementFactureAFUP_AFUP';
-        $iv = '@PaiFact';
-
-        return base64_encode(openssl_encrypt($text, 'des-ede3-cbc', $key, OPENSSL_RAW_DATA | OPENSSL_ZERO_PADDING, $iv));
-    }
-
-    public static function decryptFromText($text): string
-    {
-        // return trim(mcrypt_cbc(MCRYPT_TripleDES, 'PaiementFactureAFUP_AFUP', base64_decode(str_replace(' ', '+', $text)), MCRYPT_DECRYPT, '@PaiFact'));
-
-        $ref = base64_decode(str_replace(' ', '+', $text));
-
-        $key = 'PaiementFactureAFUP_AFUP';
-        $iv = '@PaiFact';
-
-        $decrypt = openssl_decrypt($ref, 'des-ede3-cbc', $key, OPENSSL_RAW_DATA | OPENSSL_ZERO_PADDING, $iv);
-        return trim($decrypt ?: "");
-    }
 }
