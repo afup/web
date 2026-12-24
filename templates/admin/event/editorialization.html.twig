@@ -41,13 +41,13 @@
                             {% if abstract|length > 400 %}
                                 <div class="abstract-content">
                                     <span class="abstract-short">{{ abstract|slice(0, 400) }}...</span>
-                                    <span class="abstract-full" style="display: none;">{{ abstract|raw|markdown }}</span>
+                                    <span class="abstract-full" style="display: none;">{{ abstract|markdown_safe }}</span>
                                     <br>
                                     <a href="#" class="toggle-abstract">Voir plus</a>
                                 </div>
                             {% else %}
                                 <div class="abstract-content">
-                                    <span class="abstract-full">{{ abstract|raw|markdown }}</span>
+                                    <span class="abstract-full">{{ abstract|markdown_safe }}</span>
                                 </div>
                             {% endif %}
                         </td>

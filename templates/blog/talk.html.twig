@@ -12,9 +12,9 @@
             <td width="80%" style="text-align: left;padding: 10px;vertical-align: top">
                 <h5>{{ talks_info.talk.getTitle }}</h5>
                 {% if talks_info.talk.useMarkdown %}
-                    {{ talks_info.talk.getAbstract|raw|markdown }}
+                    {{ talks_info.talk.getAbstract|markdown_safe }}
                 {% else %}
-                    {{ talks_info.talk.getAbstract|raw }}
+                    {{ talks_info.talk.getAbstract|nl2br }}
                 {% endif %}
             </td>
             {% if talks_info.event.isPlanningDisplayable %}

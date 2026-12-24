@@ -149,6 +149,11 @@ services:
         class: Parsedown
         autowire: true
 
+    app.parsedown.safe:
+        class: Parsedown
+        calls:
+            - [setSafeMode, [true]]
+
     twig.markdown.default:
         alias: AppBundle\Markdown\Markdown
 
