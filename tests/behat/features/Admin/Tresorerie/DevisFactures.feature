@@ -158,8 +158,9 @@ Feature: Administration - Trésorerie - Devis/Facture
   @reloadDbWithTestData
   Scenario: Lien de paiement en ligne et téléchargement public de la facture
     Given I am logged in as admin and on the Administration
-    When I follow "Factures"
-    And I follow the button of tooltip "Récupérer le lien de paiement en ligne"
+    When I go to "/admin/accounting/invoices/list?periodId=16"
+    Then the ".content h2" element should contain "Factures"
+    When I follow the button of tooltip "Récupérer le lien de paiement en ligne"
     Then the response status code should be 200
     And I should see "Facture #"
     When I follow "Télécharger la facture en PDF"
