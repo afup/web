@@ -18,9 +18,16 @@ framework:
             limit: 3
             interval: '1 hour'
 
+        register_ip:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+
 when@test:
     framework:
         rate_limiter:
+            register_ip:
+                limit: 10000
             password_reset_ip:
                 limit: 10000
             password_reset_email:
