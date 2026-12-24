@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AppBundle\Controller\Admin\Talk;
 
 use AppBundle\Event\AdminEventSelection;
+use AppBundle\Event\Entity\Repository\PlanningRepository;
 use AppBundle\Event\Model\Repository\TalkRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -24,6 +25,7 @@ final class IndexAction extends AbstractController
     public function __construct(
         private readonly FormFactoryInterface $formFactory,
         private readonly TalkRepository $talkRepository,
+        private readonly PlanningRepository $planningRepository,
     ) {}
 
     public function __invoke(Request $request, AdminEventSelection $eventSelection): Response
@@ -41,16 +43,27 @@ final class IndexAction extends AbstractController
             $data = array_filter($data);
         }
 
-        $data['sort_key'] ??= 'talk.date_soumission';
-        $data['sort_direction'] ??= 'asc';
+        // Liste blanche des tris : une valeur inconnue retombe sur le tri par défaut
+        // (le repository applique aussi cette liste blanche).
+        $sortKey = $data['sort_key'] ?? null;
+        if (!is_string($sortKey) || !array_key_exists($sortKey, TalkRepository::ADMIN_SORT_COLUMNS)) {
+            $sortKey = TalkRepository::ADMIN_SORT_DEFAULT_KEY;
+        }
+        $sortDirection = $data['sort_direction'] ?? null;
+        if (!is_string($sortDirection) || !in_array($sortDirection, ['asc', 'desc'], true)) {
+            $sortDirection = TalkRepository::ADMIN_SORT_DEFAULT_DIRECTION;
+        }
+        $data['sort_key'] = $sortKey;
+        $data['sort_direction'] = $sortDirection;
 
-        $sessions = $this->talkRepository->getByEventWithSpeakersAndVotes(
+        $sessions = $this->planningRepository->enrichTalkAggregates($this->talkRepository->getByEventWithSpeakersAndVotes(
             event: $event,
             search: $data['filter'] ?? '',
-            orderBy: $data['sort_key'] . ' ' . $data['sort_direction'],
+            sortKey: $sortKey,
+            sortDirection: $sortDirection,
             planned: $data['planned'] ?? false,
             needMentoring: $data['needs_mentoring'] ?? false,
-        );
+        ));
 
         return $this->render('admin/talk/index.html.twig', [
             'event' => $event,
