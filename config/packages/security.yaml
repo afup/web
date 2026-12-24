@@ -63,9 +63,9 @@ security:
         #     fermées par attributs #[IsGranted] en code, pas par YAML ───
         - { path: ^/blog, allow_if: "request.getClientIp() in ['217.70.189.71', '127.0.0.1', '192.168.42.1'] or request.server.get('ALLOW_BLOG_FROM_ALL') == 1 or request.headers.get('x-afup-blog-api-key') == '%env(BLOG_API_KEY)%'" }
         - { path: ^/blog, roles: ROLE_NO_ACCESS }
-        - { path: ^/(event/\w+/tickets|association)paybox-callback, roles: PUBLIC_ACCESS, ips: "%paybox_ips%" }
-        - { path: ^/(event/\w+/tickets|association)paybox-callback, roles: ROLE_SUPER_ADMIN }
-        - { path: ^/(event/\w+/tickets|association)paybox-callback, roles: ROLE_NO_ACCESS }
+        - { path: ^/(event/[^/]+/tickets|association)/paybox-callback, roles: PUBLIC_ACCESS, ips: "%paybox_ips%" }
+        - { path: ^/(event/[^/]+/tickets|association)/paybox-callback, roles: ROLE_SUPER_ADMIN }
+        - { path: ^/(event/[^/]+/tickets|association)/paybox-callback, roles: ROLE_NO_ACCESS }
 
     role_hierarchy:
         ROLE_USER: [ROLE_MEMBER_EXPIRED]

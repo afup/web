@@ -19,8 +19,10 @@ class Paybox
 
     /**
      * cf http://www.paybox.com/espace-integrateur-documentation/dictionnaire-des-donnees/paybox-system/
+     *
+     * La signature (K) doit toujours être en dernière position, cf PayboxSignatureVerifier.
      */
-    public const string RETOUR = 'total:M;cmd:R;autorisation:A;transaction:T;status:E';
+    public const string RETOUR = 'total:M;cmd:R;autorisation:A;transaction:T;status:E;sign:K';
     public const string SOURCE = 'HTML';
     public const string HASH = 'SHA512';
     public const string TYPE_PAIEMENT = 'CARTE';

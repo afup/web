@@ -102,3 +102,11 @@ Feature: Site Public - Register
       | to                         | subject                                                        |
       | <registeredUser@gmail.com> | Une société vous invite à profiter de son compte "Membre AFUP" |
       | <tresorier@afup.org>       | Paiement cotisation AFUP                                       |
+
+  @reloadDbWithTestData
+  @clearEmails
+  Scenario: Un retour de paiement de cotisation Paybox sans signature est refusé
+    Given I am on "/association/paybox-callback?total=18000&cmd=FCOTIS-2026-1&autorisation=XXXXXX&transaction=600123&status=00000"
+    Then the response status code should be 403
+    And I should only receive the following emails:
+      | to | subject |

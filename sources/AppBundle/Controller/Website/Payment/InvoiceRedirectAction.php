@@ -13,11 +13,14 @@ use Symfony\Component\HttpFoundation\Request;
 
 class InvoiceRedirectAction extends AbstractController
 {
-    public function __construct(private readonly InvoicingRepository $invoicingRepository) {}
+    public function __construct(
+        private readonly InvoicingRepository $invoicingRepository,
+        private readonly PayboxResponseFactory $payboxResponseFactory,
+    ) {}
 
     public function __invoke(Request $request, string $type = 'success'): RedirectResponse
     {
-        $invoiceRef = $request->query->get('cmd', '');
+        $invoiceRef = $request->query->getString('cmd');
         if (!$invoiceRef) {
             throw $this->createNotFoundException('Facture inexistante, ref manquant');
         }
@@ -27,14 +30,14 @@ class InvoiceRedirectAction extends AbstractController
         }
         $cryptRef = urlencode(Utils::cryptFromText($invoice->id));
 
-        $payboxResponse = PayboxResponseFactory::createFromRequest($request);
+        $payboxResponse = $this->payboxResponseFactory->createForReturnPage($request);
         if ($payboxResponse->isSuccessful()) {
             $this->addFlash('success', "Le paiement de votre facture s'est bien passé, merci.");
         } elseif ($type === 'refused') {
             $this->addFlash('error', "Votre paiement a été refusé.\n Aucun montant n'a été prélevé.");
         } elseif ($type === 'canceled') {
             $this->addFlash('error', "Votre paiement a été annulé.\n Aucun montant n'a été prélevé.");
-        } elseif ($type === 'error') {
+        } else {
             $this->addFlash('error', "Il y a eu une erreur lors de l'enregistrement de paiement.");
         }
 

@@ -1,5 +1,6 @@
 parameters:
-    paybox_ips: [127.0.0.1, 192.168.42.1]
+    # Les appels de callback Paybox des tests Behat proviennent d'un autre conteneur Docker (réseau privé)
+    paybox_ips: [127.0.0.1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]
     database_host: dbtest
     database_port: 3306
     database_name: web

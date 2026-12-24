@@ -19,6 +19,7 @@ final class PayboxRedirectAction extends AbstractController
     public function __construct(
         private readonly InvoiceRepository $invoiceRepository,
         private readonly EventActionHelper $eventActionHelper,
+        private readonly PayboxResponseFactory $payboxResponseFactory,
     ) {}
 
     public function __invoke(string $eventSlug, Request $request): Response
@@ -30,7 +31,7 @@ final class PayboxRedirectAction extends AbstractController
             throw $this->createNotFoundException(sprintf('No invoice with this reference: "%s"', $request->query->get('cmd')));
         }
 
-        $payboxResponse = PayboxResponseFactory::createFromRequest($request);
+        $payboxResponse = $this->payboxResponseFactory->createForReturnPage($request);
 
         return $this->render('event/ticket/paybox_redirect.html.twig', [
             'event' => $event,

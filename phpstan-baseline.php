@@ -1334,12 +1334,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/Command/PayboxCallbackSimulatorCommand.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$amount of method AppBundle\\\\Command\\\\PayboxCallbackSimulatorCommand\\:\\:buildUrl\\(\\) expects float, float\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Command/PayboxCallbackSimulatorCommand.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$status of method AppBundle\\\\Command\\\\PayboxCallbackSimulatorCommand\\:\\:callCotisation\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -4910,12 +4904,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeService.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/OnlinePaymentHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getTimestamp\\(\\) on DateTime\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -5244,30 +5232,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/Payment/PayboxFactory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cmd of class AppBundle\\\\Payment\\\\PayboxResponse constructor expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Payment/PayboxResponseFactory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$status of class AppBundle\\\\Payment\\\\PayboxResponse constructor expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Payment/PayboxResponseFactory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$authorizationId of class AppBundle\\\\Payment\\\\PayboxResponse constructor expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Payment/PayboxResponseFactory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$transactionId of class AppBundle\\\\Payment\\\\PayboxResponse constructor expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Payment/PayboxResponseFactory.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Class AppBundle\\\\Planete\\\\FeedFormType extends generic class Symfony\\\\Component\\\\Form\\\\AbstractType but does not specify its types\\: TData$#',
