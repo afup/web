@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace AppBundle\Controller\Event\Ticket;
 
-use Afup\Site\Utils\Utils;
 use AppBundle\Event\Invoice\EventInvoiceMailer;
-use Afup\Site\Utils\Vat;
+use AppBundle\Event\Invoice\TicketPaymentAmount;
 use AppBundle\Compta\BankAccount\BankAccountFactory;
 use AppBundle\Controller\Event\EventActionHelper;
 use AppBundle\Email\Emails;
@@ -57,10 +56,7 @@ final class PaymentAction extends AbstractController
             return $this->render('event/ticket/payment_already_done.html.twig', ['event' => $event]);
         }
 
-        $amount = $invoice->getAmount();
-        if (false === $event->hasPricesDefinedWithVat()) {
-            $amount = Vat::getRoundedWithVatPriceFromPriceWithoutVat($amount, Utils::TICKETING_VAT_RATE);
-        }
+        $amount = TicketPaymentAmount::forInvoice($event, $invoice);
 
 
         $params = [

@@ -13,7 +13,9 @@ use AppBundle\Association\MemberType;
 use AppBundle\Association\Model\Repository\UserRepository;
 use AppBundle\AuditLog\Audit;
 use AppBundle\MembershipFee\Entity\Cotisation;
+use AppBundle\Payment\PayboxInvalidSignatureException;
 use AppBundle\Payment\PayboxResponseFactory;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,11 +29,19 @@ final readonly class PayboxCallbackAction
         private OnlinePaymentHandler $onlinePaymentHandler,
         private MembershipFeeMailer $membershipFeeMailer,
         private Audit $audit,
+        private PayboxResponseFactory $payboxResponseFactory,
+        private LoggerInterface $logger,
     ) {}
 
     public function __invoke(Request $request): Response
     {
-        $payboxResponse = PayboxResponseFactory::createFromRequest($request);
+        try {
+            $payboxResponse = $this->payboxResponseFactory->createFromSignedRequest($request);
+        } catch (PayboxInvalidSignatureException) {
+            $this->logger->warning('Paybox: retour de paiement de cotisation refusé, signature invalide');
+
+            return new Response('', Response::HTTP_FORBIDDEN);
+        }
 
         $status = $payboxResponse->getStatus();
 
@@ -61,13 +71,20 @@ final readonly class PayboxCallbackAction
             $account = $this->onlinePaymentHandler->getAccountFromCmd($cleanedCmd);
             $lastCotisation = $this->membershipFeeService->getLatestByUserTypeAndId(MemberType::from($account['type']), $account['id']);
 
+            $total = round($payboxResponse->getTotal() / 100, 2);
+
+            if (!$this->onlinePaymentHandler->validerReglementEnLigne($cleanedCmd, $total, $payboxResponse->getAuthorizationId(), $payboxResponse->getTransactionId())) {
+                $this->logger->warning('Paybox: le règlement en ligne de la cotisation n\'a pas été enregistré', ['cmd' => $cleanedCmd]);
+
+                return new Response();
+            }
+
             if (!$lastCotisation instanceof Cotisation && $account['type'] == MemberType::MemberPhysical->value) {
                 $user = $this->userRepository->get($account['id']);
                 $this->eventDispatcher->dispatch(new NewMemberEvent($user));
             }
 
-            $this->onlinePaymentHandler->validerReglementEnLigne($cleanedCmd, round($payboxResponse->getTotal() / 100, 2), $payboxResponse->getAuthorizationId(), $payboxResponse->getTransactionId());
-            $this->membershipFeeMailer->notifierReglementEnLigneAuTresorier($cleanedCmd, round($payboxResponse->getTotal() / 100, 2), $payboxResponse->getAuthorizationId(), $payboxResponse->getTransactionId());
+            $this->membershipFeeMailer->notifierReglementEnLigneAuTresorier($cleanedCmd, $total, $payboxResponse->getAuthorizationId(), $payboxResponse->getTransactionId());
             $this->audit->log("Ajout de la cotisation " . $cleanedCmd . " via Paybox.");
         }
         return new Response();

@@ -49,6 +49,14 @@ Feature: Event pages - Ticketing
       | <personne1@yahoo.fr>                                  | [forum] Merci !        |
 
   @reloadDbWithTestData
+  @clearEmails
+  Scenario: Un retour de paiement Paybox sans signature est refusé
+    Given I am on "/event/forum/tickets/paybox-callback?total=25000&cmd=REF-TEST-008&autorisation=XXXXXX&transaction=600123&status=00000"
+    Then the response status code should be 403
+    And I should only receive the following emails:
+      | to | subject |
+
+  @reloadDbWithTestData
   Scenario: Achat de billet virement
     Given I am on "/event/forum/tickets"
     Then I should see "Billetterie: forum"

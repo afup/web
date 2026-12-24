@@ -2,6 +2,10 @@ parameters:
     locale: fr
     database_host: "%env(DATABASE_HOST)%"
     github_authenticator: "AppBundle\\Security\\GithubAuthenticator"
+    # Clé publique Paybox servant à vérifier la signature des retours de paiement (identique en préprod et en prod)
+    # Source : https://www.paybox.com/wp-content/uploads/2014/03/pubkey.pem
+    paybox_default_public_key_path: '%kernel.project_dir%/config/paybox/pubkey.pem'
+    paybox_public_key_path: '%paybox_default_public_key_path%'
     paybox_ips:
         - '194.2.122.158'
         - '194.2.122.190'
@@ -24,7 +28,10 @@ parameters:
 
 when@dev:
     parameters:
-        paybox_ips: [127.0.0.1, 192.168.42.1]
+        # Permet de pointer vers une clé publique de test pour la commande dev:paybox-callback-simulator --private-key
+        paybox_public_key_path: '%env(default:paybox_default_public_key_path:PAYBOX_PUBLIC_KEY_PATH)%'
+        # dev:paybox-callback-simulator appelle l'application depuis un autre conteneur Docker (réseau privé)
+        paybox_ips: [127.0.0.1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]
         database_host: "db"
 
 # Les paramètres de l'environnement de test sont dans config/services_test.yaml : ce fichier est
