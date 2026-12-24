@@ -38,7 +38,7 @@
         {% endif %}
 
         <twig:Button as="a" variant="secondary" class="flex self-start px-8 py-3 text-base"
-                     href="{{ url('payment_invoice_download', {ref: ref}) }}">
+                     href="{{ url('payment_invoice_download', {ref: ref})|sign_url }}">
             Télécharger la facture en PDF
         </twig:Button>
 

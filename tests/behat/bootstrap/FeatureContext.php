@@ -122,6 +122,24 @@ class FeatureContext implements Context
         $driver->getClient()->request($method, $this->minkContext->locatePath($path));
     }
 
+    /**
+     * Reproduit le retour de Paybox : l'URL transmise dans le formulaire, complétée des paramètres de `PBX_RETOUR`.
+     */
+    #[When('I come back from Paybox through :field with status :status')]
+    public function comeBackFromPaybox(string $field, string $status): void
+    {
+        $assertSession = $this->minkContext->assertSession();
+        $getInput = fn(string $name): string => (string) $assertSession->elementExists('css', sprintf('input[name="%s"]', $name))->getAttribute('value');
+
+        $this->minkContext->visitPath($getInput($field) . '&' . http_build_query([
+            'total' => $getInput('PBX_TOTAL'),
+            'cmd' => $getInput('PBX_CMD'),
+            'autorisation' => 'XXXXXX',
+            'transaction' => '1',
+            'status' => $status,
+        ]));
+    }
+
     #[Then('the response header :arg1 should equal :arg2')]
     public function assertResponseHeaderEquals(string $headerName, string $expectedValue): void
     {

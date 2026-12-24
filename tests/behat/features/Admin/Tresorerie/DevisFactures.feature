@@ -158,24 +158,38 @@ Feature: Administration - Trésorerie - Devis/Facture
   @reloadDbWithTestData
   Scenario: Lien de paiement en ligne et téléchargement public de la facture
     Given I am logged in as admin and on the Administration
-    When I follow "Factures"
-    And I follow the button of tooltip "Récupérer le lien de paiement en ligne"
+    When I go to "/admin/accounting/invoices/list?periodId=16"
+    Then the ".content h2" element should contain "Factures"
+    When I follow the button of tooltip "Récupérer le lien de paiement en ligne"
     Then the response status code should be 200
     And I should see "Facture #"
     When I follow "Télécharger la facture en PDF"
     Then the response status code should be 200
     And the response header "Content-disposition" should match '#attachment; filename="Facture - (.*).pdf"#'
 
+  @reloadDbWithTestData
+  Scenario: Retour de paiement en ligne d'une facture
+    Given I am logged in as admin and on the Administration
+    # La facture doit être en attente de paiement pour proposer Paybox
+    When I go to "/admin/accounting/invoices/list?periodId=16"
+    And I follow the button of tooltip "Modifier la ligne Krampouz"
+    And I select "0" from "invoice[etatPaiement]"
+    And I press "Modifier"
+    And I go to "/admin/accounting/invoices/list?periodId=16"
+    And I follow the button of tooltip "Récupérer le lien de paiement en ligne"
+    Then I should see "Régler cette facture"
+    # Paybox ajoute ses paramètres à l'URL de retour signée
+    When I come back from Paybox through "PBX_EFFECTUE" with status "00000"
+    Then I should see "Le paiement de votre facture s'est bien passé, merci."
+    When I come back from Paybox through "PBX_REFUSE" with status "00105"
+    Then I should see "Votre paiement a été refusé."
+
   Scenario: Les liens de facture non signés sont refusés
     When I go to "/paiement/facture/?ref=1"
     Then the response status code should be 404
-    When I go to "/paiement/facture/?ref=1-aW52YWxpZC1zaWduYXR1cmU"
+    When I go to "/paiement/facture/download/?ref=1"
     Then the response status code should be 404
-    When I go to "/paiement/facture/?ref=Zm9vYmFyMTI%3D"
-    Then the response status code should be 404
-    When I go to "/paiement/facture/download/?ref=1-aW52YWxpZC1zaWduYXR1cmU"
-    Then the response status code should be 404
-    When I go to "/paiement/facture/success/?cmd=2026-3&transaction=1&status=00000"
+    When I go to "/paiement/facture/success/?ref=1&_hash=invalid&cmd=2026-3&transaction=1&status=00000"
     Then the response status code should be 404
 
   @reloadDbWithTestData
