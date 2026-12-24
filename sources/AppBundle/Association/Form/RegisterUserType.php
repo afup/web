@@ -6,6 +6,7 @@ namespace AppBundle\Association\Form;
 
 use AppBundle\Association\Genre;
 use AppBundle\Association\Model\User;
+use AppBundle\Recaptcha\RecaptchaType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
@@ -40,6 +41,7 @@ class RegisterUserType extends AbstractType
                 'label' => 'Genre',
                 'placeholder' => 'Ne se prononce pas',
             ])
+            ->add('recaptcha', RecaptchaType::class, ['label' => false])
         ;
 
         $builder->get('userCommonInfo')->add('phone', TextType::class, [
