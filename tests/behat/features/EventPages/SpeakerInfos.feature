@@ -34,7 +34,32 @@ Feature: Event > Profil speaker
     When I attach the file "test_file2.pdf" to "speakers_expenses[files][]"
     And I press "Ajouter des fichiers"
     When I should see "Fichiers ajoutés"
-    Then I should see "test_file2.pdf"
+    Then I should see text matching "test_file2-[0-9a-f]{12}\.pdf"
+    When I follow "test_file2-"
+    Then the response status code should be 200
+    And the current URL should match "#/event/forum/speaker-infos/files/\d+/test_file2-[0-9a-f]{12}\.pdf$#"
+    And the response header "Content-Type" should equal "application/pdf"
+
+  @reloadDbWithTestData
+  Scenario: Un speaker peut consulter ses propres justificatifs (fichier manquant => 404, pas 403)
+    Given I go to "/event/forum/speaker-infos"
+    When I follow "Connect as agallou"
+    And I am on "/event/forum/speaker-infos/files/2/facture.pdf"
+    Then the response status code should be 404
+    # Ceux d'un autre speaker restent interdits, même à un membre de l'équipe AFUP
+    When I am on "/event/forum/speaker-infos/files/1/facture.pdf"
+    Then the response status code should be 403
+
+  @reloadDbWithTestData
+  Scenario: Un utilisateur GitHub sans fiche speaker ne peut pas consulter les justificatifs d'un autre speaker
+    Given I go to "/event/forum/speaker-infos"
+    When I follow "Connect as userGithub1"
+    And I am on "/event/forum/speaker-infos/files/1/facture.pdf"
+    Then the response status code should be 403
+
+  Scenario: Un visiteur anonyme est dirigé vers la connexion GitHub
+    Given I go to "/event/forum/speaker-infos/files/1/facture.pdf"
+    Then I should see "Connect as userGithub1"
 
   @reloadDbWithTestData
   Scenario: Saisie du hosting sponsor

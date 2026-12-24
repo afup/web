@@ -72,11 +72,11 @@ Feature: Administration - Partie Site
     Then I should see "La feuille La VEILLE de l'AFUP a été modifiée"
     # Modification d'une feuille sans changement pour vérifier que l'image n'est pas surchargée
     Then I should see "Liste des feuilles"
-    And I should see an image with source "../../templates/site/images/tech-letter2.png"
+    And I should see an image with source starting with "../../templates/site/images/tech-letter2-"
     When I follow the button of tooltip "Modifier la feuille La VEILLE de l'AFUP"
-    Then I should see "Actuellement : /templates/site/images/tech-letter2.png"
+    Then I should see "Actuellement : /templates/site/images/tech-letter2-"
     When I press "Modifier"
     Then I should see "La feuille La VEILLE de l'AFUP a été modifiée"
-    And I should see an image with source "../../templates/site/images/tech-letter2.png"
+    And I should see an image with source starting with "../../templates/site/images/tech-letter2-"
 
 

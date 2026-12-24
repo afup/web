@@ -17,7 +17,7 @@
                 <td>{{ speaker.speaker.label }}</td>
                 <td  class="center aligned">
                 {% for file in speaker.hasExpensesFiles %}
-                    <a href="{{ path('speaker-infos-files', {speakerId: speaker.speaker.id, eventSlug: event.path, filename: file.basename}) }}" target="_blank" title="Télécharger le fichier {{ file.basename }}">
+                    <a href="{{ path('admin_event_speakers_expenses_file', {speakerId: speaker.speaker.id, filename: file.basename}) }}" target="_blank" title="Télécharger le fichier {{ file.basename }}">
                         {{ file.basename }}
                     </a>{%- if not loop.last -%},{% endif %}
                 {% endfor %}

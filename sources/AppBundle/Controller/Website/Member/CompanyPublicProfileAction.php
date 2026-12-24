@@ -54,15 +54,20 @@ final class CompanyPublicProfileAction extends AbstractController
             $data = $form->getData();
 
             $uploadedFile = $data['logo'] ?? null;
+            $previousLogo = null;
 
             if ($uploadedFile instanceof UploadedFile) {
-                $filename = $companyMember->id . '.' . $uploadedFile->getClientOriginalExtension();
+                // L'extension est déterminée à partir du contenu du fichier, jamais à partir du nom envoyé par le client
+                $extension = $uploadedFile->guessExtension();
+                if (!in_array($extension, ['jpg', 'png'], true)) {
+                    throw new BadRequestHttpException('Unsupported logo format.');
+                }
+                $filename = $companyMember->id . '.' . $extension;
+                $storageDir = $this->prepareUploadedFilesDir();
 
-                $uploadedFile->move(
-                    $this->prepareUploadedFilesDir(),
-                    $filename,
-                );
+                $uploadedFile->move($storageDir, $filename);
 
+                $previousLogo = $companyMember->logoUrl;
                 $companyMember->logoUrl = $filename;
             }
 
@@ -81,6 +86,18 @@ final class CompanyPublicProfileAction extends AbstractController
             $companyMember->membershipReason = $this->nullableString($data['membership_reason'] ?? null);
 
             $this->companyMemberRepository->save($companyMember);
+
+            // L'ancien logo est supprimé seulement après un enregistrement réussi : si save() échoue,
+            // l'entreprise conserve son logo actuel (le nouveau fichier déplacé devient un simple orphelin).
+            if ($previousLogo !== null
+                && '' !== $previousLogo
+                && $previousLogo !== $companyMember->logoUrl
+                && basename($previousLogo) === $previousLogo) {
+                $previousPath = $this->storageDir . DIRECTORY_SEPARATOR . $previousLogo;
+                if (is_file($previousPath)) {
+                    unlink($previousPath);
+                }
+            }
 
             $this->addFlash('success', 'Modifications enregistrées');
             return $this->redirectToRoute('member_company_public_profile');
@@ -108,7 +125,7 @@ final class CompanyPublicProfileAction extends AbstractController
     private function prepareUploadedFilesDir(): string
     {
         if (!is_dir($this->storageDir)) {
-            mkdir($this->storageDir);
+            mkdir($this->storageDir, 0755, true);
         }
 
         return $this->storageDir;

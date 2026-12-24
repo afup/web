@@ -25,6 +25,9 @@ final readonly class PageAction
         $speaker = $this->speakerFactory->findSpeaker($event)
             ?? throw new NotFoundHttpException('Aucun profil conférencier pour cet événement');
 
-        return $this->speakerPage->handleRequest($request, $event, $speaker);
+        return $this->speakerPage->handleRequest($request, $event, $speaker, 'speaker-infos-files', [
+            'speakerId' => $speaker->id,
+            'eventSlug' => $event->getPath(),
+        ]);
     }
 }
