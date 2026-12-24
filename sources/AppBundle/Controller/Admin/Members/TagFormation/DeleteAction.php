@@ -11,7 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Confirmation, avec le nombre d'entreprises concernées, puis suppression : la clé étrangère retire le tag de ces entreprises.
+ * Confirmation, avec le nombre d'entreprises concernées et celles qui n'auront plus aucun domaine, puis suppression :
+ * la clé étrangère retire le tag de ces entreprises.
  */
 #[IsGranted('ROLE_MEMBRES_WRITER')]
 final class DeleteAction extends TagFormationController
@@ -45,6 +46,7 @@ final class DeleteAction extends TagFormationController
         return $this->render('admin/members/tag_formation/delete.html.twig', [
             'tag' => $tag,
             'nb_entreprises' => $nbEntreprises,
+            'entreprises_sans_autre_domaine' => $this->tagFormationRepository->findEntreprisesSansAutreDomaine($tag),
         ]);
     }
 }

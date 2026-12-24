@@ -17,7 +17,7 @@ class TagFormation
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(options: ['unsigned' => true])]
     public int $id;
 
     /**

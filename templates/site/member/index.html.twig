@@ -112,12 +112,14 @@
                     </twig:Card>
                 {% endif %}
 
-                <twig:Card class="flex flex-col gap-3">
-                    <p class="text-afup-800"><span class="font-semibold">Formations</span></p>
-                    <p class="text-sm text-neutre-700 grow">Langage PHP, frameworks, architecture, tests, sécurité… Trouvez une formation auprès des entreprises adhérentes à l’AFUP.</p>
-                    <twig:Button as="a" variant="secondary" class="flex self-start"
-                                 href="{{ path('company_public_profile_list', {formations: 1}) }}">Voir les entreprises qui proposent des formations</twig:Button>
-                </twig:Card>
+                {% if formations_disponibles %}
+                    <twig:Card class="flex flex-col gap-3">
+                        <p class="text-afup-800"><span class="font-semibold">Formations</span></p>
+                        <p class="text-sm text-neutre-700 grow">Langage PHP, frameworks, architecture, tests, sécurité… Trouvez une formation auprès des entreprises adhérentes à l’AFUP.</p>
+                        <twig:Button as="a" variant="secondary" class="flex self-start"
+                                     href="{{ path('company_public_profile_list', {formations: 1}) }}">Voir les entreprises qui proposent des formations</twig:Button>
+                    </twig:Card>
+                {% endif %}
 
             </div>
         </section>

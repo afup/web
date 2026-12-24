@@ -108,6 +108,20 @@ class FeatureContext implements Context
         $this->minkContext->getSession()->setRequestHeader('User-Agent', $userAgent);
     }
 
+    /**
+     * Le client de test ne fait que des GET en suivant les liens : ce step envoie une autre méthode, HEAD ou POST par exemple.
+     */
+    #[When('I send a :method request to :path')]
+    public function sendRequest(string $method, string $path): void
+    {
+        $driver = $this->minkContext->getSession()->getDriver();
+        if (!$driver instanceof BrowserKitDriver) {
+            throw new \LogicException('This step requires a non-@javascript scenario.');
+        }
+
+        $driver->getClient()->request($method, $this->minkContext->locatePath($path));
+    }
+
     #[Then('the response header :arg1 should equal :arg2')]
     public function assertResponseHeaderEquals(string $headerName, string $expectedValue): void
     {

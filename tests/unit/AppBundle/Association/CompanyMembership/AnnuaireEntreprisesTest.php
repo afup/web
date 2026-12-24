@@ -157,6 +157,34 @@ final class AnnuaireEntreprisesTest extends TestCase
         self::assertCount(2, $annuaire->sections[0]->entreprises);
     }
 
+    public function testACompanyWithAUrlButNoDomainDoesNotOfferTraining(): void
+    {
+        $sansDomaine = self::entreprise(1);
+        $sansDomaine->formationsUrl = 'https://example.com/formations';
+
+        $annuaire = AnnuaireEntreprises::organiser(
+            [$sansDomaine, self::entreprise(2)],
+            NiveauxSponsoringEnCours::fromSponsorings([]),
+            new \DateTimeImmutable('2026-12-08'),
+            new FiltreAnnuaire(true),
+        );
+
+        self::assertFalse($annuaire->formationsDisponibles);
+        self::assertCount(2, $annuaire->sections[0]->entreprises);
+
+        $avecDomaine = self::entreprise(3);
+        self::proposerDesFormations($avecDomaine, [new TagFormation('Sécurité')]);
+        $annuaire = AnnuaireEntreprises::organiser(
+            [$sansDomaine, $avecDomaine],
+            NiveauxSponsoringEnCours::fromSponsorings([]),
+            new \DateTimeImmutable('2026-12-08'),
+            new FiltreAnnuaire(true),
+        );
+
+        self::assertTrue($annuaire->formationsDisponibles);
+        self::assertSame([$avecDomaine], $annuaire->sections[0]->entreprises);
+    }
+
     private static function entreprise(int $id): CompanyMember
     {
         $entreprise = new CompanyMember();

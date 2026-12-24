@@ -72,6 +72,8 @@ Feature: Espace membre > Personne morale > Formations
     And I press "Enregistrer"
     And I follow "Espace membre"
     Then I should see "Votre entreprise est sponsor de l'AFUP mais n'a pas renseigné ses formations."
+    # Plus aucune entreprise ne propose de formations : la carte de l'espace membre mènerait à tout l'annuaire.
+    And I should not see "Voir les entreprises qui proposent des formations"
     When I follow "Renseigner les formations"
     Then I should see "Formations : Helios Aerospace"
     When I am on "/member/company/sponsoring"

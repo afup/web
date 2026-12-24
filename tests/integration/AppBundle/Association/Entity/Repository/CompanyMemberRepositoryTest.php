@@ -140,12 +140,24 @@ final class CompanyMemberRepositoryTest extends IntegrationTestCase
         $privee->formationsUrl = 'https://example.org/formations';
         $privee->setTagsFormation([$tags[2]]);
         $this->repository->save($privee);
+        // L'AFUP a supprimé son dernier domaine : elle garde son URL, mais ne propose plus de formations.
+        $sansDomaine = $this->createCompany('URL sans domaine', publicProfile: true);
+        $sansDomaine->formationsUrl = 'https://example.net/formations';
+        $this->repository->save($sansDomaine);
+        $this->createMembershipFee(MemberType::MemberCompany, $sansDomaine->id, new \DateTime('+1 month'));
         self::getContainer()->get(EntityManagerInterface::class)->clear();
 
+        $proposant = $this->repository->findProposantDesFormations();
         self::assertSame(
             ['Avec formations', 'Privée avec formations'],
-            array_map(static fn(CompanyMember $c): string => $c->companyName, $this->repository->findProposantDesFormations()),
+            array_map(static fn(CompanyMember $c): string => $c->companyName, $proposant),
         );
+        // Les tags sont chargés avec la liste du back-office, sans requête par entreprise.
+        foreach ($proposant as $company) {
+            $collection = new \ReflectionProperty(CompanyMember::class, 'tagsFormation')->getValue($company);
+            self::assertInstanceOf(PersistentCollection::class, $collection);
+            self::assertTrue($collection->isInitialized());
+        }
 
         self::getContainer()->get(EntityManagerInterface::class)->clear();
         $companies = $this->repository->findDisplayableCompanies();
@@ -160,6 +172,8 @@ final class CompanyMemberRepositoryTest extends IntegrationTestCase
             array_map(static fn(TagFormation $tag): string => $tag->libelle, $parNom['Avec formations']->getTagsFormation()),
         );
         self::assertFalse($parNom['Sans formations']->proposeDesFormations());
+        self::assertTrue($parNom['URL sans domaine']->hasFormationsUrl());
+        self::assertFalse($parNom['URL sans domaine']->proposeDesFormations());
     }
 
     public function testLoadAll(): void

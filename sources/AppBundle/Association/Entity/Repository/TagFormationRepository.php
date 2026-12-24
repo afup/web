@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Association\Entity\Repository;
 
+use AppBundle\Association\Entity\CompanyMember;
 use AppBundle\Association\Entity\TagFormation;
 use AppBundle\Doctrine\EntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -54,7 +55,37 @@ final class TagFormationRepository extends EntityRepository
 
     public function countEntreprises(TagFormation $tag): int
     {
-        return $this->countEntreprisesParTag()[$tag->id] ?? 0;
+        $nb = $this->getEntityManager()->getConnection()->createQueryBuilder()
+            ->select('COUNT(*)')
+            ->from('afup_personne_morale_tag_formation')
+            ->where('id_tag_formation = :id')
+            ->setParameter('id', $tag->id)
+            ->executeQuery()
+            ->fetchOne();
+        if (!is_numeric($nb)) {
+            throw new \UnexpectedValueException('Unexpected non-numeric value.');
+        }
+
+        return (int) $nb;
+    }
+
+    /**
+     * Entreprises dont c'est le seul domaine : sa suppression leur retire leur dernier domaine.
+     *
+     * @return list<CompanyMember> par nom
+     */
+    public function findEntreprisesSansAutreDomaine(TagFormation $tag): array
+    {
+        /** @var list<CompanyMember> */
+        return $this->getEntityManager()->createQueryBuilder()
+            ->select('c')
+            ->from(CompanyMember::class, 'c')
+            ->innerJoin('c.tagsFormation', 't', 'WITH', 't.id = :id')
+            ->andWhere('SIZE(c.tagsFormation) = 1')
+            ->setParameter('id', $tag->id)
+            ->orderBy('c.companyName', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 
     /**

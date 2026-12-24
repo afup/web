@@ -13,6 +13,22 @@
         Les liens vers l'annuaire filtré sur ce domaine afficheront toutes les entreprises qui proposent des formations.
     </div>
 
+    {% if entreprises_sans_autre_domaine is not empty %}
+        <div class="ui warning message">
+            <p>
+                {{ entreprises_sans_autre_domaine|length > 1 ? 'Ces entreprises n\'ont' : 'Cette entreprise n\'a' }} pas d'autre domaine :
+                {{ entreprises_sans_autre_domaine|length > 1 ? 'elles garderont leur' : 'elle gardera son' }} URL mais
+                n'apparaîtr{{ entreprises_sans_autre_domaine|length > 1 ? 'ont' : 'a' }} plus parmi les entreprises qui proposent des formations,
+                jusqu'à ce qu'un domaine soit choisi.
+            </p>
+            <ul class="list">
+                {% for entreprise in entreprises_sans_autre_domaine %}
+                    <li><a href="{{ path('admin_members_company_formations', {entrepriseId: entreprise.id}) }}">{{ entreprise.companyName }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
     <form method="post" action="{{ path('admin_members_tag_formation_delete', {id: tag.id}) }}">
         <input type="hidden" name="_token" value="{{ csrf_token('admin_tag_formation_delete') }}">
         <div class="ui segment">

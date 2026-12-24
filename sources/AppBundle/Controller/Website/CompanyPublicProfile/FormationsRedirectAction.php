@@ -20,6 +20,7 @@ final class FormationsRedirectAction extends CompanyPublicProfileController
         CompanyMemberRepository $companyMemberRepository,
         private readonly ClicFormationRepository $clicFormationRepository,
         private readonly ClockInterface $clock,
+        private readonly DetecteurRobot $detecteurRobot,
     ) {
         parent::__construct($companyMemberRepository);
     }
@@ -31,7 +32,8 @@ final class FormationsRedirectAction extends CompanyPublicProfileController
             throw $this->createNotFoundException('Formations not found');
         }
 
-        if (!DetecteurRobot::isRobot($request->headers->get('User-Agent'))) {
+        // La route n'accepte que GET, mais le routeur y laisse aussi passer HEAD : seul un GET est un clic.
+        if ($request->isMethod('GET') && !$this->detecteurRobot->isRobot($request->headers->get('User-Agent'))) {
             $this->clicFormationRepository->enregistrer($companyMember, $this->clock->now());
         }
 

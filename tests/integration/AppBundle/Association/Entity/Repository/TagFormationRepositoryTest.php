@@ -38,6 +38,12 @@ final class TagFormationRepositoryTest extends IntegrationTestCase
 
         self::assertSame(2, $repository->countEntreprises($supprime));
         self::assertSame(1, $repository->countEntreprises($garde));
+        // La société 11 n'a pas d'autre domaine : elle n'en aura plus aucun.
+        self::assertSame(
+            ['Société 11'],
+            array_map(static fn(CompanyMember $c): string => $c->companyName, $repository->findEntreprisesSansAutreDomaine($supprime)),
+        );
+        self::assertSame([], $repository->findEntreprisesSansAutreDomaine($garde));
 
         $repository->delete($supprime);
         self::getContainer()->get(EntityManagerInterface::class)->clear();

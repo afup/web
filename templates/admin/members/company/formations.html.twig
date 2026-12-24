@@ -17,9 +17,16 @@
     </div>
 
     <div class="ui message">
-        L'entreprise apparaît parmi celles qui proposent des formations dès que l'URL de sa page formations est renseignée,
-        avec au moins un domaine. Les deux se vident ensemble.
+        L'entreprise apparaît parmi celles qui proposent des formations quand l'URL de sa page formations est renseignée
+        avec au moins un domaine. Le formulaire les enregistre ou les vide ensemble ; la suppression d'un domaine peut
+        toutefois retirer son dernier domaine à une entreprise : elle garde son URL mais n'apparaît plus, jusqu'à ce qu'un domaine soit choisi.
     </div>
+
+    {% if entreprise.hasFormationsUrl and not entreprise.proposeDesFormations %}
+        <div class="ui warning message">
+            L'entreprise n'a plus aucun domaine de formation : elle n'apparaît pas parmi celles qui proposent des formations.
+        </div>
+    {% endif %}
 
     {{ form_start(form) }}
     <div class="ui segment">

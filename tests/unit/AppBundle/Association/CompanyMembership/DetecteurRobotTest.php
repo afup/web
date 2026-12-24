@@ -13,7 +13,7 @@ final class DetecteurRobotTest extends TestCase
     #[DataProvider('userAgents')]
     public function testIsRobot(?string $userAgent, bool $robot): void
     {
-        self::assertSame($robot, DetecteurRobot::isRobot($userAgent));
+        self::assertSame($robot, new DetecteurRobot()->isRobot($userAgent));
     }
 
     /**

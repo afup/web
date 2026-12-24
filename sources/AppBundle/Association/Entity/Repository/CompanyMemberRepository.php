@@ -45,7 +45,7 @@ final class CompanyMemberRepository extends EntityRepository
     }
 
     /**
-     * Charge en une requête les domaines de formation des entreprises qui proposent des formations,
+     * Charge en une requête les domaines de formation des entreprises qui ont une page formations,
      * plutôt qu'une requête par entreprise (la jointure ne peut pas se faire avec le GROUP BY de la dernière cotisation).
      *
      * @param list<CompanyMember> $companies
@@ -54,7 +54,8 @@ final class CompanyMemberRepository extends EntityRepository
     {
         $ids = [];
         foreach ($companies as $company) {
-            if ($company->proposeDesFormations()) {
+            // proposeDesFormations() lirait les domaines, et ferait la requête qu'on cherche à éviter.
+            if ($company->hasFormationsUrl()) {
                 $ids[] = $company->id;
             }
         }
@@ -73,19 +74,24 @@ final class CompanyMemberRepository extends EntityRepository
     }
 
     /**
-     * Entreprises qui proposent des formations, visibles dans l'annuaire ou non, par nom.
+     * Entreprises qui proposent des formations (URL et au moins un domaine, voir CompanyMember::proposeDesFormations()),
+     * visibles dans l'annuaire ou non, par nom, avec leurs domaines.
      *
      * @return list<CompanyMember>
      */
     public function findProposantDesFormations(): array
     {
-        return $this->hydrateLastSubscription(
+        $companies = $this->hydrateLastSubscription(
             $this->createQueryBuilderWithLastSubscription()
                 ->where("c.formationsUrl IS NOT NULL AND c.formationsUrl <> ''")
+                ->andWhere('SIZE(c.tagsFormation) > 0')
                 ->orderBy('c.companyName', 'ASC')
                 ->getQuery()
                 ->getResult(),
         );
+        $this->loadTagsFormation($companies);
+
+        return $companies;
     }
 
     /**

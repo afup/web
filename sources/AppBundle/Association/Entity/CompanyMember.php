@@ -132,7 +132,16 @@ class CompanyMember
         $this->tagsFormation = new ArrayCollection();
     }
 
+    /**
+     * Il faut l'URL et au moins un domaine : la suppression d'un domaine par l'AFUP peut retirer son dernier domaine
+     * à une entreprise, qui garde alors son URL sans apparaître parmi celles qui proposent des formations.
+     */
     public function proposeDesFormations(): bool
+    {
+        return $this->hasFormationsUrl() && !$this->tagsFormation->isEmpty();
+    }
+
+    public function hasFormationsUrl(): bool
     {
         return null !== $this->formationsUrl && '' !== $this->formationsUrl;
     }

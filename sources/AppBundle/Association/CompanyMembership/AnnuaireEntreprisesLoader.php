@@ -31,6 +31,18 @@ final readonly class AnnuaireEntreprisesLoader
         );
     }
 
+    /**
+     * Au moins une entreprise de l'annuaire propose des formations. Sinon, le filtre de l'annuaire est masqué
+     * (voir AnnuaireEntreprises::$formationsDisponibles) : un lien vers l'annuaire filtré afficherait tout l'annuaire.
+     */
+    public function formationsDisponibles(): bool
+    {
+        return array_any(
+            $this->companyMemberRepository->findDisplayableCompanies(),
+            static fn(CompanyMember $entreprise): bool => $entreprise->proposeDesFormations(),
+        );
+    }
+
     public function getNiveauSponsoringEnCours(CompanyMember $entreprise): ?NiveauSponsoring
     {
         return NiveauxSponsoringEnCours::fromSponsorings(
