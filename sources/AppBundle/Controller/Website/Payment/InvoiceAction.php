@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace AppBundle\Controller\Website\Payment;
 
-use Afup\Site\Utils\Utils;
 use AppBundle\Accounting\Entity\Invoicing;
 use AppBundle\Accounting\Entity\Repository\InvoicingRepository;
+use AppBundle\Accounting\InvoicingLinkSigner;
 use AppBundle\Accounting\InvoicingPaymentStatus;
 use AppBundle\Payment\PayboxBilling;
 use AppBundle\Payment\PayboxFactory;
@@ -22,23 +22,24 @@ class InvoiceAction extends AbstractController
         private readonly ViewRenderer $view,
         private readonly InvoicingRepository $invoicingRepository,
         private readonly PayboxFactory $payboxFactory,
+        private readonly InvoicingLinkSigner $linkSigner,
     ) {}
 
     public function __invoke(Request $request): Response
     {
-        $ref = $request->query->get('ref', '');
-        $id = Utils::decryptFromText(urldecode($ref));
-        if (!$id) {
+        $ref = $request->query->getString('ref');
+        $id = $this->linkSigner->verify($ref);
+        if ($id === null) {
             throw $this->createNotFoundException('Facture inexistante');
         }
-        $invoice = $this->invoicingRepository->getById((int) $id);
+        $invoice = $this->invoicingRepository->getById($id);
         if (!$invoice) {
             throw $this->createNotFoundException('Facture inexistante');
         }
 
         $paybox = null;
         if ($invoice->etatPaiement === InvoicingPaymentStatus::Waiting) {
-            $paybox = $this->buildPaybox($invoice);
+            $paybox = $this->buildPaybox($invoice, $ref);
         }
 
         return $this->view->render('site/payment/invoice.html.twig', [
@@ -48,7 +49,7 @@ class InvoiceAction extends AbstractController
         ]);
     }
 
-    private function buildPaybox(Invoicing $invoice): string
+    private function buildPaybox(Invoicing $invoice, string $ref): string
     {
         $amount = 0.0;
         foreach ($invoice->details as $detail) {
@@ -60,10 +61,10 @@ class InvoiceAction extends AbstractController
             ->setTotal((int) ($amount * 100))
             ->setCmd($invoice->numeroFacture)
             ->setPorteur($invoice->email)
-            ->setUrlRetourEffectue($this->generateUrl('payment_invoice_redirect', ['type' => 'success'], UrlGeneratorInterface::ABSOLUTE_URL))
-            ->setUrlRetourAnnule($this->generateUrl('payment_invoice_redirect', ['type' => 'canceled'], UrlGeneratorInterface::ABSOLUTE_URL))
-            ->setUrlRetourRefuse($this->generateUrl('payment_invoice_redirect', ['type' => 'refused'], UrlGeneratorInterface::ABSOLUTE_URL))
-            ->setUrlRetourErreur($this->generateUrl('payment_invoice_redirect', ['type' => 'error'], UrlGeneratorInterface::ABSOLUTE_URL))
+            ->setUrlRetourEffectue($this->generateUrl('payment_invoice_redirect', ['type' => 'success', 'ref' => $ref], UrlGeneratorInterface::ABSOLUTE_URL))
+            ->setUrlRetourAnnule($this->generateUrl('payment_invoice_redirect', ['type' => 'canceled', 'ref' => $ref], UrlGeneratorInterface::ABSOLUTE_URL))
+            ->setUrlRetourRefuse($this->generateUrl('payment_invoice_redirect', ['type' => 'refused', 'ref' => $ref], UrlGeneratorInterface::ABSOLUTE_URL))
+            ->setUrlRetourErreur($this->generateUrl('payment_invoice_redirect', ['type' => 'error', 'ref' => $ref], UrlGeneratorInterface::ABSOLUTE_URL))
         ;
 
         $payboxBilling = new PayboxBilling($invoice->prenom, $invoice->nom, $invoice->adresse, $invoice->codePostal, $invoice->ville, $invoice->idPays);

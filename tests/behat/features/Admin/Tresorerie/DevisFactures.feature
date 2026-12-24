@@ -156,6 +156,29 @@ Feature: Administration - Trésorerie - Devis/Facture
     Then The page "1" of the PDF should contain "N° TVA Intracommunautaire : FR7612345"
 
   @reloadDbWithTestData
+  Scenario: Lien de paiement en ligne et téléchargement public de la facture
+    Given I am logged in as admin and on the Administration
+    When I follow "Factures"
+    And I follow the button of tooltip "Récupérer le lien de paiement en ligne"
+    Then the response status code should be 200
+    And I should see "Facture #"
+    When I follow "Télécharger la facture en PDF"
+    Then the response status code should be 200
+    And the response header "Content-disposition" should match '#attachment; filename="Facture - (.*).pdf"#'
+
+  Scenario: Les liens de facture non signés sont refusés
+    When I go to "/paiement/facture/?ref=1"
+    Then the response status code should be 404
+    When I go to "/paiement/facture/?ref=1-aW52YWxpZC1zaWduYXR1cmU"
+    Then the response status code should be 404
+    When I go to "/paiement/facture/?ref=Zm9vYmFyMTI%3D"
+    Then the response status code should be 404
+    When I go to "/paiement/facture/download/?ref=1-aW52YWxpZC1zaWduYXR1cmU"
+    Then the response status code should be 404
+    When I go to "/paiement/facture/success/?cmd=2026-3&transaction=1&status=00000"
+    Then the response status code should be 404
+
+  @reloadDbWithTestData
   @clearEmails
   Scenario: Vérification de la devise par défaut (Euro)
     # Téléchargement du devis
