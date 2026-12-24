@@ -29,7 +29,12 @@ class OnlinePaymentHandler
         return ['type' => (int) $memberType, 'id' => (int) $memberId];
     }
 
-    public function validerReglementEnLigne(string $cmd, float $total, string $autorisation, string $transaction): void
+    /**
+     * @param float $total Montant réglé en euros, tel que retourné par Paybox
+     *
+     * @return bool true si le règlement a été enregistré
+     */
+    public function validerReglementEnLigne(string $cmd, float $total, string $autorisation, string $transaction): bool
     {
         $reference = substr($cmd, 0, strlen($cmd) - 4);
         $verif = substr($cmd, strlen($cmd) - 3, strlen($cmd));
@@ -39,7 +44,11 @@ class OnlinePaymentHandler
             $invoiceNumber = substr($cmd, 1);
             $cotisation = $this->membershipFeeService->getByInvoice($invoiceNumber);
 
-            $this->membershipFeeService->updatePayment(
+            if (!$cotisation instanceof Cotisation || !$this->isExpectedInvoiceAmount($cotisation, $total)) {
+                return false;
+            }
+
+            return $this->membershipFeeService->updatePayment(
                 $cotisation->id,
                 MembershipFeePayment::OnlinePayment,
                 "autorisation : " . $autorisation . " / transaction : " . $transaction,
@@ -66,6 +75,26 @@ class OnlinePaymentHandler
                 $dateFin,
                 "autorisation : " . $autorisation . " / transaction : " . $transaction,
             );
+
+            return true;
         }
+
+        return false;
+    }
+
+    /**
+     * Le montant demandé à Paybox pour une facture est calculé par PayboxFactory::createPayboxForSubscription(),
+     * en euros entiers (cast en int du montant avant passage en centimes).
+     */
+    private function isExpectedInvoiceAmount(Cotisation $cotisation, float $total): bool
+    {
+        if ($cotisation->montant === null) {
+            return false;
+        }
+
+        $paidInCents = (int) round($total * 100);
+        $expectedInCents = (int) $cotisation->montant * 100;
+
+        return $paidInCents === $expectedInCents;
     }
 }
