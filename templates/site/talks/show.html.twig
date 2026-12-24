@@ -114,9 +114,9 @@
                 <twig:SectionTitle>À propos</twig:SectionTitle>
                 <div class="prose max-w-none">
                     {% if talk.useMarkdown %}
-                        {{ talk.abstract|raw|markdown }}
+                        {{ talk.abstract|markdown_safe }}
                     {% else %}
-                        {{ talk.abstract|raw }}
+                        {{ talk.abstract|nl2br }}
                     {% endif %}
                 </div>
             </section>
