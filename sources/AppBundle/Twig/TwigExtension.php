@@ -17,6 +17,8 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     public function __construct(
         private readonly Parsedown $parsedown,
         private readonly Parsedown $emailParsedown,
+        #[Autowire(service: 'app.parsedown.safe')]
+        private readonly Parsedown $safeParsedown,
         private readonly BlueskyOembedClient $blueskyOembedClient,
         #[Autowire(env: 'bool:GOOGLE_ANALYTICS_ENABLED')]
         private readonly bool $googleAnalyticsEnabled,
@@ -51,6 +53,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         return [
             new TwigFilter('markdown', fn($text) => $this->parsedown->text($text), ['is_safe' => ['html']]),
             new TwigFilter('markdown_email', fn($text) => $this->emailParsedown->text($text), ['is_safe' => ['html']]),
+            new TwigFilter('markdown_safe', fn(?string $text) => $this->safeParsedown->text((string) $text), ['is_safe' => ['html']]),
         ];
     }
 

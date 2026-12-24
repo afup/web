@@ -8,7 +8,11 @@
         <div class="ui form">
             <h3>{{ talk.title }}</h3>
             <div>
-                {{ talk.abstract|raw }}
+                {% if talk.useMarkdown %}
+                    {{ talk.abstract|markdown_safe }}
+                {% else %}
+                    {{ talk.abstract|nl2br }}
+                {% endif %}
             </div>
         </div>
 

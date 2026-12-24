@@ -6,9 +6,9 @@
         </div>
         <div class="event--vote-abstract">
         {% if talk.talk.useMarkdown %}
-            {{ talk.talk.getAbstract|raw|markdown }}
+            {{ talk.talk.getAbstract|markdown_safe }}
         {% else %}
-            {{ talk.talk.getAbstract|raw }}
+            {{ talk.talk.getAbstract|nl2br }}
         {% endif %}
         </div>
     </div>
