@@ -332,6 +332,24 @@ class FeatureContext implements Context
     }
 
     /**
+     * @throws ExpectationException
+     * exemples:
+     * I should see an image with source starting with "image-"
+     */
+    #[Then('/^(?:|I )should see an image with source starting with "(?P<prefix>(?:[^"]|\\")*)"$/')]
+    public function shouldSeeImageWithSourceStartingWith(string $prefix): void
+    {
+        $image = $this->minkContext->getSession()->getPage()->find('css', sprintf('img[src^="%s"]', $prefix));
+
+        if (null === $image) {
+            throw new ExpectationException(
+                sprintf('image with source starting with "%s" was not found', $prefix),
+                $this->minkContext->getSession()->getDriver(),
+            );
+        }
+    }
+
+    /**
      * Échoue aussi si aucun lien ne correspond, pour ne pas passer à vide.
      * exemple:
      * all links with href containing "/joindin" should have rel containing "nofollow"

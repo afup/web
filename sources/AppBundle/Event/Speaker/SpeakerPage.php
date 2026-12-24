@@ -169,7 +169,7 @@ class SpeakerPage extends AbstractController
         }
 
         if ($request->query->has('delete_file')) {
-            $this->speakersExpensesStorage->delete($request->query->get('delete_file'), $speaker);
+            $this->speakersExpensesStorage->delete($request->query->getString('delete_file'), $speaker);
             $request->query->remove('delete_file');
 
             return $this->redirectFromRequest($request);

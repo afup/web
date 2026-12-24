@@ -7,9 +7,9 @@ namespace AppBundle\Controller\Admin\Site\Feuille;
 use AppBundle\AuditLog\Audit;
 use AppBundle\Site\Entity\Feuille;
 use AppBundle\Site\Entity\Repository\FeuilleRepository;
+use AppBundle\Site\FeuilleImageStorage;
 use AppBundle\Site\Form\FeuilleType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,8 +21,7 @@ final class AddFeuilleAction extends AbstractController
     public function __construct(
         private readonly FeuilleRepository $feuilleRepository,
         private readonly Audit $audit,
-        #[Autowire('%kernel.project_dir%/htdocs/templates/site/images')]
-        private readonly string $storageDir,
+        private readonly FeuilleImageStorage $feuilleImageStorage,
     ) {}
 
     public function __invoke(Request $request): Response
@@ -35,8 +34,7 @@ final class AddFeuilleAction extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $file = $form->get('image')->getData();
             if ($file instanceof UploadedFile) {
-                $file->move($this->storageDir, $file->getClientOriginalName());
-                $feuille->image = $file->getClientOriginalName();
+                $feuille->image = $this->feuilleImageStorage->store($file);
             }
             $this->feuilleRepository->save($feuille);
             $this->audit->log('Ajout de la feuille ' . $feuille->nom);

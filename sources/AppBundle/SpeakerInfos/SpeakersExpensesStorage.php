@@ -14,12 +14,23 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
+use function Symfony\Component\String\u;
+
 final readonly class SpeakersExpensesStorage
 {
+    /**
+     * Extensions acceptées, déterminées à partir du contenu du fichier, et leur type de contenu.
+     */
+    public const array CONTENT_TYPES = [
+        'pdf' => 'application/pdf',
+        'jpg' => 'image/jpeg',
+        'png' => 'image/png',
+    ];
+
     private Filesystem $filesystem;
 
     public function __construct(
-        #[Autowire('%kernel.project_dir%/htdocs/uploads/speaker_expenses')]
+        #[Autowire('%app.speaker_expenses_dir%')]
         private string $basePath,
         private EventRepository $eventRepository,
         private LoggerInterface $logger,
@@ -27,19 +38,31 @@ final readonly class SpeakersExpensesStorage
         $this->filesystem = new Filesystem();
     }
 
+    /**
+     * @return string le nom du fichier tel qu'il est présenté à l'orateur (sans le préfixe de l'orateur)
+     */
     public function store(UploadedFile $file, Speaker $speaker): string
     {
-        $fileName = $this->buildFilename($file->getClientOriginalName(), $speaker);
+        $extension = (string) $file->guessExtension();
+        if (!isset(self::CONTENT_TYPES[$extension])) {
+            throw new FileException('Only PDF, JPEG and PNG files are accepted.');
+        }
+
+        $basename = $this->sanitizeBasename($file->getClientOriginalName()) . '.' . $extension;
         $directory = $this->getDir($speaker);
 
         $this->createDirectory($directory);
-        $file->move($directory, $fileName);
+        $file->move($directory, $this->buildFilename($basename, $speaker));
 
-        return $fileName;
+        return $basename;
     }
 
-    public function delete($filename, Speaker $speaker): void
+    public function delete(string $filename, Speaker $speaker): void
     {
+        if ($filename === '' || basename($filename) !== $filename || str_contains($filename, '\\') || str_starts_with($filename, '.')) {
+            return;
+        }
+
         $file = $this->buildFilename($filename, $speaker);
         $dirname = $this->getDir($speaker);
         $path = $dirname . '/' . $file;
@@ -49,7 +72,7 @@ final readonly class SpeakersExpensesStorage
     }
 
     /**
-     * @return array{basename: (array | string), path: non-falsy-string}[]
+     * @return list<array{basename: string, path: non-falsy-string}>
      */
     public function getFiles(Speaker $speaker): array
     {
@@ -61,7 +84,7 @@ final readonly class SpeakersExpensesStorage
 
         $files = [];
         foreach ($iterator as $file) {
-            $basename = str_replace(sprintf('%d_', $speaker->id), '', $file->getBasename());
+            $basename = substr($file->getBasename(), strlen(sprintf('%d_', $speaker->id)));
             $files[] = [
                 'basename' => $basename,
                 'path' => $directory . '/' . $file->getBasename(),
@@ -104,8 +127,21 @@ final readonly class SpeakersExpensesStorage
         return $this->basePath . '/' . $speaker->eventId;
     }
 
-    private function buildFilename($file, Speaker $speaker): string
+    private function buildFilename(string $file, Speaker $speaker): string
     {
         return sprintf('%d_%s', $speaker->id, $file);
+    }
+
+    private function sanitizeBasename(string $originalName): string
+    {
+        $name = u(pathinfo($originalName, PATHINFO_FILENAME))
+            ->ascii()
+            ->replaceMatches('/[^A-Za-z0-9_-]+/', '-')
+            ->trim('-')
+            ->lower()
+            ->truncate(100)
+            ->toString();
+
+        return $name !== '' ? $name : 'document';
     }
 }
