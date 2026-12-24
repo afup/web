@@ -1964,12 +1964,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/Controller/Admin/Event/Ticket/IndexAction.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\$sortDirection of method AppBundle\\\\Event\\\\Entity\\\\Repository\\\\InscriptionRepository\\:\\:getByEventWithAll\\(\\) expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Controller/Admin/Event/Ticket/IndexAction.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\$sortKey of method AppBundle\\\\Event\\\\Entity\\\\Repository\\\\InscriptionRepository\\:\\:getByEventWithAll\\(\\) expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2358,18 +2352,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/Controller/Admin/Talk/ExportJoindInAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Controller/Admin/Talk/IndexAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Controller/Admin/Talk/IndexAction.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method AppBundle\\\\Controller\\\\Admin\\\\Talk\\\\IndexAction\\:\\:filterForm\\(\\) has parameter \\$data with no value type specified in iterable type array\\.$#',

@@ -55,7 +55,11 @@ class IndexAction extends AbstractController
             $data = array_filter($data);
         }
         $data['sort_key'] ??= 'date';
-        $data['sort_direction'] ??= 'desc';
+        $sortDirection = $data['sort_direction'] ?? null;
+        if (!is_string($sortDirection) || !in_array($sortDirection, ['asc', 'desc'], true)) {
+            $sortDirection = 'desc';
+        }
+        $data['sort_direction'] = $sortDirection;
 
         $statistics = $this->eventStatsRepository->getStats($event->getId());
         $tickets = $this->invoiceRepository->enrichTicketAggregates(
@@ -63,7 +67,7 @@ class IndexAction extends AbstractController
                 event: $event,
                 search: $data['filter'] ?? null,
                 sortKey: $data['sort_key'],
-                sortDirection: $data['sort_direction'],
+                sortDirection: $sortDirection,
             )),
         );
         $computed = $this->computeStatistics($statistics, $event);

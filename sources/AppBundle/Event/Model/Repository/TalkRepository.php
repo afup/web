@@ -267,10 +267,23 @@ class TalkRepository extends Repository implements MetadataInitializer
     }
 
     /**
+     * Tris autorisés pour la liste des conférences de l'administration : clé publique => expression SQL.
+     *
+     * Seules ces expressions peuvent finir dans le ORDER BY, les clés reçues de l'extérieur
+     * (paramètres GET) n'y sont jamais injectées telles quelles.
+     */
+    public const array ADMIN_SORT_COLUMNS = [
+        'talk.date_soumission' => 'talk.date_soumission',
+        'talk.titre' => 'talk.titre',
+    ];
+    public const string ADMIN_SORT_DEFAULT_KEY = 'talk.date_soumission';
+    public const string ADMIN_SORT_DEFAULT_DIRECTION = 'asc';
+
+    /**
      * @return array<TalkAggregate>
      * @throws QueryException
      */
-    public function getByEventWithSpeakersAndVotes(Event $event, string $search = '', string $orderBy = 'talk.date_soumission ASC', bool $planned = false, bool $needMentoring = false): array
+    public function getByEventWithSpeakersAndVotes(Event $event, string $search = '', ?string $sortKey = self::ADMIN_SORT_DEFAULT_KEY, ?string $sortDirection = self::ADMIN_SORT_DEFAULT_DIRECTION, bool $planned = false, bool $needMentoring = false): array
     {
         $sql = <<<SQL
             SELECT talk.id_forum, talk.session_id, titre, skill, talk.genre, abstract, talk.plannifie, talk.language_code,
@@ -300,6 +313,11 @@ SQL;
             $where .= ' AND talk.needs_mentoring = 1';
         }
 
+        // Liste blanche : une clé ou une direction inconnue retombe sur le tri par défaut.
+        $column = self::ADMIN_SORT_COLUMNS[$sortKey ?? ''] ?? self::ADMIN_SORT_COLUMNS[self::ADMIN_SORT_DEFAULT_KEY];
+        $direction = strtolower($sortDirection ?? '') === 'desc' ? 'DESC' : 'ASC';
+        // talk.session_id en second critère pour un ordre stable à valeurs égales
+        $orderBy = sprintf('%s %s, talk.session_id ASC', $column, $direction);
 
         $query = $this
             ->getPreparedQuery(sprintf($sql, $where, $orderBy))
