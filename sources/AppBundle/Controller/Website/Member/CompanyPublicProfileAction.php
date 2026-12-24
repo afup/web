@@ -56,12 +56,23 @@ final class CompanyPublicProfileAction extends AbstractController
             $uploadedFile = $data['logo'] ?? null;
 
             if ($uploadedFile instanceof UploadedFile) {
-                $filename = $companyMember->id . '.' . $uploadedFile->getClientOriginalExtension();
+                // L'extension est déterminée à partir du contenu du fichier, jamais à partir du nom envoyé par le client
+                $extension = $uploadedFile->guessExtension();
+                if (!in_array($extension, ['jpg', 'png'], true)) {
+                    throw new BadRequestHttpException('Unsupported logo format.');
+                }
+                $filename = $companyMember->id . '.' . $extension;
+                $storageDir = $this->prepareUploadedFilesDir();
 
-                $uploadedFile->move(
-                    $this->prepareUploadedFilesDir(),
-                    $filename,
-                );
+                $uploadedFile->move($storageDir, $filename);
+
+                $previousLogo = $companyMember->logoUrl;
+                if (null !== $previousLogo && '' !== $previousLogo && $previousLogo !== $filename && basename($previousLogo) === $previousLogo) {
+                    $previousPath = $storageDir . DIRECTORY_SEPARATOR . $previousLogo;
+                    if (is_file($previousPath)) {
+                        unlink($previousPath);
+                    }
+                }
 
                 $companyMember->logoUrl = $filename;
             }
@@ -108,7 +119,7 @@ final class CompanyPublicProfileAction extends AbstractController
     private function prepareUploadedFilesDir(): string
     {
         if (!is_dir($this->storageDir)) {
-            mkdir($this->storageDir);
+            mkdir($this->storageDir, 0755, true);
         }
 
         return $this->storageDir;

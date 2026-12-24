@@ -9,6 +9,7 @@ use AppBundle\Event\Entity\Repository\SpeakerRepository;
 use AppBundle\SpeakerInfos\SpeakersExpensesStorage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final readonly class FilesAction
@@ -29,7 +30,18 @@ final readonly class FilesAction
         $files = $this->speakersExpensesStorage->getFiles($speaker);
         foreach ($files as $file) {
             if ($file['basename'] === $request->attributes->get('filename')) {
-                return new BinaryFileResponse($file['path']);
+                $response = new BinaryFileResponse($file['path']);
+                $response->headers->set('X-Content-Type-Options', 'nosniff');
+                $contentType = SpeakersExpensesStorage::CONTENT_TYPES[strtolower(pathinfo($file['path'], PATHINFO_EXTENSION))] ?? null;
+                if ($contentType !== null) {
+                    $response->headers->set('Content-Type', $contentType);
+                } else {
+                    // Fichiers déposés avant que l'extension ne soit imposée : téléchargés, jamais affichés
+                    $response->headers->set('Content-Type', 'application/octet-stream');
+                    $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $file['basename'], 'document');
+                }
+
+                return $response;
             }
         }
 

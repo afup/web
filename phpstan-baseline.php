@@ -5708,26 +5708,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/SpeakerInfos/SpeakersExpensesStorage.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\SpeakerInfos\\\\SpeakersExpensesStorage\\:\\:buildFilename\\(\\) has parameter \\$file with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/SpeakerInfos/SpeakersExpensesStorage.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method AppBundle\\\\SpeakerInfos\\\\SpeakersExpensesStorage\\:\\:cleanFiles\\(\\) has parameter \\$duration with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/SpeakerInfos/SpeakersExpensesStorage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\SpeakerInfos\\\\SpeakersExpensesStorage\\:\\:delete\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/SpeakerInfos/SpeakersExpensesStorage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\SpeakerInfos\\\\SpeakersExpensesStorage\\:\\:getFiles\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/SpeakerInfos/SpeakersExpensesStorage.php',
 ];
@@ -5746,7 +5728,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/SpeakerInfos/SpeakersExpensesStorage.php',
 ];
 $ignoreErrors[] = [

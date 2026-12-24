@@ -17,6 +17,25 @@ Feature: Espace membre > Personne morale > Avertissement profil public incomplet
     Then I should not see "Le profil public de votre entreprise est incomplet."
     When I am on "/profile/company"
     Then I should see "MyCorp"
+    When I am on "/profile/company/1-mycorp/logo"
+    Then the response status code should be 200
+    And the response header "Content-Type" should equal "image/png"
+    And the response header "X-Content-Type-Options" should equal "nosniff"
+    # Le logo n'est servi que par l'application, pas directement depuis le dossier de stockage
+    When I am on "/uploads/members_logo/1.png"
+    Then the response status code should be 403
+
+  @reloadDbWithTestData
+  Scenario: L'extension du logo est déterminée à partir de son contenu
+    Given I am logged-in with the user "edmonddupont" and the password "edmonddupont"
+    And I follow "Espace membre"
+    When I follow "Compléter le profil public"
+    And I attach the file "logo-png.html" to "company_public_profile[logo]"
+    And I press "Enregistrer"
+    Then I should see "Modifications enregistrées"
+    When I am on "/profile/company/1-mycorp/logo"
+    Then the response status code should be 200
+    And the response header "Content-Type" should equal "image/png"
 
   @reloadDbWithTestData
   Scenario: Les autres informations manquantes sont listées

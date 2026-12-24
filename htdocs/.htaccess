@@ -57,6 +57,12 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} ^[A-Z]+\s/index\.php(?:/+([^\s?]*))?(?:\?\S*)?\s [NC]
 RewriteRule ^index\.php(?:/|$) /%1 [R=301,L,NE,NC]
 
+# Les logos des entreprises et les justificatifs des conférenciers sont servis par l'application
+# (routes company_public_profile_logo et speaker-infos-files), jamais directement par Apache.
+RewriteRule ^uploads/(members_logo|speaker_expenses)/ - [F,L]
+# Aucun fichier déposé ne doit être exécuté ou interprété comme une page.
+RewriteRule ^uploads/.*\.(php\d?|phtml|phar|phps|pht|cgi|pl|py|sh|html?|svg|xhtml)$ - [F,L,NC]
+
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [END]
 
