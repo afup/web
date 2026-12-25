@@ -22,7 +22,7 @@ final readonly class FiltreAnnuaire
      */
     public static function fromQueryParameters(?bool $formations, ?string $domaine): self
     {
-        $formations = $formations ?? false;
+        $formations ??= false;
         $domaine = trim($domaine ?? '');
 
         return new self($formations, $formations && $domaine !== '' ? $domaine : null);
