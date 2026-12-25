@@ -117,14 +117,14 @@ class CompanyMemberTest extends TestCase
      * @param list<string> $tags
      */
     #[DataProvider('formations')]
-    public function testProposeDesFormations(?string $url, array $tags, bool $hasUrl, bool $expected): void
+    public function testProposeDesFormations(?string $url, array $tags, bool $expectedHasUrl, bool $expectedHasFormations): void
     {
         $companyMember = new CompanyMember();
         $companyMember->formationsUrl = $url;
         $companyMember->setTagsFormation(array_map(static fn(string $libelle): TagFormation => new TagFormation($libelle), $tags));
 
-        self::assertSame($hasUrl, $companyMember->hasFormationsUrl());
-        self::assertSame($expected, $companyMember->proposeDesFormations());
+        self::assertSame($expectedHasUrl, $companyMember->hasFormationsUrl());
+        self::assertSame($expectedHasFormations, $companyMember->proposeDesFormations());
     }
 
     /**

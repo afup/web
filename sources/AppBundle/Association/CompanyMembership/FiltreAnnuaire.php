@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace AppBundle\Association\CompanyMembership;
 
 use AppBundle\Association\Entity\CompanyMember;
-use Symfony\Component\HttpFoundation\InputBag;
 
 /**
  * Filtre de l'annuaire des entreprises, lu dans l'URL pour pouvoir partager une liste déjà filtrée :
@@ -20,13 +19,11 @@ final readonly class FiltreAnnuaire
 
     /**
      * Le domaine n'a de sens qu'avec le filtre formations ; un domaine inconnu est ignoré (voir avecDomainesConnus()).
-     *
-     * @param InputBag<string> $query
      */
-    public static function fromQuery(InputBag $query): self
+    public static function fromQueryParameters(?bool $formations, ?string $domaine): self
     {
-        $formations = $query->getBoolean('formations');
-        $domaine = trim($query->getString('domaine'));
+        $formations = $formations ?? false;
+        $domaine = trim($domaine ?? '');
 
         return new self($formations, $formations && $domaine !== '' ? $domaine : null);
     }
