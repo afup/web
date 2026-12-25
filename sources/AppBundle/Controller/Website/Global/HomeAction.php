@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AppBundle\Controller\Website\Global;
 
+use AppBundle\Association\CompanyMembership\AnnuaireEntreprisesLoader;
 use AppBundle\Event\Entity\Repository\MeetupRepository;
 use AppBundle\Event\Model\Repository\EventRepository;
 use AppBundle\Site\ArticleImageStorage;
@@ -20,6 +21,7 @@ final class HomeAction extends AbstractController
         private readonly MeetupRepository $meetupRepository,
         private readonly EventRepository $eventRepository,
         private readonly ArticleImageStorage $articleImageStorage,
+        private readonly AnnuaireEntreprisesLoader $annuaireEntreprisesLoader,
     ) {}
 
     public function __invoke(): Response
@@ -32,6 +34,7 @@ final class HomeAction extends AbstractController
             'meetups' => $meetups,
             'lastArticleImageUrl' => $this->articleImageStorage->getUrl($articles[0]) ?? 'images/article-default-image.svg',
             'currentEvent' => $this->eventRepository->getMostRecentEvent(),
+            'formations_disponibles' => $this->annuaireEntreprisesLoader->formationsDisponibles(),
         ]);
     }
 }
