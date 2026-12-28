@@ -45,3 +45,15 @@ services:
     PlanetePHP\SymfonyFeedClient:
         arguments:
             $httpClient: '@planetephp.http_client'
+
+    app.mailchimp_client:
+        class: Afup\Tests\Support\Mailchimp\FakeMailchimpClient
+        public: true
+
+    app.mailchimp_techletter_client:
+        class: Afup\Tests\Support\Mailchimp\FakeMailchimpClient
+        public: true
+
+    AppBundle\Indexation\Talks\Runner:
+        class: Afup\Tests\Support\Indexation\FakeTalksRunner
+        public: true

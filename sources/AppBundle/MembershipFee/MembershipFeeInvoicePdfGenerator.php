@@ -7,6 +7,7 @@ namespace AppBundle\MembershipFee;
 use Afup\Site\Utils\PDF_Facture;
 use Afup\Site\Utils\Utils;
 use Afup\Site\Utils\Vat;
+use AppBundle\Accounting\Invoices\Dto\InvoiceData;
 use AppBundle\Accounting\Invoices\InvoiceGenerator;
 use AppBundle\Association\MemberType;
 use AppBundle\Association\Entity\CompanyMember;
@@ -14,6 +15,7 @@ use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
 use AppBundle\Association\Model\Repository\UserRepository;
 use AppBundle\Association\Model\User;
 use AppBundle\Compta\BankAccount\BankAccountFactory;
+use AppBundle\MembershipFee\Entity\Cotisation;
 use AppBundle\MembershipFee\Entity\Repository\CotisationRepository;
 
 final readonly class MembershipFeeInvoicePdfGenerator
@@ -37,17 +39,10 @@ final readonly class MembershipFeeInvoicePdfGenerator
     {
         $cotisation = $this->membershipFeeRepository->find($idCotisation);
 
-        $idPersonne = $cotisation->idPersonne;
-
-        /** @var User|CompanyMember|null $user */
-        $user = match ($cotisation->typePersonne) {
-            MemberType::MemberCompany => $this->companyMemberRepository->find($idPersonne),
-            default => $this->userRepository->get($idPersonne),
-        };
-        if (null === $user) {
-            throw new \LogicException(sprintf('Member %d not found.', $idPersonne));
+        if (!$cotisation instanceof Cotisation) {
+            throw new \LogicException(sprintf('Membership fee %d not found.', $idCotisation));
         }
-        $invoiceData = $this->invoiceGenerator->getInvoiceData($user);
+        $invoiceData = $this->getInvoiceData($cotisation);
 
         $dateFacture = $cotisation->dateFacture
             ?? \DateTimeImmutable::createFromFormat('U', (string) $cotisation->dateDebut->getTimestamp());
@@ -146,6 +141,27 @@ final readonly class MembershipFeeInvoicePdfGenerator
         }
 
         return $cotisation->numeroFacture;
+    }
+
+    private function getInvoiceData(Cotisation $cotisation): InvoiceData
+    {
+        // Compte effacé (RGPD) : le destinataire d'origine a été figé sur la cotisation
+        if ($cotisation->destinataireFacture !== null) {
+            return new InvoiceData(...$cotisation->destinataireFacture);
+        }
+
+        $idPersonne = $cotisation->idPersonne;
+
+        /** @var User|CompanyMember|null $user */
+        $user = match ($cotisation->typePersonne) {
+            MemberType::MemberCompany => $this->companyMemberRepository->find($idPersonne),
+            default => $this->userRepository->get($idPersonne),
+        };
+        if (null === $user) {
+            throw new \LogicException(sprintf('Member %d not found.', $idPersonne));
+        }
+
+        return $this->invoiceGenerator->getInvoiceData($user);
     }
 
     private function buildDetailsPersonneMorale(PDF_Facture $pdf, float $montant, int $dateFin): array

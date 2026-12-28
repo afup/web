@@ -114,6 +114,10 @@ admin_logs:
   requirements:
     id: '\d+'
 
+admin_rgpd_effacements:
+  path: /rgpd/effacements
+  defaults: {_controller: AppBundle\Controller\Admin\Rgpd\EffacementListAction}
+
 admin_administrators:
   path: /administrators
   defaults: {_controller: AppBundle\Controller\Admin\AdministratorsListAction}

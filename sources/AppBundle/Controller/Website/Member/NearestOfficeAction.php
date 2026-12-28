@@ -30,7 +30,7 @@ final class NearestOfficeAction extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->userRepository->save($user);
 
-            $this->audit->log("Modification de l'antenne la plus proche de l'utilisateur " . $user->getUsername() . ' effectuée avec succès.');
+            $this->audit->log("Modification de l'antenne la plus proche de l'utilisateur " . $user->getId() . ' effectuée avec succès.');
             $this->addFlash('success', 'Votre antenne a été enregistrée !');
         } else {
             $this->addFlash('error', 'Veuillez choisir une antenne.');

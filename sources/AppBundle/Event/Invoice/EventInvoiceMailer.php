@@ -11,6 +11,7 @@ use AppBundle\Email\Mailer\MailUser;
 use AppBundle\Email\Mailer\MailUserFactory;
 use AppBundle\Email\Mailer\Message;
 use AppBundle\Event\Model\Repository\InvoiceRepository;
+use AppBundle\Rgpd\AnonymisationBilletsEtConferences;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class EventInvoiceMailer
@@ -34,10 +35,13 @@ class EventInvoiceMailer
         $cheminFacture = $this->publicCacheDir . 'fact' . $reference . '.pdf';
         $this->pdfGenerator->generateInvoice($reference, $cheminFacture);
 
+        // Commande payée après l'effacement RGPD de la personne : seule la trésorerie reçoit la facture
+        $emailEfface = AnonymisationBilletsEtConferences::estEmailEfface($invoice->getEmail());
+
         $message = new Message(
             'Facture évènement AFUP',
             MailUserFactory::afup(),
-            new MailUser($invoice->getEmail(), sprintf('%s %s', $invoice->getFirstname(), $invoice->getLastname())),
+            $emailEfface ? MailUserFactory::tresorier() : new MailUser($invoice->getEmail(), sprintf('%s %s', $invoice->getFirstname(), $invoice->getLastname())),
         );
 
         $this->mailer->renderTemplate($message, 'mail_templates/facture-forum.html.twig', [
@@ -52,7 +56,9 @@ class EventInvoiceMailer
             'base64',
             'application/pdf',
         ));
-        $message->addBcc(MailUserFactory::tresorier());
+        if (!$emailEfface) {
+            $message->addBcc(MailUserFactory::tresorier());
+        }
 
         $ok = $this->mailer->send($message);
         @unlink($cheminFacture);

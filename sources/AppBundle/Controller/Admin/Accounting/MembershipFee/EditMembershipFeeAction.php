@@ -41,10 +41,13 @@ class EditMembershipFeeAction extends AbstractController
         $form = $this->createForm(MembershipFeeType::class, $membershipFee);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $name = $member instanceof CompanyMember ? $member->companyName : ($member->getFirstName() . ' ' . $member->getLastName());
+            // Les logs désignent le membre par son identifiant : son nom n'aurait pas à y rester
+            $membre = ($memberType === MemberType::MemberCompany ? 'la personne morale ' : 'la personne physique ') . $memberId;
+
             try {
                 $this->membershipFeeRepository->save($membershipFee);
-                $name = $member instanceof CompanyMember ? $member->companyName : ($member->getFirstName() . ' ' . $member->getLastName());
-                $this->audit->log('Modification de la cotisation ' . $membershipFeeId . ' pour ' . $name);
+                $this->audit->log('Modification de la cotisation ' . $membershipFeeId . ' pour ' . $membre);
                 $this->addFlash('notice', 'La cotisation pour ' . $name . ' a bien été modifiée');
             } catch (\Exception) {
                 $this->addFlash('error', 'Une erreur est survenue lors de la modification de la cotisation (' . $membershipFeeId . ') pour ' . $name);

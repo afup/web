@@ -51,7 +51,7 @@ class UserEditAction extends AbstractController
             }
 
             $this->userRepository->edit($user);
-            $this->audit->log('Modification de la personne physique ' . $user->getFirstName() . ' ' . $user->getLastName() . ' (' . $user->getId() . ')');
+            $this->audit->log('Modification de la personne physique ' . $user->getId());
             // Redirection sur la liste filtrée
             $this->addFlash('notice', 'La personne physique a été modifiée');
 

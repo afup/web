@@ -7,7 +7,7 @@ Feature: Valider les accès depuis un compte membre
     When I go to "/admin/members/users/edit?id=5"
     Then the response status code should be 403
     # Suppression
-    When I go to "/admin/members/users/delete?id=5"
+    When I send a POST request to "/admin/members/users/delete?id=5"
     Then the response status code should be 403
     # Cotisation
     When I go to "/admin/accounting/membership-fee/list/0/5"
@@ -39,7 +39,7 @@ Feature: Valider les accès depuis un compte membre
     # Le compte super admin (admin) n'est ni modifiable, ni supprimable, ni réinitialisable
     When I go to "/admin/members/users/edit?id=1"
     Then the response status code should be 403
-    When I go to "/admin/members/users/delete?id=1"
+    When I send a POST request to "/admin/members/users/delete?id=1"
     Then the response status code should be 403
     When I go to "/admin/members/users/reset-password?id=1"
     Then the response status code should be 403

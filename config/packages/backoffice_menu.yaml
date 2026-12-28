@@ -20,6 +20,7 @@ parameters:
                         - admin_members_user_list
                         - admin_members_user_add
                         - admin_members_user_edit
+                        - admin_members_user_effacement
                 personnes_morales:
                     nom: 'Personnes morales'
                     niveau: 'ROLE_MEMBRES_READER'
@@ -63,6 +64,12 @@ parameters:
                         - admin_members_tag_formation_add
                         - admin_members_tag_formation_edit
                         - admin_members_tag_formation_delete
+                rgpd_effacements:
+                    nom: 'Effacements RGPD'
+                    niveau: 'ROLE_SUPER_ADMIN'
+                    url: '/admin/rgpd/effacements'
+                    extra_routes:
+                        - admin_rgpd_effacements
         veille:
             nom: "Veille"
             niveau: 'ROLE_VEILLE_READER'

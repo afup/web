@@ -1,0 +1,144 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% form_theme form 'form_theme_admin.html.twig' %}
+
+{% block content %}
+    <h2>Effacer le compte de {{ user.firstName }} {{ user.lastName }} (RGPD)</h2>
+
+    <div class="ui menu">
+        <a href="{{ path('admin_members_user_edit', {id: user.id}) }}" class="item">
+            <i class="arrow left icon"></i>
+            Retour à la fiche
+        </a>
+    </div>
+
+    <div class="ui negative message">
+        <div class="header">Cette action est irréversible.</div>
+        <p>Elle répond à une demande d'effacement de la personne (article 17 du RGPD).</p>
+    </div>
+
+    {% if user.hasUpToDateMembershipFee or dernier_manager or flux is not empty or donnees_a_verifier is not empty or elements.evenementsAVenir is not empty or pouvoirs_recus is not empty or elements.emailsExclus is not empty %}
+        <div class="ui warning message">
+            <div class="header">À vérifier avant de continuer</div>
+            <ul class="list">
+                {% if user.hasUpToDateMembershipFee %}
+                    <li>La cotisation est en cours jusqu'au {{ user.lastSubscription|date('d/m/Y') }} : la personne perdra ses accès de membre.</li>
+                {% endif %}
+                {% if dernier_manager %}
+                    <li>C'est la dernière personne à gérer le compte de {{ user.companyName }} : désignez quelqu'un d'autre.</li>
+                {% endif %}
+                {% for evenement in elements.evenementsAVenir %}
+                    <li>La personne a un billet ou une fiche de conférencier pour {{ evenement }}, qui n'est pas terminé : elle ne pourra plus y entrer avec son billet.</li>
+                {% endfor %}
+                {% if pouvoirs_recus is not empty %}
+                    <li>Pouvoirs reçus pour une assemblée générale à venir : ils seront annulés. Prévenez les membres qui les ont donnés : {{ pouvoirs_recus|join(', ') }}.</li>
+                {% endif %}
+                {% for email in elements.emailsExclus %}
+                    <li>L'email {{ email }} est celui d'un autre compte : il ne sera pas traité.</li>
+                {% endfor %}
+                {% for un_flux in flux %}
+                    <li>Le flux Planète « {{ un_flux.name }} » ({{ un_flux.url }}) sera supprimé avec ses articles. Si c'est le blog d'une société ou d'un collectif, retirez d'abord la personne de <a href="{{ path('admin_planete_feed_edit', {id: un_flux.id}) }}">ce flux</a>.</li>
+                {% endfor %}
+                {% for libelle, nombre in donnees_a_verifier %}
+                    <li>{{ libelle }} : {{ nombre }}. Ces données ne sont pas effacées, elles sont à traiter à la main.</li>
+                {% endfor %}
+            </ul>
+            {% if elements.conferences is not empty %}
+                <p>Notez les conférences à relire, le registre n'en garde que le nombre :</p>
+                <ul class="list">
+                    {% for id, titre in elements.conferences %}
+                        <li><a href="{{ path('admin_talk_edit', {id: id}) }}">{{ titre ?: 'Conférence ' ~ id }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if elements.fiches is not empty %}
+        <h3>Fiches de conférencier trouvées</h3>
+        <table class="ui table striped compact celled">
+            <thead>
+            <tr>
+                <th>Fiche</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Évènement</th>
+                <th>Traitement</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for fiche in elements.fiches %}
+                <tr{% if not fiche.aEffacer %} class="warning"{% endif %}>
+                    <td>{{ fiche.id }}</td>
+                    <td>{{ fiche.nom }}</td>
+                    <td>{{ fiche.email }}</td>
+                    <td>{{ fiche.evenement }}</td>
+                    <td>
+                        {% if fiche.aEffacer %}
+                            Effacée
+                        {% elseif fiche.id in elements.conferenciersAutreEmail %}
+                            Conservée : même nom mais autre email, à vérifier
+                        {% else %}
+                            Conservée : autre nom, à vérifier
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <div class="ui two column stackable grid">
+        <div class="column">
+            <div class="ui segment">
+                <h3>Ce qui est effacé</h3>
+                <ul>
+                    <li>Identité, email, adresse, téléphones, login et mot de passe : la fiche devient « Compte supprimé »</li>
+                    <li>Badges, abonnement à la veille, invitations et historique des relances</li>
+                    <li>Commentaires des cotisations</li>
+                    <li>Billets d'évènements : {{ elements.billets|length }}</li>
+                    <li>Fiches de conférencier : {{ elements.conferenciers|length }}, avec les photos, et la page publique et le compte GitHub s'ils ne servent pas à une fiche à un autre nom. Les conférences affichent « Speaker anonyme ».</li>
+                    <li>Flux Planète : {{ flux|length }}, avec leurs articles</li>
+                    <li>Email des factures d'évènement : {{ elements.factures|length }}, et toute l'identité si la commande est gratuite ou annulée sans facture, ou si elle n'est toujours pas payée après 30 jours</li>
+                    <li>Présence et pouvoirs reçus pour les assemblées générales à venir</li>
+                    <li>Nom, emails, logins et adresse de la page publique dans les logs, au mieux</li>
+                    <li>Contact dans les listes Mailchimp (membres, newsletter et veille), avec {{ elements.emails|length > 1 ? 'les emails' : 'l\'email' }} {{ elements.emails|join(', ') }} : la personne devra se réinscrire elle-même pour y revenir</li>
+                </ul>
+            </div>
+        </div>
+        <div class="column">
+            <div class="ui segment">
+                <h3>Ce qui est conservé</h3>
+                <ul>
+                    <li>Cotisations, pour la comptabilité</li>
+                    <li>Nom, société et adresse sur les factures de cotisation et d'évènement, pendant les 10 ans de conservation des pièces comptables, puis effacés automatiquement</li>
+                    <li>Références de paiement et références client, pendant la même durée, et numéros des factures d'évènement, qui peuvent contenir quelques lettres du nom</li>
+                    <li>Votes en assemblée générale et présences aux assemblées passées, rattachés au numéro du compte, sans nom (données pseudonymisées)</li>
+                    <li>Conférences : titre, résumé, vidéo et support, à relire à la main</li>
+                    <li>Justificatifs de frais des conférenciers, supprimés automatiquement un an après l'évènement</li>
+                    <li>Journal comptable et ses justificatifs</li>
+                    <li>Email de contact des billets de sponsors, et exports CSV déjà remis aux sponsors</li>
+                    <li>Compte Slack, à désactiver à la main</li>
+                    <li>Billets, factures et fiches au même email mais à un autre nom, ou au même nom mais à un autre email, contacts de personnes morales, devis et factures, à traiter à la main</li>
+                </ul>
+                <p>Indiquez à la personne ce qui est conservé et pourquoi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="ui segment">
+        {{ form_start(form) }}
+        <div class="ui form">
+            {{ form_errors(form) }}
+            {{ form_row(form.dateDemande) }}
+            {{ form_row(form.emailConfirmation) }}
+            <div class="inline fields ui grid">
+                <div class="three wide column"></div>
+                <div class="field nine wide column">
+                    <button type="submit" class="ui red button">Effacer définitivement le compte</button>
+                </div>
+            </div>
+        </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

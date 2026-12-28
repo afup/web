@@ -46,14 +46,21 @@ Feature: Administration - Partie Personnes physiques
     And the "user_edit_access_membres_0" checkbox should be checked
     And the "user_edit_specialRoles_1" checkbox should be checked
     And the "user_edit_specialRoles_0" checkbox should be unchecked
+    # les logs désignent la personne par son identifiant, sans son nom
+    When I follow "Logs"
+    Then I should see "Ajout de la personne physique 11"
+    And I should not see "Mon nom"
     # on vérifie qu'il est dans la liste
     When I follow "Personnes physiques"
     And I check "alsoDisplayInactive"
     And I press "Filtrer"
     Then I should see "Mon prénom"
     # on supprime la personne
-    When I follow "supprimer_9"
+    When I press "supprimer_9"
     Then I should see "La personne physique a été supprimée"
+    # la suppression demande un jeton CSRF valide
+    When I send a POST request to "/admin/members/users/delete?id=10"
+    Then I should see "Token invalide"
 
   @reloadDbWithTestData
   Scenario: Si on a deux personnes morales avc le même libellé, on affiche tout de même deux entrées dans le selecteur

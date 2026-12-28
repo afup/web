@@ -1,0 +1,57 @@
+{% extends 'admin/base_with_header.html.twig' %}
+
+{% block content %}
+    <h2>Effacements RGPD</h2>
+
+    <div class="ui message">
+        <p>
+            Registre des comptes effacés à la demande des personnes (article 17 du RGPD). Il ne contient ni nom ni email.<br />
+            En cas de restauration d'une sauvegarde, les effacements postérieurs à celle-ci sont à refaire :
+            conservez une copie de ce registre en dehors des sauvegardes de la base.
+        </p>
+    </div>
+
+    <table class="ui table striped compact celled">
+        <thead>
+        <tr>
+            <th>Compte</th>
+            <th>Demandé le</th>
+            <th>Effacé le</th>
+            <th>Par</th>
+            <th>À faire ou à vérifier à la main</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for ligne in lignes %}
+            {% set effacement = ligne.effacement %}
+            <tr>
+                <td>{{ effacement.idPersonnePhysique }}</td>
+                <td>{{ effacement.dateDemande|date('d/m/Y') }}</td>
+                <td>{{ effacement.dateEffacement|date('d/m/Y H:i') }}</td>
+                <td>{{ ligne.prenom }} {{ ligne.nom }} ({{ effacement.idAdministrateur }})</td>
+                <td>
+                    <ul class="ui list">
+                        <li>Slack : désactiver le compte</li>
+                        {% for liste in effacement.listesMailchimpATraiter %}
+                            <li>Mailchimp, liste « {{ liste }} » : supprimer définitivement le contact</li>
+                        {% endfor %}
+                        {% if 'photos' in effacement.conferencesATraiter %}
+                            <li>Photos : supprimer les fichiers des fiches de conférencier {{ effacement.bilan.fichesConferencier|join(', ') }}</li>
+                        {% endif %}
+                        {% if 'index' in effacement.conferencesATraiter %}
+                            <li>Recherche des conférences : relancer l'indexation</li>
+                        {% endif %}
+                        {% for libelle, nombre in effacement.bilan.aVerifier %}
+                            <li>{{ libelle }} : {{ nombre }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5"><em>Aucun effacement</em></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

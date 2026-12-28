@@ -150,15 +150,22 @@
                                     <i class="pencil alternate icon"></i>
                                 </a>
 
-                                <a id="supprimer_{{ user.id }}"
-                                   href="{{ path('admin_members_user_delete', {id: user.id}) }}"
-                                   data-position="left center"
-                                   data-tooltip="Supprimer la fiche de {{ user.firstname }} {{ user.lastname }}"
-                                   class="compact ui red icon button confirmable"
-                                   data-confirmable-label="Etes-vous sûr de vouloir supprimer la fiche de {{ user.firstname }} {{ user.lastname }} ?"
+                                <form method="post"
+                                      action="{{ path('admin_members_user_delete', {id: user.id}) }}"
+                                      style="display: inline"
+                                      class="confirmable"
+                                      data-confirmable-label="Êtes-vous sûr de vouloir supprimer la fiche de {{ user.firstname }} {{ user.lastname }} ? Pour une demande d'effacement RGPD, utilisez plutôt « Effacer le compte (RGPD) » depuis la modification de la fiche."
                                 >
-                                    <i class="trash icon"></i>
-                                </a>
+                                    <input type="hidden" name="_token" value="{{ csrf_token('admin_members_user_delete') }}">
+                                    <button type="submit"
+                                            id="supprimer_{{ user.id }}"
+                                            data-position="left center"
+                                            data-tooltip="Supprimer la fiche de {{ user.firstname }} {{ user.lastname }}"
+                                            class="compact ui red icon button"
+                                    >
+                                        <i class="trash icon"></i>
+                                    </button>
+                                </form>
 
                                 <a id="envoi_mdp_{{ user.id }}"
                                    href="{{ path('admin_members_user_reset_password', {id: user.id}) }}"

@@ -46,7 +46,7 @@ class UserAddAction extends AbstractController
             }
 
             $this->userRepository->create($user);
-            $this->audit->log('Ajout de la personne physique ' . $user->getFirstName() . ' ' . $user->getLastName());
+            $this->audit->log('Ajout de la personne physique ' . $user->getId());
             $this->addFlash('notice', 'La personne physique a été ajoutée');
 
             return $this->redirectToRoute('admin_members_user_list', [

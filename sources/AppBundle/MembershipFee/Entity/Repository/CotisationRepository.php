@@ -64,6 +64,28 @@ class CotisationRepository extends EntityRepository
     }
 
     /**
+     * Destinataire figé par l'effacement RGPD du compte, pour une cotisation ajoutée ensuite : paiement en ligne
+     * qui aboutit après l'effacement, ou saisie par la trésorerie. Toujours null si le compte n'est pas effacé.
+     *
+     * @return array{recipient: string, address: string, zipcode: string, city: string, patternPrefix: string}|null
+     */
+    public function getDernierDestinataireFacture(MemberType $typePersonne, int $idPersonne): ?array
+    {
+        $cotisation = $this->createQueryBuilder('c')
+            ->where('c.typePersonne = :typePersonne')
+            ->andWhere('c.idPersonne = :idPersonne')
+            ->andWhere('c.destinataireFacture IS NOT NULL')
+            ->orderBy('c.dateFin', 'DESC')
+            ->setMaxResults(1)
+            ->setParameter('typePersonne', $typePersonne)
+            ->setParameter('idPersonne', $idPersonne)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return $cotisation instanceof Cotisation ? $cotisation->destinataireFacture : null;
+    }
+
+    /**
      * @return Cotisation[]
      */
     public function getListByUserTypeAndId(MemberType $typePersonne, int $idPersonne): array

@@ -117,6 +117,18 @@ final class GithubUserRepositoryTest extends IntegrationTestCase
         $repository->refreshUser(new GithubUser()->setId(12345)->setLogin('ghost'));
     }
 
+    public function testRefreshUserThrowsWhenUserWasErased(): void
+    {
+        $repository = self::getContainer()->get(GithubUserRepository::class);
+        $connection = self::getContainer()->get(Connection::class);
+
+        $this->insertGithubUser($connection, 0, 'supprime-abc');
+        $user = $repository->loadUserByIdentifier('supprime-abc');
+
+        $this->expectException(UserNotFoundException::class);
+        $repository->refreshUser($user);
+    }
+
     public function testRefreshUserRejectsOtherUserClasses(): void
     {
         $repository = self::getContainer()->get(GithubUserRepository::class);

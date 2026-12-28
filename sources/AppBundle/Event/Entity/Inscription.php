@@ -118,6 +118,12 @@ class Inscription
     #[ORM\Column(name: 'qr_code', nullable: true)]
     public ?string $qrCode = null;
 
+    /**
+     * Nom à citer sur la facture, figé quand le billet est anonymisé (effacement RGPD).
+     */
+    #[ORM\Column(name: 'nom_facture', length: 100, nullable: true)]
+    public ?string $nomFacture = null;
+
     // Tags saisis lors de l'achat, stockés dans les commentaires : champs non mappés
     public ?string $tag1 = null;
     public ?string $tag2 = null;

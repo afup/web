@@ -40,7 +40,7 @@ final readonly class PhotoStorage
         $fileName = $speaker->id . '.' . $photo->guessExtension();
         $directory = $this->basePath . '/' . $speaker->eventId . '/' . self::DIR_ORIGINAL;
         $this->createDirectory($directory);
-        $this->removeAllFormats($speaker);
+        $this->removeAllFormats($speaker->id, $speaker->eventId);
 
         $photo->move($directory, $fileName);
 
@@ -64,17 +64,26 @@ final readonly class PhotoStorage
         $fileName = $target->id . '.' . pathinfo($sourcePath, PATHINFO_EXTENSION);
         $directory = $this->basePath . '/' . $target->eventId . '/' . self::DIR_ORIGINAL;
         $this->createDirectory($directory);
-        $this->removeAllFormats($target);
+        $this->removeAllFormats($target->id, $target->eventId);
         $this->filesystem->copy($sourcePath, $directory . '/' . $fileName, true);
 
         return $fileName;
     }
 
-    private function removeAllFormats(Speaker $speaker): void
+    /**
+     * Supprime toutes les photos d'une ligne, y compris l'ancienne au format des sites d'évènements.
+     */
+    public function delete(int $speakerId, int $eventId): void
+    {
+        $this->removeAllFormats($speakerId, $eventId);
+        // L'id est propre à la ligne : inutile de connaître le dossier de l'évènement
+        $this->filesystem->remove(glob($this->legacyBasePath . '/templates/*/images/intervenants/' . $speakerId . '.jpg') ?: []);
+    }
+
+    private function removeAllFormats(int $speakerId, int $eventId): void
     {
         foreach (array_keys(self::FORMAT) as $format) {
-            $files = glob($this->basePath . '/' . $speaker->eventId . '/' . $format . '/' . $speaker->id . '.*');
-            $this->filesystem->remove($files);
+            $this->filesystem->remove(glob($this->basePath . '/' . $eventId . '/' . $format . '/' . $speakerId . '.*') ?: []);
         }
     }
 
@@ -85,6 +94,10 @@ final readonly class PhotoStorage
         }
         if (!in_array($format, [self::DIR_ORIGINAL, self::DIR_THUMBS])) {
             throw new \UnexpectedValueException(sprintf('Bad format: %s', $format));
+        }
+        // Sans nom de fichier, le chemin serait celui du dossier, qui existe
+        if ($speaker->photo === null || $speaker->photo === '') {
+            return null;
         }
         // We have to check if the file exists or create it from the original size
         if ($format !== self::DIR_ORIGINAL && !$this->filesystem->exists($this->getPath($speaker, $format))) {

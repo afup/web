@@ -30,6 +30,12 @@ class UserDeleteAction extends AbstractController
         }
         $this->denyAccessUnlessGranted(ManageUserVoter::MANAGE_USER, $user);
 
+        if (!$this->isCsrfTokenValid('admin_members_user_delete', $request->request->getString('_token'))) {
+            $this->addFlash('error', 'Token invalide');
+
+            return $this->redirectToRoute('admin_members_user_list');
+        }
+
         try {
             $this->userRepository->remove($user);
             $this->audit->log('Suppression de la personne physique ' . $user->getId());
