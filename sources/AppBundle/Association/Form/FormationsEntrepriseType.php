@@ -30,7 +30,7 @@ final class FormationsEntrepriseType extends AbstractType
                 'label' => 'URL de votre page formations',
                 'required' => false,
                 'default_protocol' => null,
-                'help' => 'Adresse en https:// de la page qui présente vos formations.',
+                'help' => 'Adresse en https:// de la page qui présente vos formations. Pour mesurer les visites venant de l\'AFUP, vous pouvez y ajouter vos paramètres de suivi, par exemple ?utm_source=afup',
                 'attr' => ['placeholder' => 'https://'],
             ])
             ->add('tags', ChoiceType::class, [

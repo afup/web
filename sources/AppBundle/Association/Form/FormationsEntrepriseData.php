@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class FormationsEntrepriseData
 {
-    #[Assert\Url(message: 'Cette URL n\'est pas valide, elle doit commencer par https://.', protocols: ['https'], requireTld: true)]
+    #[Assert\Url(message: 'Cette URL n\'est pas valide, elle doit commencer par https://', protocols: ['https'], requireTld: true)]
     #[Assert\Length(max: 255)]
     #[Assert\When('this.tags !== []', constraints: [new Assert\NotBlank(message: 'Indiquez l\'URL de votre page formations.')])]
     public ?string $url = null;

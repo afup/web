@@ -10,7 +10,6 @@ use AppBundle\AssembleeGenerale\Entity\Repository\QuestionRepository;
 use AppBundle\Association\CompanyMembership\AnnuaireEntreprisesLoader;
 use AppBundle\Association\Form\NearestOfficeType;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
-use AppBundle\Association\Entity\Repository\SponsoringAnnuelRepository;
 use AppBundle\Association\UserMembership\BadgesComputer;
 use AppBundle\Association\UserMembership\UserService;
 use AppBundle\AssembleeGenerale\Entity\Repository\PresenceRepository;
@@ -18,7 +17,6 @@ use AppBundle\MembershipFee\Entity\Cotisation;
 use AppBundle\Security\Authentication;
 use AppBundle\Veille\Entity\Repository\NewsletterInscriptionRepository;
 use AppBundle\Twig\ViewRenderer;
-use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -37,8 +35,6 @@ final class IndexAction extends AbstractController
         private readonly Authentication $authentication,
         private readonly AntenneRepository $antenneRepository,
         private readonly CompanyMemberRepository $companyMemberRepository,
-        private readonly SponsoringAnnuelRepository $sponsoringAnnuelRepository,
-        private readonly ClockInterface $clock,
         private readonly AnnuaireEntreprisesLoader $annuaireEntreprisesLoader,
     ) {}
 
@@ -77,22 +73,16 @@ final class IndexAction extends AbstractController
 
         // Seules les entreprises à jour de cotisation apparaissent dans l'annuaire.
         $companyPublicProfileMissing = [];
-        // Les formations font partie de la visibilité offerte aux sponsors : on rappelle de les renseigner.
-        $sponsorWithoutFormations = false;
         if ($this->isGranted('ROLE_COMPANY_MANAGER') && $user->getCompanyId()) {
             $companyMember = $this->companyMemberRepository->findWithLastSubscription((int) $user->getCompanyId());
             if (null !== $companyMember && $companyMember->hasUpToDateMembershipFee()) {
                 $companyPublicProfileMissing = $companyMember->getMissingPublicProfileInformation();
             }
-            $sponsorWithoutFormations = null !== $companyMember
-                && !$companyMember->proposeDesFormations()
-                && [] !== $this->sponsoringAnnuelRepository->findEnCours($this->clock->now(), $companyMember);
         }
 
         return $this->view->render('site/member/index.html.twig', [
             'nearest_office_form' => $nearestOfficeForm,
             'company_public_profile_missing' => $companyPublicProfileMissing,
-            'sponsor_without_formations' => $sponsorWithoutFormations,
             'formations_disponibles' => $this->annuaireEntreprisesLoader->formationsDisponibles(),
             'badges' => $this->badgesComputer->getBadges($user),
             'user' => $user,

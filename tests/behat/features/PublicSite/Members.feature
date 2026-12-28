@@ -53,7 +53,7 @@ Feature: Site Public - Membres
     And I should see "Frameworks PHP"
     And I should see "Qualité & tests"
     And I should see "L'AFUP référence les entreprises adhérentes qui proposent des formations, mais n'est pas responsable de ces formations."
-    And I should see an "a[rel~='sponsored'][target='_blank'][href='/profile/company/2-helios-aerospace/formations']" element
+    And I should see an "a[rel~='sponsored']:not([rel~='noreferrer'])[target='_blank'][href='/profile/company/2-helios-aerospace/formations']" element
     When I do not follow redirects
     And I follow "Voir les formations"
     Then the response status code should be 302

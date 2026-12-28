@@ -14,9 +14,9 @@ Feature: Espace membre > Personne morale > Formations
     # L'URL doit être en https.
     When I fill in "formations_entreprise[url]" with "http://formations.helios-aerospace.example/"
     And I press "Enregistrer"
-    Then I should see "Cette URL n'est pas valide, elle doit commencer par https://."
+    Then I should see "Cette URL n'est pas valide, elle doit commencer par https://"
     # 5 domaines au maximum.
-    When I fill in "formations_entreprise[url]" with "https://helios-aerospace.example/catalogue"
+    When I fill in "formations_entreprise[url]" with "https://helios-aerospace.example/catalogue?utm_source=afup"
     And I check "Langage PHP"
     And I check "Sécurité"
     And I check "DevOps & infrastructure"
@@ -36,7 +36,7 @@ Feature: Espace membre > Personne morale > Formations
     And I check "Langage PHP"
     And I press "Enregistrer"
     Then I should see "Modifications enregistrées"
-    And the "formations_entreprise[url]" field should contain "https://helios-aerospace.example/catalogue"
+    And the "formations_entreprise[url]" field should contain "https://helios-aerospace.example/catalogue?utm_source=afup"
     And the "Sécurité" checkbox should be checked
     And the "Frameworks PHP" checkbox should not be checked
     When I am on "/profile/company/2-helios-aerospace"
@@ -61,26 +61,17 @@ Feature: Espace membre > Personne morale > Formations
     Then the response status code should be 403
 
   @reloadDbWithTestData
-  Scenario: Un sponsor en cours sans formations est invité à les renseigner
+  Scenario: Un sponsor en cours sans formations est invité à les renseigner depuis la page Sponsoring
     Given I am logged-in with the user "dayesa" and the password "dayesa"
-    And I follow "Espace membre"
-    Then I should not see "n'a pas renseigné ses formations"
     When I am on "/member/company/formations"
     And I fill in "formations_entreprise[url]" with ""
     And I uncheck "Frameworks PHP"
     And I uncheck "Qualité & tests"
     And I press "Enregistrer"
     And I follow "Espace membre"
-    Then I should see "Votre entreprise est sponsor de l'AFUP mais n'a pas renseigné ses formations."
     # Plus aucune entreprise ne propose de formations : la carte de l'espace membre mènerait à tout l'annuaire.
-    And I should not see "Voir les entreprises qui proposent des formations"
-    When I follow "Renseigner les formations"
-    Then I should see "Formations : Helios Aerospace"
+    Then I should not see "Voir les entreprises qui proposent des formations"
     When I am on "/member/company/sponsoring"
     Then I should see "Votre entreprise propose des formations ? En tant que sponsor, faites-les connaître"
-
-  @reloadDbWithTestData
-  Scenario: Un ancien sponsor n'est pas invité à renseigner ses formations
-    Given I am logged-in with the user "edmonddupont" and the password "edmonddupont"
-    And I follow "Espace membre"
-    Then I should not see "n'a pas renseigné ses formations"
+    When I follow "Renseigner les formations"
+    Then I should see "Formations : Helios Aerospace"

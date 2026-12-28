@@ -101,7 +101,7 @@
                 {# Lien de suivi des clics : la redirection compte le clic puis envoie vers la page formations de l'entreprise. #}
                 <twig:Button as="a" variant="primary" class="flex gap-2 self-start"
                              href="{{ path('company_public_profile_formations', {id: company_member.id, slug: company_member.slug}) }}"
-                             target="_blank" rel="sponsored nofollow noopener noreferrer">
+                             target="_blank" rel="sponsored nofollow noopener">
                     Voir les formations
                     <twig:ux:icon name="mingcute:external-link-fill" class="size-4" aria-hidden="true" />
                 </twig:Button>

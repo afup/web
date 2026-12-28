@@ -115,7 +115,6 @@ Feature: Administration - Membres - Formations
     # Le gestionnaire de l'entreprise sait pourquoi elle n'apparaît plus.
     Given I am logged-in with the user "dayesa" and the password "dayesa"
     And I follow "Espace membre"
-    Then I should see "Votre entreprise est sponsor de l'AFUP mais n'a pas renseigné ses formations."
-    And I should not see "Voir les entreprises qui proposent des formations"
-    When I follow "Renseigner les formations"
+    Then I should not see "Voir les entreprises qui proposent des formations"
+    When I follow "Modifier les formations proposées"
     Then I should see "Votre entreprise n'a plus aucun domaine de formation : elle n'apparaît plus parmi les entreprises qui proposent des formations."

@@ -31,15 +31,6 @@
             </twig:Alert>
         {% endif %}
 
-        {% if sponsor_without_formations %}
-            <twig:Alert type="warning" class="flex flex-col gap-3">
-                <p class="font-semibold">Votre entreprise est sponsor de l'AFUP mais n'a pas renseigné ses formations.</p>
-                <p class="text-sm">Si vous proposez des formations, indiquez la page qui les présente et leurs domaines : votre entreprise sera mise en avant dans l’annuaire auprès des personnes qui cherchent une formation.</p>
-                <twig:Button as="a" variant="primary" class="flex self-start"
-                             href="{{ path('member_company_formations') }}">Renseigner les formations</twig:Button>
-            </twig:Alert>
-        {% endif %}
-
         {% if display_link_to_general_meeting_vote %}
             <twig:Button as="a" variant="primary" class="flex self-start px-8 py-3 text-xl"
                          href="{{ path('member_general_meeting') }}">Voter lors de l'assemblée générale</twig:Button>
