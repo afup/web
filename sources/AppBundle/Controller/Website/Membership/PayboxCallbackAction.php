@@ -14,7 +14,7 @@ use AppBundle\Association\Model\Repository\UserRepository;
 use AppBundle\AuditLog\Audit;
 use AppBundle\MembershipFee\Entity\Cotisation;
 use AppBundle\Payment\PayboxResponseFactory;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 

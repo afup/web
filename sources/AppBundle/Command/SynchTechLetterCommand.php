@@ -24,6 +24,7 @@ class SynchTechLetterCommand extends Command
         $this->setName('sync-techletter');
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->synchronizer

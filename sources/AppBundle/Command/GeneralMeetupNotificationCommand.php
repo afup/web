@@ -32,6 +32,7 @@ class GeneralMeetupNotificationCommand extends Command
         $this->setName('general-meeting-notification');
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         if ($this->assembleGeneraleRepository->hasPlanned()) {

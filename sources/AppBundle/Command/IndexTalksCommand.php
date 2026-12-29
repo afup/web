@@ -22,6 +22,7 @@ class IndexTalksCommand extends Command
             ->setName('indexing:talks');
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->runner->run();

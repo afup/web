@@ -52,3 +52,4 @@ deps.lock
 drivers
 chromedriver.log
 /htdocs/dist
+/config/schema.json

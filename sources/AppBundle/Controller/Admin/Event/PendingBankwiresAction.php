@@ -15,15 +15,14 @@ use AppBundle\Event\Entity\Repository\InscriptionRepository;
 use AppBundle\Event\Entity\Inscription;
 use DateTime;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use AppBundle\Event\Enum\InscriptionEtat;
 use AppBundle\Event\Enum\InscriptionFacturation;
+use AppBundle\Listener\AfterResponse;
 
 #[IsGranted('ROLE_EVENT_WRITER')]
 class PendingBankwiresAction extends AbstractController
@@ -32,7 +31,7 @@ class PendingBankwiresAction extends AbstractController
         private readonly InvoiceRepository $invoiceRepository,
         private readonly InscriptionRepository $inscriptionRepository,
         private readonly Emails $emails,
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         private readonly EventInvoiceMailer $invoiceMailer,
     ) {}
@@ -98,10 +97,8 @@ class PendingBankwiresAction extends AbstractController
             $ticket->invoiceStatus = InscriptionFacturation::Envoyee;
             $this->inscriptionRepository->save($ticket);
 
-            $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($event, $ticket): int {
+            $this->afterResponse->defer(function () use ($event, $ticket): void {
                 $this->emails->sendInscription($event, new MailUser($ticket->email, $ticket->getLabel()));
-
-                return 1;
             });
         }
     }

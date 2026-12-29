@@ -34,6 +34,7 @@ class ScrappingMeetupEventsCommand extends Command
         ;
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         if ($input->getOption('refresh-old-meetups') === true) {

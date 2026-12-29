@@ -11,12 +11,11 @@ use AppBundle\Event\Entity\TalkInvitation;
 use AppBundle\Event\Model\Event;
 use AppBundle\Event\Entity\GithubUser;
 use AppBundle\Event\Model\Talk;
+use AppBundle\Listener\AfterResponse;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -24,7 +23,7 @@ class InvitationFormHandler
 {
     public function __construct(
         private readonly TalkInvitationRepository $talkInvitationRepository,
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly TranslatorInterface $translator,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly Mailer $mailer,
@@ -47,7 +46,7 @@ class InvitationFormHandler
             return false;
         }
         // Send mail to the other guy, begging for him to join the talk
-        $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($talk, $user, $event, $invitation): void {
+        $this->afterResponse->defer(function () use ($talk, $user, $event, $invitation): void {
             $text = $this->translator->trans('mail.invitation.text', [
                 '%name%' => $user->getName() ?: $user->getLogin(),
                 '%title%' => $talk->getTitle(),

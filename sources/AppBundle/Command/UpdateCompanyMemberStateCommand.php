@@ -24,6 +24,7 @@ class UpdateCompanyMemberStateCommand extends Command
         ;
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         foreach ($this->companyMemberRepository->loadAll() as $companyMember) {

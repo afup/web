@@ -14,16 +14,15 @@ use AppBundle\Association\Enum\InvitationEtat;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
 use AppBundle\Association\Model\Repository\UserRepository;
 use AppBundle\Association\Model\User;
+use AppBundle\Listener\AfterResponse;
 use AppBundle\Model\CollectionFilter;
 use AppBundle\Security\Authentication;
 use AppBundle\Twig\ViewRenderer;
 use CCMBenchmark\Ting\Repository\CollectionInterface;
 use DateTime;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
@@ -38,7 +37,7 @@ final class MembersAction extends AbstractController
         private readonly UserCompany $userCompany,
         private readonly CsrfTokenManagerInterface $csrfTokenManager,
         private readonly InvitationMail $invitationMail,
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly Authentication $authentication,
     ) {}
 
@@ -122,7 +121,7 @@ final class MembersAction extends AbstractController
         $invitation->status = InvitationEtat::EnAttente;
         $this->companyMemberInvitationRepository->save($invitation);
         // Send mail to the other guy, begging for him to join the company
-        $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($company, $invitation): void {
+        $this->afterResponse->defer(function () use ($company, $invitation): void {
             $this->invitationMail->sendInvitation($company, $invitation);
         });
         $this->addFlash('notice', sprintf('L\'invitation a été envoyée à l\'adresse %s.', $invitation->email));

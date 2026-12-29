@@ -38,6 +38,7 @@ class QrCodesGeneratorCommand extends Command
      *
      * @throws \Exception
      */
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);

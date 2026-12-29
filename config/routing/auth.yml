@@ -4,9 +4,8 @@ app_login:
 
 auth_old_login:
     path: /admin/login
-    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    redirect_to_route: app_login
     defaults:
-        route: 'app_login'
         permanent: true
 
 app_logout:
@@ -14,9 +13,8 @@ app_logout:
 
 auth_old_logout:
     path: /admin/logout
-    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    redirect_to_route: app_logout
     defaults:
-        route: 'app_logout'
         permanent: true
 
 app_password_reset:
@@ -30,7 +28,6 @@ app_password_reset_confirm:
 
 auth_old_password:
     path: /admin/password
-    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    redirect_to_route: app_password_reset
     defaults:
-        route: 'app_password_reset'
         permanent: true
