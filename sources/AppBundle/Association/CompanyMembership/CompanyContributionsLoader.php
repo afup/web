@@ -8,7 +8,7 @@ use AppBundle\Association\Entity\CompanyMember;
 use AppBundle\Event\Talk\PublishedTalkRepository;
 
 /**
- * Les contributions d'une entreprise, en trois requêtes quel que soit le nombre de personnes rattachées.
+ * Les contributions d'une entreprise, en quatre requêtes quel que soit le nombre de personnes rattachées.
  */
 readonly class CompanyContributionsLoader
 {

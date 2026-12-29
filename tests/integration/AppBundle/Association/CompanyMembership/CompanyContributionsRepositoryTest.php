@@ -52,6 +52,7 @@ final class CompanyContributionsRepositoryTest extends IntegrationTestCase
         $this->insertEvent(5, 'AFUP Day 2024', '2024-05-24');
         $this->insertEvent(6, 'Évènement à venir', date('Y-m-d', strtotime('+1 month')));
         $this->insertEvent(7, 'Forum PHP 2021', '2021-10-14');
+        $this->insertEvent(8, 'Forum PHP 2020', '2020-10-22');
 
         // Billet au nom de l'entreprise, sans email d'un rattaché.
         $this->insertTicket(1, 'externe@prestataire.fr', InscriptionEtat::Reglee->value, MemberType::MemberCompany, self::COMPANY_ID);
@@ -65,6 +66,8 @@ final class CompanyContributionsRepositoryTest extends IntegrationTestCase
         $this->insertTicket(6, 'bob@corp.fr', InscriptionEtat::Reglee->value);
         $this->insertTicket(5, 'autre@ailleurs.fr', InscriptionEtat::Reglee->value, MemberType::MemberCompany, self::OTHER_COMPANY_ID);
         $this->insertTicket(7, 'ancien@corp.fr', InscriptionEtat::Reglee->value);
+        // Exclu aussi : le billet d'une personne physique dont l'id est égal à celui de l'entreprise.
+        $this->insertTicket(8, 'homonyme@ailleurs.fr', InscriptionEtat::Reglee->value, MemberType::MemberPhysical, self::COMPANY_ID);
 
         $emails = $this->repository->getActiveMemberEmails(self::COMPANY_ID);
 
