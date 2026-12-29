@@ -1,0 +1,11 @@
+# Chargé par LoginThrottlingKernel, par-dessus la configuration de l'environnement de test.
+security:
+    firewalls:
+        legacy_secured_area:
+            form_login:
+                # Sans incidence sur la limitation (vérifiée avant le jeton CSRF) : permet de poster
+                # directement sur le firewall sans afficher la page de connexion.
+                enable_csrf: false
+            login_throttling:
+                # Limite de production, relevée par when@test dans config/packages/security.yaml.
+                max_attempts: 5
