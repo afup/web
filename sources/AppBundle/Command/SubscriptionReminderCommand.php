@@ -46,6 +46,7 @@ class SubscriptionReminderCommand extends Command
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $mailer = $this->mailer;

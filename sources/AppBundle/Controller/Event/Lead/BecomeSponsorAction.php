@@ -11,17 +11,16 @@ use AppBundle\Event\Form\LeadType;
 use AppBundle\Event\Model\Event;
 use AppBundle\Event\Model\Lead;
 use AppBundle\Event\Sponsorship\SponsorshipLeadMail;
+use AppBundle\Listener\AfterResponse;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelEvents;
 
 final class BecomeSponsorAction extends AbstractController
 {
     public function __construct(
         private readonly Mailer $mailer,
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly SponsorshipLeadMail $sponsorshipLeadMail,
         private readonly EventActionHelper $eventActionHelper,
     ) {}
@@ -40,9 +39,8 @@ final class BecomeSponsorAction extends AbstractController
         $leadForm->handleRequest($request);
 
         if ($leadForm->isSubmitted() && $leadForm->isValid()) {
-            $sponsorshipLeadMail = $this->sponsorshipLeadMail;
-            $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($lead, $sponsorshipLeadMail): void {
-                $sponsorshipLeadMail->sendSponsorshipFile($lead);
+            $this->afterResponse->defer(function () use ($lead): void {
+                $this->sponsorshipLeadMail->sendSponsorshipFile($lead);
             });
 
             $this->sendMailToTeamSponsor($event, $lead);

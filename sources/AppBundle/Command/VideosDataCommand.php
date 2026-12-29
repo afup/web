@@ -30,6 +30,7 @@ class VideosDataCommand extends Command
         ;
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $event = $this->eventRepository->getByPath($input->getArgument('path'));

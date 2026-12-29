@@ -10,21 +10,20 @@ use AppBundle\Event\Entity\Repository\VoteRepository;
 use AppBundle\Event\Entity\GithubUser;
 use AppBundle\Event\Model\Repository\TalkRepository;
 use AppBundle\Event\Model\Talk;
+use AppBundle\Listener\AfterResponse;
 use AppBundle\Notifier\SlackNotifier;
 use AppBundle\Security\Authentication;
 use DateTime;
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\ORM\Exception\ORMException;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelEvents;
 
 final class NewAction extends VoteController
 {
     public function __construct(
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly SlackNotifier $slackNotifier,
         private readonly EventActionHelper $eventActionHelper,
         private readonly TalkRepository $talkRepository,
@@ -71,7 +70,7 @@ final class NewAction extends VoteController
 
         try {
             $vote->talk = $talk;
-            $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($vote): void {
+            $this->afterResponse->defer(function () use ($vote): void {
                 $this->slackNotifier->notifyVote($vote);
             });
             $this->voteRepository->upsert($vote);

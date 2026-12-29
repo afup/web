@@ -13,12 +13,11 @@ use AppBundle\Event\Entity\Repository\InscriptionRepository;
 use AppBundle\Payment\PayboxResponse;
 use AppBundle\Payment\PayboxResponseFactory;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelEvents;
 use AppBundle\Event\Enum\InscriptionEtat;
 use AppBundle\Event\Enum\InscriptionFacturation;
+use AppBundle\Listener\AfterResponse;
 
 /**
  * Action vers laquelle paybox post les résultats du paiement en serveur à serveur
@@ -26,7 +25,7 @@ use AppBundle\Event\Enum\InscriptionFacturation;
 final class PayboxCallbackAction extends AbstractController
 {
     public function __construct(
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly Emails $emails,
         private readonly InvoiceRepository $invoiceRepository,
         private readonly InscriptionRepository $inscriptionRepository,
@@ -77,9 +76,8 @@ final class PayboxCallbackAction extends AbstractController
             $this->inscriptionRepository->save($ticket);
 
             if ($paymentStatus === InscriptionEtat::Reglee) {
-                $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($event, $ticket): int {
+                $this->afterResponse->defer(function () use ($event, $ticket): void {
                     $this->emails->sendInscription($event, new MailUser($ticket->email, $ticket->getLabel()));
-                    return 1;
                 });
             }
         }

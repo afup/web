@@ -12,18 +12,17 @@ use AppBundle\Association\Enum\InvitationEtat;
 use AppBundle\Association\Form\CompanyMemberType;
 use AppBundle\Association\Entity\CompanyMember;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
+use AppBundle\Listener\AfterResponse;
 use AppBundle\Twig\ViewRenderer;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelEvents;
 
 final class CompanyAction extends AbstractController
 {
     public function __construct(
         private readonly ViewRenderer $view,
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly CompanyMemberRepository $companyMemberRepository,
         private readonly InvitationMail $invitationMail,
         private readonly SubscriptionManagement $subscriptionManagement,
@@ -74,7 +73,7 @@ final class CompanyAction extends AbstractController
                 $this->companyMemberInvitationRepository->save($invitation);
 
                 // Send mail to the other guy, begging for him to join the company
-                $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($member, $invitation): void {
+                $this->afterResponse->defer(function () use ($member, $invitation): void {
                     $this->invitationMail->sendInvitation($member, $invitation);
                 });
             }

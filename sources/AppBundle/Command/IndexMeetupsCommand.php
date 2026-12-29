@@ -36,6 +36,7 @@ class IndexMeetupsCommand extends Command
      * @throws AlgoliaException
      * @see Command
      */
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         if ($input->getOption('run-scraping')) {

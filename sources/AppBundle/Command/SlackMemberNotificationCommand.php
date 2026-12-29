@@ -28,6 +28,7 @@ class SlackMemberNotificationCommand extends Command
         ;
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         try {

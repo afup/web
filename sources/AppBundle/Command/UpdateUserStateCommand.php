@@ -24,6 +24,7 @@ class UpdateUserStateCommand extends Command
         ;
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         foreach ($this->userRepository->loadAll() as $user) {

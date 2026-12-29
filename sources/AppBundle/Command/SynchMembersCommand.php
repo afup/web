@@ -24,6 +24,7 @@ class SynchMembersCommand extends Command
         $this->setName('sync-members');
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->synchronizer

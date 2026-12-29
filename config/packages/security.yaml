@@ -52,7 +52,7 @@ security:
         - { path: ^/event/vote/, roles: ROLE_GITHUB }
         - { path: ^(/event/.*/(vote|cfp|speaker-infos)|/connect/github/check|/event/speaker-infos), roles: ROLE_GITHUB }
         - { path: ^/(login|register|password-reset), roles: PUBLIC_ACCESS }
-        - { path: ^/member, roles: [ROLE_USER, ROLE_MEMBER_EXPIRED] }
+        - { path: ^/member, roles: ROLE_MEMBER_EXPIRED }
         # ─── Redirections legacy du domaine authentification (login/logout/password) : publiques ───
         - { path: ^/admin/(login|logout|password), roles: PUBLIC_ACCESS }
         # ─── Console : toute personne ayant un rôle fonctionnel (READ ⩾) passe

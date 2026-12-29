@@ -34,6 +34,7 @@ class CfpNotificationCommand extends Command
             ->addOption('display-diff', null, InputOption::VALUE_NONE);
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $since = null;

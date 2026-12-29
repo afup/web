@@ -7,7 +7,7 @@ namespace AppBundle\Association\CompanyMembership;
 use AppBundle\Association\Event\UserDisabledEvent;
 use AppBundle\Association\Model\Repository\UserRepository;
 use AppBundle\Association\Model\User;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class UserCompany
 {

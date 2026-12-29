@@ -23,6 +23,7 @@ final class PlaneteCrawlFeeds extends Command
         ;
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->feedReader->crawl();

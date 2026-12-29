@@ -12,18 +12,17 @@ use AppBundle\Event\Entity\Repository\SponsorTicketRepository;
 use AppBundle\Event\Entity\Repository\InscriptionRepository;
 use AppBundle\Event\Model\TicketFactory;
 use AppBundle\Event\Ticket\SponsorTicketHelper;
+use AppBundle\Listener\AfterResponse;
 use CCMBenchmark\Ting\Exception as TingException;
 use Doctrine\DBAL\Exception as DBALException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelEvents;
 
 final class SponsorTicketFormAction extends AbstractController
 {
     public function __construct(
-        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly AfterResponse $afterResponse,
         private readonly TicketFactory $ticketFactory,
         private readonly SponsorTicketHelper $sponsorTicketHelper,
         private readonly Emails $emails,
@@ -80,9 +79,8 @@ final class SponsorTicketFormAction extends AbstractController
                 return $this->redirectToRoute('sponsor_ticket_form', ['eventSlug' => $eventSlug]);
             }
 
-            $this->eventDispatcher->addListener(KernelEvents::TERMINATE, function () use ($event, $ticket): int {
+            $this->afterResponse->defer(function () use ($event, $ticket): void {
                 $this->emails->sendInscription($event, new MailUser($ticket->email, $ticket->getLabel()));
-                return 1;
             });
 
             $this->addFlash('notice', 'Invitation enregistrée');

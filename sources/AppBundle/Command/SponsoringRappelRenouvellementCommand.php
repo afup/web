@@ -31,6 +31,7 @@ final class SponsoringRappelRenouvellementCommand extends Command
         $this->addOption('dry-run', null, InputOption::VALUE_NONE, 'Liste les rappels dus sans les envoyer');
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
