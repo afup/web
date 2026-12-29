@@ -7,6 +7,7 @@ namespace AppBundle\Tests\Association\Entity;
 use AppBundle\Association\CompanyMembership\SubscriptionManagement;
 use AppBundle\Association\Entity\CompanyMember;
 use AppBundle\Association\Entity\CompanyMemberInvitation;
+use AppBundle\Association\Entity\TagFormation;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -110,6 +111,33 @@ class CompanyMemberTest extends TestCase
             'arobase' => ['@afup', 'afup'],
             'url' => ['https://twitter.com/afup', 'afup'],
         ];
+    }
+
+    /**
+     * @param list<string> $tags
+     */
+    #[DataProvider('formations')]
+    public function testProposeDesFormations(?string $url, array $tags, bool $expectedHasUrl, bool $expectedHasFormations): void
+    {
+        $companyMember = new CompanyMember();
+        $companyMember->formationsUrl = $url;
+        $companyMember->setTagsFormation(array_map(static fn(string $libelle): TagFormation => new TagFormation($libelle), $tags));
+
+        self::assertSame($expectedHasUrl, $companyMember->hasFormationsUrl());
+        self::assertSame($expectedHasFormations, $companyMember->proposeDesFormations());
+    }
+
+    /**
+     * @return iterable<string, array{?string, list<string>, bool, bool}>
+     */
+    public static function formations(): iterable
+    {
+        yield 'URL et domaine' => ['https://example.com/formations', ['Sécurité'], true, true];
+        // Après la suppression par l'AFUP de son dernier domaine.
+        yield 'URL sans domaine' => ['https://example.com/formations', [], true, false];
+        yield 'domaine sans URL' => [null, ['Sécurité'], false, false];
+        yield 'URL vide' => ['', ['Sécurité'], false, false];
+        yield 'rien' => [null, [], false, false];
     }
 
     public function testSlug(): void

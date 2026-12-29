@@ -35,10 +35,63 @@ final class CompanyMemberRepository extends EntityRepository
             ->getQuery()
             ->getResult();
 
-        return array_values(array_filter(
+        $companies = array_values(array_filter(
             $this->hydrateLastSubscription($rows),
             static fn(CompanyMember $companyMember): bool => $companyMember->isPublicProfileDisplayable(),
         ));
+        $this->loadTagsFormation($companies);
+
+        return $companies;
+    }
+
+    /**
+     * Charge en une requête les domaines de formation des entreprises qui ont une page formations,
+     * plutôt qu'une requête par entreprise (la jointure ne peut pas se faire avec le GROUP BY de la dernière cotisation).
+     *
+     * @param list<CompanyMember> $companies
+     */
+    private function loadTagsFormation(array $companies): void
+    {
+        $ids = [];
+        foreach ($companies as $company) {
+            // proposeDesFormations() lirait les domaines, et ferait la requête qu'on cherche à éviter.
+            if ($company->hasFormationsUrl()) {
+                $ids[] = $company->id;
+            }
+        }
+        if ($ids === []) {
+            return;
+        }
+
+        // Les entreprises sont déjà chargées : la jointure initialise leur collection de tags.
+        $this->createQueryBuilder('c')
+            ->select('c', 't')
+            ->leftJoin('c.tagsFormation', 't')
+            ->where('c.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Entreprises qui proposent des formations (URL et au moins un domaine, voir CompanyMember::proposeDesFormations()),
+     * visibles dans l'annuaire ou non, par nom, avec leurs domaines.
+     *
+     * @return list<CompanyMember>
+     */
+    public function findProposantDesFormations(): array
+    {
+        $companies = $this->hydrateLastSubscription(
+            $this->createQueryBuilderWithLastSubscription()
+                ->where("c.formationsUrl IS NOT NULL AND c.formationsUrl <> ''")
+                ->andWhere('SIZE(c.tagsFormation) > 0')
+                ->orderBy('c.companyName', 'ASC')
+                ->getQuery()
+                ->getResult(),
+        );
+        $this->loadTagsFormation($companies);
+
+        return $companies;
     }
 
     /**

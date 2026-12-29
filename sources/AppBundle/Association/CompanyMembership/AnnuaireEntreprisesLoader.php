@@ -19,7 +19,7 @@ final readonly class AnnuaireEntreprisesLoader
         private ClockInterface $clock,
     ) {}
 
-    public function load(): AnnuaireEntreprises
+    public function load(FiltreAnnuaire $filtre = new FiltreAnnuaire()): AnnuaireEntreprises
     {
         $aujourdhui = $this->clock->now();
 
@@ -27,6 +27,19 @@ final readonly class AnnuaireEntreprisesLoader
             $this->companyMemberRepository->findDisplayableCompanies(),
             NiveauxSponsoringEnCours::fromSponsorings($this->sponsoringAnnuelRepository->findEnCours($aujourdhui)),
             $aujourdhui,
+            $filtre,
+        );
+    }
+
+    /**
+     * Au moins une entreprise de l'annuaire propose des formations. Sinon, le filtre de l'annuaire est masqué
+     * (voir AnnuaireEntreprises::$formationsDisponibles) : un lien vers l'annuaire filtré afficherait tout l'annuaire.
+     */
+    public function formationsDisponibles(): bool
+    {
+        return array_any(
+            $this->companyMemberRepository->findDisplayableCompanies(),
+            static fn(CompanyMember $entreprise): bool => $entreprise->proposeDesFormations(),
         );
     }
 

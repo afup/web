@@ -7,6 +7,7 @@ namespace AppBundle\Controller\Website\Member;
 use AppBundle\Antennes\Entity\Repository\AntenneRepository;
 use AppBundle\AssembleeGenerale\Entity\Repository\AssembleeGeneraleRepository;
 use AppBundle\AssembleeGenerale\Entity\Repository\QuestionRepository;
+use AppBundle\Association\CompanyMembership\AnnuaireEntreprisesLoader;
 use AppBundle\Association\Form\NearestOfficeType;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
 use AppBundle\Association\UserMembership\BadgesComputer;
@@ -34,6 +35,7 @@ final class IndexAction extends AbstractController
         private readonly Authentication $authentication,
         private readonly AntenneRepository $antenneRepository,
         private readonly CompanyMemberRepository $companyMemberRepository,
+        private readonly AnnuaireEntreprisesLoader $annuaireEntreprisesLoader,
     ) {}
 
     public function __invoke(): Response
@@ -81,6 +83,7 @@ final class IndexAction extends AbstractController
         return $this->view->render('site/member/index.html.twig', [
             'nearest_office_form' => $nearestOfficeForm,
             'company_public_profile_missing' => $companyPublicProfileMissing,
+            'formations_disponibles' => $this->annuaireEntreprisesLoader->formationsDisponibles(),
             'badges' => $this->badgesComputer->getBadges($user),
             'user' => $user,
             'has_member_subscribed_to_techletter' => $this->newsletterInscriptionRepository->hasUserSubscribed($user),

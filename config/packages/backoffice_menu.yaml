@@ -28,6 +28,7 @@ parameters:
                         - admin_members_company_list
                         - admin_members_company_add
                         - admin_members_company_edit
+                        - admin_members_company_formations
                 relances_personnes_physiques:
                     nom: 'Relances cotisations'
                     niveau: 'ROLE_MEMBRES_READER'
@@ -47,6 +48,21 @@ parameters:
                     extra_routes:
                         - admin_members_badges_index
                         - admin_members_badges_new
+                formations:
+                    nom: 'Formations'
+                    niveau: 'ROLE_MEMBRES_READER'
+                    url: '/admin/members/formations'
+                    extra_routes:
+                        - admin_members_formations
+                tags_formation:
+                    nom: 'Domaines de formation'
+                    niveau: 'ROLE_MEMBRES_READER'
+                    url: '/admin/members/tags-formation'
+                    extra_routes:
+                        - admin_members_tag_formation_list
+                        - admin_members_tag_formation_add
+                        - admin_members_tag_formation_edit
+                        - admin_members_tag_formation_delete
         veille:
             nom: "Veille"
             niveau: 'ROLE_VEILLE_READER'
