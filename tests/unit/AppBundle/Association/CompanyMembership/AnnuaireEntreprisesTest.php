@@ -48,6 +48,27 @@ final class AnnuaireEntreprisesTest extends TestCase
         self::assertCount(2, $annuaire->sections[0]->entreprises);
     }
 
+    public function testSponsorsAreSortedByLevelWithoutTheOtherCompanies(): void
+    {
+        $entreprises = array_map(self::entreprise(...), range(1, 6));
+        [$bronze, $or1, $chocolat, $argent, $or2] = $entreprises;
+        $niveaux = NiveauxSponsoringEnCours::fromSponsorings([
+            self::sponsoring($bronze, NiveauSponsoring::Bronze),
+            self::sponsoring($or1, NiveauSponsoring::Or),
+            self::sponsoring($chocolat, NiveauSponsoring::Chocolat),
+            self::sponsoring($argent, NiveauSponsoring::Argent),
+            self::sponsoring($or2, NiveauSponsoring::Or),
+        ]);
+
+        $annuaire = AnnuaireEntreprises::organiser($entreprises, $niveaux, new \DateTimeImmutable('2026-11-30'));
+        $sponsors = $annuaire->getSponsors();
+
+        self::assertCount(4, $sponsors);
+        // Les deux sponsors Or dans l'ordre du jour, le même que dans l'annuaire.
+        self::assertSame($annuaire->sections[0]->entreprises, array_slice($sponsors, 0, 2));
+        self::assertSame([$argent, $bronze], array_slice($sponsors, 2));
+    }
+
     public function testWithoutSponsorsThereIsASingleSection(): void
     {
         $annuaire = AnnuaireEntreprises::organiser([self::entreprise(1)], NiveauxSponsoringEnCours::fromSponsorings([]), new \DateTimeImmutable('2026-11-30'));

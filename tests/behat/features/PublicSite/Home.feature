@@ -55,3 +55,15 @@ Feature: Site Public - Home
     And the meta description should be "Association française des utilisateurs de PHP depuis 2000 : Forum PHP, AFUP Day, meetups en région, vidéos des conférences et veille technique."
     And I should see 1 "h1" elements
     And the "h1" element should contain "AFUP : Association Française"
+
+  @reloadDbWithTestData
+  Scenario: Les logos des sponsors annuels en cours sont affichés en bas de la home
+    Given I am on the homepage
+    Then I should see "Ils soutiennent l'AFUP"
+    And I should see an "a[href='/profile/company/2-helios-aerospace'] img[alt='Helios Aerospace']" element
+    # Le niveau n'est pas affiché, et le sponsoring de MyCorp est terminé.
+    And I should not see "Sponsor Or"
+    And I should not see an "img[alt='MyCorp']" element
+    When I follow "Voir les entreprises adhérentes"
+    Then I should see "Sponsors Or Helios Aerospace"
+    And I should not see "Ils soutiennent l'AFUP"
