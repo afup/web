@@ -32,8 +32,7 @@ final readonly class AnnuaireEntreprisesLoader
     }
 
     /**
-     * Au moins une entreprise de l'annuaire propose des formations. Sinon, le filtre de l'annuaire est masqué
-     * (voir AnnuaireEntreprises::$formationsDisponibles) : un lien vers l'annuaire filtré afficherait tout l'annuaire.
+     * Au moins une entreprise de l'annuaire propose des formations (voir AnnuaireEntreprises::$formationsDisponibles).
      */
     public function formationsDisponibles(): bool
     {

@@ -163,7 +163,7 @@ final class AnnuaireEntreprisesTest extends TestCase
         self::assertSame([$entreprise], $annuaire->sections[0]->entreprises);
     }
 
-    public function testWithoutCompaniesOfferingTrainingTheFilterIsHiddenAndIgnored(): void
+    public function testWithoutCompaniesOfferingTrainingTheFilteredDirectoryIsEmpty(): void
     {
         $annuaire = AnnuaireEntreprises::organiser(
             [self::entreprise(1), self::entreprise(2)],
@@ -173,9 +173,9 @@ final class AnnuaireEntreprisesTest extends TestCase
         );
 
         self::assertFalse($annuaire->formationsDisponibles);
-        self::assertFalse($annuaire->filtre->formations);
+        self::assertTrue($annuaire->filtre->formations);
         self::assertSame([], $annuaire->domainesFormation);
-        self::assertCount(2, $annuaire->sections[0]->entreprises);
+        self::assertSame([], $annuaire->sections);
     }
 
     public function testACompanyWithAUrlButNoDomainDoesNotOfferTraining(): void
@@ -191,7 +191,7 @@ final class AnnuaireEntreprisesTest extends TestCase
         );
 
         self::assertFalse($annuaire->formationsDisponibles);
-        self::assertCount(2, $annuaire->sections[0]->entreprises);
+        self::assertSame([], $annuaire->sections);
 
         $avecDomaine = self::entreprise(3);
         self::proposerDesFormations($avecDomaine, [new TagFormation('Sécurité')]);

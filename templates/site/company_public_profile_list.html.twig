@@ -23,9 +23,9 @@
             </p>
         </div>
 
-        {# Filtres en liens : l'URL filtrée se partage telle quelle. Masqués tant qu'aucune entreprise ne propose de formations. #}
-        {% if annuaire.formationsDisponibles %}
-            {% set filtre = annuaire.filtre %}
+        {# Filtres en liens : l'URL filtrée se partage telle quelle. Masqués dans l'annuaire complet tant qu'aucune entreprise ne propose de formations. #}
+        {% set filtre = annuaire.filtre %}
+        {% if annuaire.formationsDisponibles or filtre.formations %}
             <nav class="flex flex-col gap-3" aria-label="Filtrer les entreprises">
                 <div class="flex flex-wrap gap-2">
                     <twig:Button as="a" variant="{{ filtre.formations ? 'secondary' : 'tertiary' }}"
@@ -82,6 +82,10 @@
                     {% endfor %}
                 </div>
             </section>
+        {% else %}
+            {% if filtre.formations %}
+                <p class="text-neutre-700">Aucune entreprise ne propose de formation pour l'instant.</p>
+            {% endif %}
         {% endfor %}
 
     </div>

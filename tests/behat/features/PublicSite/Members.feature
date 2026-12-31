@@ -70,7 +70,12 @@ Feature: Site Public - Membres
     Then I should see "Modifications enregistrées"
     When I am on "/profile/company/2-helios-aerospace/formations"
     Then the response status code should be 404
-    # Plus aucune entreprise de l'annuaire ne propose de formations : le filtre est masqué, et un lien filtré affiche tout l'annuaire.
-    When I am on "/profile/company?formations=1"
-    Then I should not see "Proposent des formations"
-    And I should see "Helios Aerospace"
+    # Plus aucune entreprise de l'annuaire ne propose de formations : l'encart de la home reste affiché et mène à un message.
+    When I am on the homepage
+    Then I should see "Se former avec les entreprises adhérentes"
+    When I follow "Voir les formations"
+    Then I should see "Aucune entreprise ne propose de formation pour l'instant."
+    And I should not see "Helios Aerospace"
+    When I follow "Toutes les entreprises"
+    Then I should see "Helios Aerospace"
+    And I should not see "Proposent des formations"

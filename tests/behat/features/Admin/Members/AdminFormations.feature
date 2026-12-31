@@ -88,8 +88,6 @@ Feature: Administration - Membres - Formations
 
   @reloadDbWithTestData
   Scenario: Supprimer le dernier domaine d'une entreprise la retire des entreprises qui proposent des formations
-    Given I am on "/"
-    Then I should see "Se former avec les entreprises adhérentes"
     Given I am logged in as admin and on the Administration
     And I am on "/admin/members/tags-formation"
     When I follow the button of tooltip "Supprimer Qualité & tests"
@@ -107,11 +105,9 @@ Feature: Administration - Membres - Formations
     And the "formations_entreprise[url]" field should contain "https://formations.helios-aerospace.example/"
     When I am on "/profile/company/2-helios-aerospace/formations"
     Then the response status code should be 404
-    # Plus aucune entreprise ne propose de formations : ni filtre dans l'annuaire, ni lien depuis l'accueil.
+    # Plus aucune entreprise ne propose de formations : l'annuaire filtré affiche un message.
     When I am on "/profile/company?formations=1"
-    Then I should not see "Proposent des formations"
-    When I am on "/"
-    Then I should not see "Se former avec les entreprises adhérentes"
+    Then I should see "Aucune entreprise ne propose de formation pour l'instant."
     # Le gestionnaire de l'entreprise sait pourquoi elle n'apparaît plus.
     Given I am logged-in with the user "dayesa" and the password "dayesa"
     And I follow "Espace membre"
