@@ -226,4 +226,31 @@
         </twig:Card>
     </section>
 </div>
+
+{% if sponsors is not empty %}
+    <section class="bg-afup-100 py-10" aria-labelledby="titre-sponsors">
+        <div class="container mx-auto px-4 sm:px-0 flex flex-col items-center gap-8">
+            <div class="flex flex-col gap-2 text-center">
+                <h2 id="titre-sponsors" class="text-afup-800 font-titre text-2xl sm:text-4xl">Ils soutiennent l'AFUP</h2>
+                <p>Merci à nos sponsors annuels, aux côtés de la communauté PHP toute l'année.</p>
+            </div>
+
+            {# Triés par niveau, sans l'afficher ; l'ordre au sein d'un niveau change chaque jour, comme dans l'annuaire. #}
+            <ul class="flex flex-wrap justify-center gap-4">
+                {% for sponsor in sponsors %}
+                    <li>
+                        <a href="{{ path('company_public_profile', {id: sponsor.id, slug: sponsor.slug}) }}" class="block bg-white rounded-2xl p-5">
+                            <img src="{{ path('company_public_profile_logo', {id: sponsor.id, slug: sponsor.slug}) }}"
+                                 alt="{{ sponsor.companyName }}" loading="lazy" class="h-12 w-28 sm:h-16 sm:w-44 object-contain" />
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <a href="{{ path('company_public_profile_list') }}" class="text-afup-500 font-medium hover:underline">
+                Voir les entreprises adhérentes
+            </a>
+        </div>
+    </section>
+{% endif %}
 {% endblock %}

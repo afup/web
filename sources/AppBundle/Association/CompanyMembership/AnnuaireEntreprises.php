@@ -83,6 +83,23 @@ final readonly class AnnuaireEntreprises
     }
 
     /**
+     * Les sponsors mis en avant, du niveau le plus haut au plus bas, dans l'ordre du jour au sein d'un niveau.
+     *
+     * @return list<CompanyMember>
+     */
+    public function getSponsors(): array
+    {
+        $sponsors = [];
+        foreach ($this->sections as $section) {
+            if ($section->niveau instanceof NiveauSponsoring) {
+                array_push($sponsors, ...$section->entreprises);
+            }
+        }
+
+        return $sponsors;
+    }
+
+    /**
      * @param non-empty-list<CompanyMember> $entreprises
      *
      * @return list<CompanyMember>
