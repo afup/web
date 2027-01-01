@@ -6,6 +6,15 @@ Feature: Administration - Partie Infos Speakers
     Given I am logged-in with the user "paul" and the password "paul"
     And I am on "/admin/event/speakers-expenses"
     Then the response status code should be 403
+    When I am on "/admin/event/speakers-expenses/1/facture.pdf"
+    Then the response status code should be 403
+
+  Scenario: Un justificatif ou un speaker inexistant donne une 404 dans l'administration
+    Given I am logged in as admin
+    And I am on "/admin/event/speakers-expenses/1/inexistant.pdf"
+    Then the response status code should be 404
+    When I am on "/admin/event/speakers-expenses/999999/facture.pdf"
+    Then the response status code should be 404
 
   Scenario: Liste des speakers liés à un évènement et modification d'une information sur la page info speaker
     Given I am logged in as admin and on the Administration
@@ -43,4 +52,16 @@ Feature: Administration - Partie Infos Speakers
     And I attach the file "test_file1.pdf" to "speakers_expenses[files][]"
     And I press "speakers_expenses[submit]"
     Then I should see "Fichiers ajoutés"
-    Then I should see "test_file1.pdf"
+    Then I should see text matching "test_file1-[0-9a-f]{12}\.pdf"
+    # Consultation du justificatif depuis la page du speaker, avec la seule connexion à l'administration
+    When I follow "test_file1-"
+    Then the response status code should be 200
+    And the current URL should match "#/admin/event/speakers-expenses/\d+/test_file1-[0-9a-f]{12}\.pdf$#"
+    And the response header "Content-Type" should equal "application/pdf"
+    And the response header "X-Content-Type-Options" should equal "nosniff"
+    And the response header "Cache-Control" should match "/private/"
+    # Consultation depuis la liste des justificatifs
+    When I am on "/admin/event/speakers-expenses"
+    And I follow "test_file1-"
+    Then the response status code should be 200
+    And the current URL should match "#/admin/event/speakers-expenses/\d+/test_file1-[0-9a-f]{12}\.pdf$#"

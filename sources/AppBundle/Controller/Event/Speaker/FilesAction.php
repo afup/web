@@ -4,19 +4,22 @@ declare(strict_types=1);
 
 namespace AppBundle\Controller\Event\Speaker;
 
+use AppBundle\CFP\SpeakerFactory;
 use AppBundle\Controller\Event\EventActionHelper;
 use AppBundle\Event\Entity\Repository\SpeakerRepository;
-use AppBundle\SpeakerInfos\SpeakersExpensesStorage;
+use AppBundle\SpeakerInfos\SpeakersExpensesFileResponseFactory;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final readonly class FilesAction
 {
     public function __construct(
-        private SpeakersExpensesStorage $speakersExpensesStorage,
+        private SpeakersExpensesFileResponseFactory $fileResponseFactory,
         private SpeakerRepository $speakerRepository,
         private EventActionHelper $eventActionHelper,
+        private SpeakerFactory $speakerFactory,
     ) {}
 
     public function __invoke(Request $request): BinaryFileResponse
@@ -26,13 +29,13 @@ final readonly class FilesAction
         if ($speaker === null || $speaker->eventId !== $event->getId()) {
             throw new NotFoundHttpException(sprintf('Event id (%d) not found', $event->getId()));
         }
-        $files = $this->speakersExpensesStorage->getFiles($speaker);
-        foreach ($files as $file) {
-            if ($file['basename'] === $request->attributes->get('filename')) {
-                return new BinaryFileResponse($file['path']);
-            }
+
+        // Un conférencier n'accède qu'à ses propres justificatifs.
+        // L'administration passe par la route admin_event_speakers_expenses_file.
+        if ($this->speakerFactory->findSpeaker($event)?->id !== $speaker->id) {
+            throw new AccessDeniedHttpException('Vous ne pouvez pas consulter les justificatifs de ce conférencier.');
         }
 
-        throw new NotFoundHttpException(sprintf('File (%s) not found', $request->attributes->get('filename')));
+        return $this->fileResponseFactory->create($speaker, $request->attributes->getString('filename'));
     }
 }

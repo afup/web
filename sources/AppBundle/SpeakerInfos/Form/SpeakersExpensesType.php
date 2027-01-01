@@ -33,12 +33,14 @@ class SpeakersExpensesType extends AbstractType
                                 mimeTypes: [
                                     'application/pdf',
                                     'application/x-pdf',
+                                    'image/jpeg',
+                                    'image/png',
                                 ],
                             ),
                         ]),
                     ],
                     'attr' => [
-                        'accept' => '.pdf',
+                        'accept' => '.pdf,.jpg,.jpeg,.png',
                     ],
                 ],
             )

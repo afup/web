@@ -285,11 +285,11 @@
                                     {% set queryParams = app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({'delete_file': file.basename}) %}
                                     {% set queryParams = app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({'delete_file': file.basename}) %}
                                     <li>
-                                        <a href="{{ path('speaker-infos-files', {speakerId: speaker.id, eventSlug: event.path, filename: file.basename}) }}" target="_blank" title="Télécharger le fichier {{ file.basename }}">
+                                        <a href="{{ path(expenses_file_route, expenses_file_route_params|merge({filename: file.basename})) }}" target="_blank" title="Télécharger le fichier {{ file.basename }}">
                                             {{ file.basename }}
                                         </a>
                                         <a href="{{ path(app.request.attributes.get('_route'), queryParams) }}#expenses"
-                                           onclick="window.confirm('{% trans %}Êtes-vous sûr(e) de vouloir supprimer ce fichier ?{% endtrans %}')"
+                                           onclick="return window.confirm('{% trans %}Êtes-vous sûr(e) de vouloir supprimer ce fichier ?{% endtrans %}')"
                                            title="{% trans with {'%filename%': file.basename} %}Supprimer le fichier %filename%{% endtrans %}">
                                             <i class="glyphicon glyphicon-remove"></i>
                                         </a>

@@ -264,6 +264,7 @@ parameters:
                     url: '/admin/event/speakers-expenses'
                     extra_routes:
                         - admin_event_speakers_expenses
+                        - admin_event_speakers_expenses_file
                 forum_planning:
                     nom: 'Planning'
                     niveau: 'ROLE_EVENT_READER'

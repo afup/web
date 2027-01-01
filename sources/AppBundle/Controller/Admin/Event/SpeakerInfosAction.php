@@ -30,6 +30,8 @@ class SpeakerInfosAction
             throw new NotFoundHttpException('Speaker non trouvé');
         }
 
-        return $this->speakerPage->handleRequest($request, $event, $speaker);
+        return $this->speakerPage->handleRequest($request, $event, $speaker, 'admin_event_speakers_expenses_file', [
+            'speakerId' => $speaker->id,
+        ]);
     }
 }

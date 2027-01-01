@@ -35,8 +35,19 @@ class SpeakerPage extends AbstractController
         private readonly SpeakersExpensesStorage $speakersExpensesStorage,
     ) {}
 
-    public function handleRequest(Request $request, Event $event, Speaker $speaker): Response
-    {
+    /**
+     * La route des justificatifs dépend de l'appelant : l'espace conférencier et l'administration
+     * n'ont pas la même authentification.
+     *
+     * @param array<string, int|string|null> $expensesFileRouteParams paramètres de la route, hors « filename »
+     */
+    public function handleRequest(
+        Request $request,
+        Event $event,
+        Speaker $speaker,
+        string $expensesFileRoute,
+        array $expensesFileRouteParams,
+    ): Response {
         $talks = array_filter(
             iterator_to_array($this->talkRepository->getTalksBySpeaker($event, $speaker->id)),
             static fn(Talk $talk): bool => $talk->getScheduled(),
@@ -169,7 +180,7 @@ class SpeakerPage extends AbstractController
         }
 
         if ($request->query->has('delete_file')) {
-            $this->speakersExpensesStorage->delete($request->query->get('delete_file'), $speaker);
+            $this->speakersExpensesStorage->delete($request->query->getString('delete_file'), $speaker);
             $request->query->remove('delete_file');
 
             return $this->redirectFromRequest($request);
@@ -191,6 +202,8 @@ class SpeakerPage extends AbstractController
             'should_display_hotel_reservation_form' => $shouldDisplayHotelReservationForm,
             'speakers_expenses_form' => $speakersExpensesType->createView(),
             'speakers_expenses_files' => $this->speakersExpensesStorage->getFiles($speaker),
+            'expenses_file_route' => $expensesFileRoute,
+            'expenses_file_route_params' => $expensesFileRouteParams,
             'travel_sponsor_form' => $travelSponsorType->createView(),
             'speakers_diner_form' => $speakersDinerType->createView(),
             'hotel_reservation_form' => $hotelReservationType->createView(),
