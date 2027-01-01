@@ -297,7 +297,7 @@ class FeatureContext implements Context
                 $filename = $fullPath;
             }
         }
-        $expected = file_get_contents($filename);
+        $expected = $this->remplacerAnnees(file_get_contents($filename));
         if ('strictly' === trim($mode)) {
             $value = $this->minkContext->getSession()->getDriver()->getContent();
         } else {

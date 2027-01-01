@@ -2,9 +2,8 @@ Feature: Site Public - Home
 
   @reloadDbWithTestData
   Scenario: On voit bien toute la page, même le footer
-    Given the current date is "2026-01-01"
-    And I am on the homepage
-    Then I should see "© AFUP 2000-2026"
+    Given I am on the homepage
+    Then I should see "© AFUP 2000-{annee}"
 
   @reloadDbWithTestData
   Scenario: Sur la home on a bien un lien vers le dernier article affiché
