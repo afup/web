@@ -74,6 +74,7 @@ class AddQuotationAction extends AbstractController
         $quotation->codePostal = $baseQuotation->codePostal;
         $quotation->ville = $baseQuotation->ville;
         $quotation->idPays = $baseQuotation->idPays;
+        $quotation->deviseFacture = $baseQuotation->deviseFacture;
         $quotation->email = $baseQuotation->email;
         $quotation->tvaIntra = $baseQuotation->tvaIntra;
         $quotation->observation = $baseQuotation->observation;

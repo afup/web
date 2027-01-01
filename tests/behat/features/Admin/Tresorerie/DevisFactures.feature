@@ -169,6 +169,18 @@ Feature: Administration - Trésorerie - Devis/Facture
     Then The page "1" of the PDF should contain "0,00 €"
 
   @reloadDbWithTestData
+  Scenario: La duplication d'un devis conserve sa devise
+    Given I am logged in as admin and on the Administration
+    When I am on "/admin/accounting/quotations/edit?quotationId=1"
+    And I select "DOL" from "quotation[deviseFacture]"
+    And I press "Modifier"
+    Then I should see "L'écriture a été modifiée"
+    When I am on "/admin/accounting/quotations/edit?quotationId=1"
+    And I follow "Dupliquer le devis"
+    Then I should see "Ajouter un devis"
+    And the "quotation[deviseFacture]" field should contain "DOL"
+
+  @reloadDbWithTestData
   @clearEmails
   @vat
   Scenario: Test du PDF de facture avant 2024
