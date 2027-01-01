@@ -590,36 +590,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/Association/Form/UserType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Association\\\\Model\\\\Repository\\\\SubscriptionRepository\\:\\:initMetadata\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Association/Model/Repository/SubscriptionRepository.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Association\\\\Model\\\\Repository\\\\SubscriptionRepository\\:\\:initMetadata\\(\\) should return M of CCMBenchmark\\\\Ting\\\\Repository\\\\Metadata but returns CCMBenchmark\\\\Ting\\\\Repository\\\\Metadata\\<object\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Association/Model/Repository/SubscriptionRepository.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Association\\\\Model\\\\Repository\\\\SubscriptionRepository\\:\\:searchCompanyMemberSubscriptions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Association/Model/Repository/SubscriptionRepository.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Association\\\\Model\\\\Repository\\\\SubscriptionRepository\\:\\:searchMemberSubscriptions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Association/Model/Repository/SubscriptionRepository.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$databaseName of method CCMBenchmark\\\\Ting\\\\Repository\\\\Metadata\\<object\\>\\:\\:setDatabase\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Association/Model/Repository/SubscriptionRepository.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset 0 on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -5946,78 +5916,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/Ting/DateTimeWithTimeZoneSerializer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class AppBundle\\\\Ting\\\\HydratorAggregator extends generic class CCMBenchmark\\\\Ting\\\\Repository\\\\Hydrator but does not specify its types\\: T$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Ting\\\\HydratorAggregator\\:\\:finalizeAggregate\\(\\) has parameter \\$aggregate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Ting\\\\HydratorAggregator\\:\\:finalizeAggregate\\(\\) has parameter \\$result with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Ting\\\\HydratorAggregator\\:\\:finalizeAggregate\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Ting\\\\HydratorAggregator\\:\\:finalizeAggregate\\(\\) should return array but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$connectionName of method CCMBenchmark\\\\Ting\\\\Repository\\\\Hydrator\\<mixed\\>\\:\\:hydrateColumns\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$result of method AppBundle\\\\Ting\\\\HydratorAggregator\\:\\:finalizeAggregate\\(\\) expects array, array\\<int, mixed\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$database of method CCMBenchmark\\\\Ting\\\\Repository\\\\Hydrator\\<mixed\\>\\:\\:hydrateColumns\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$columns of method CCMBenchmark\\\\Ting\\\\Repository\\\\Hydrator\\<mixed\\>\\:\\:hydrateColumns\\(\\) expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/HydratorAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/JoinHydrator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_filter expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Ting/JoinHydrator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|false given\\.$#',

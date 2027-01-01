@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace AppBundle\IntegrationTests\Association\Model\Repository;
+namespace AppBundle\IntegrationTests\MembershipFee\Entity\Repository;
 
 use Afup\Tests\Support\IntegrationTestCase;
 use AppBundle\Association\MemberType;
-use AppBundle\Association\Model\Repository\SubscriptionRepository;
+use AppBundle\MembershipFee\Entity\Repository\CotisationRepository;
 use Doctrine\DBAL\Connection;
 
-final class SubscriptionRepositoryTest extends IntegrationTestCase
+final class CotisationRepositoryRechercheTest extends IntegrationTestCase
 {
     private const int ID_MEMBRE = 4201;
     private const int ID_MEMBRE_SUPPRIME = 4299;
 
-    private SubscriptionRepository $repository;
+    private CotisationRepository $repository;
     private Connection $connection;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->repository = self::getContainer()->get(SubscriptionRepository::class);
+        $this->repository = self::getContainer()->get(CotisationRepository::class);
         $this->connection = self::getContainer()->get(Connection::class);
 
         $this->connection->insert('afup_personnes_physiques', [
@@ -65,22 +65,22 @@ final class SubscriptionRepositoryTest extends IntegrationTestCase
     {
         $id = $this->insertCotisation(self::ID_MEMBRE, ['informations_reglement' => 'VIREMENT-123', 'commentaires' => 'Merci']);
 
-        $resultats = iterator_to_array($this->repository->searchMemberSubscriptions('VIREMENT-123'));
+        $resultats = $this->repository->searchMemberSubscriptions('VIREMENT-123');
 
         self::assertCount(1, $resultats);
         $resultat = $resultats[0];
-        self::assertSame($id, (int) $resultat['id']);
-        self::assertSame(MemberType::MemberPhysical->value, (int) $resultat['type_personne']);
-        self::assertSame(self::ID_MEMBRE, (int) $resultat['id_personne']);
-        self::assertSame(50.0, (float) $resultat['montant']);
-        self::assertSame(1577876400, (int) $resultat['date_debut']);
-        self::assertSame(1609412400, (int) $resultat['date_fin']);
-        self::assertSame('VIREMENT-123', $resultat['informations_reglement']);
-        self::assertSame('Merci', $resultat['commentaires']);
-        self::assertSame('NomCherche', $resultat['nom']);
-        self::assertSame('PrenomCherche', $resultat['prenom']);
-        self::assertSame('membre@recherche.example', $resultat['email']);
-        self::assertSame('login-cherche', $resultat['login']);
+        self::assertSame($id, $resultat->cotisation->id);
+        self::assertSame(MemberType::MemberPhysical, $resultat->cotisation->typePersonne);
+        self::assertSame(self::ID_MEMBRE, $resultat->cotisation->idPersonne);
+        self::assertSame(50.0, $resultat->cotisation->montant);
+        self::assertSame(1577876400, $resultat->cotisation->dateDebut?->getTimestamp());
+        self::assertSame(1609412400, $resultat->cotisation->dateFin?->getTimestamp());
+        self::assertSame('VIREMENT-123', $resultat->cotisation->informationsReglement);
+        self::assertSame('Merci', $resultat->cotisation->commentaires);
+        self::assertSame('NomCherche', $resultat->nom);
+        self::assertSame('PrenomCherche', $resultat->prenom);
+        self::assertSame('membre@recherche.example', $resultat->email);
+        self::assertSame('login-cherche', $resultat->login);
     }
 
     public function testSearchMemberSubscriptionsRenvoieToutesLesCotisationsDuMembre(): void
@@ -95,12 +95,12 @@ final class SubscriptionRepositoryTest extends IntegrationTestCase
     {
         $id = $this->insertCotisation(self::ID_MEMBRE_SUPPRIME, ['informations_reglement' => 'CHEQUE-9']);
 
-        $resultats = iterator_to_array($this->repository->searchMemberSubscriptions('CHEQUE-9'));
+        $resultats = $this->repository->searchMemberSubscriptions('CHEQUE-9');
 
         self::assertCount(1, $resultats);
-        self::assertSame($id, (int) $resultats[0]['id']);
-        self::assertNull($resultats[0]['nom']);
-        self::assertNull($resultats[0]['login']);
+        self::assertSame($id, $resultats[0]->cotisation->id);
+        self::assertNull($resultats[0]->nom);
+        self::assertNull($resultats[0]->login);
     }
 
     public function testSearchMemberSubscriptionsIgnoreLesPersonnesMorales(): void
@@ -121,7 +121,7 @@ final class SubscriptionRepositoryTest extends IntegrationTestCase
     {
         $ids = [];
         foreach ($this->repository->searchMemberSubscriptions($recherche) as $resultat) {
-            $ids[] = (int) $resultat['id'];
+            $ids[] = $resultat->cotisation->id;
         }
 
         return $ids;

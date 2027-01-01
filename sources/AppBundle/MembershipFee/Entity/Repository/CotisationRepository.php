@@ -7,6 +7,7 @@ namespace AppBundle\MembershipFee\Entity\Repository;
 use AppBundle\Association\MemberType;
 use AppBundle\Controller\Admin\Membership\MembershipFeePayment;
 use AppBundle\Doctrine\EntityRepository;
+use AppBundle\MembershipFee\CotisationPersonnePhysique;
 use AppBundle\MembershipFee\Entity\Cotisation;
 use DateTime;
 use Doctrine\Persistence\ManagerRegistry;
@@ -72,5 +73,53 @@ class CotisationRepository extends EntityRepository
             ['typePersonne' => $typePersonne, 'idPersonne' => $idPersonne],
             ['dateFin' => 'DESC'],
         );
+    }
+
+    /**
+     * @return list<CotisationPersonnePhysique>
+     */
+    public function searchMemberSubscriptions(string $search): array
+    {
+        $rsm = $this->createResultSetMappingBuilder('cotis');
+        $rsm->addScalarResult('nom', 'nom');
+        $rsm->addScalarResult('prenom', 'prenom');
+        $rsm->addScalarResult('email', 'email');
+        $rsm->addScalarResult('login', 'login');
+
+        // Jointure externe : la cotisation d'un membre supprimé doit rester trouvable
+        $query = $this->getEntityManager()->createNativeQuery(
+            sprintf(
+                'SELECT %s, pers.nom, pers.prenom, pers.email, pers.login
+                FROM afup_cotisations cotis
+                LEFT JOIN afup_personnes_physiques pers ON pers.id = cotis.id_personne
+                WHERE cotis.type_personne = :memberType
+                AND (
+                    cotis.informations_reglement LIKE :like
+                    OR cotis.numero_facture LIKE :like
+                    OR cotis.commentaires LIKE :like
+                    OR pers.login LIKE :like
+                    OR pers.email LIKE :like
+                    OR pers.nom LIKE :like
+                    OR pers.prenom LIKE :like
+                )',
+                $rsm->generateSelectClause(),
+            ),
+            $rsm,
+        );
+        $query->setParameters([
+            'memberType' => MemberType::MemberPhysical->value,
+            'like' => '%' . $search . '%',
+        ]);
+
+        /** @var list<array{0: Cotisation, nom: ?string, prenom: ?string, email: ?string, login: ?string}> $lignes */
+        $lignes = $query->getResult();
+
+        return array_map(static fn(array $ligne): CotisationPersonnePhysique => new CotisationPersonnePhysique(
+            $ligne[0],
+            $ligne['nom'],
+            $ligne['prenom'],
+            $ligne['email'],
+            $ligne['login'],
+        ), $lignes);
     }
 }
