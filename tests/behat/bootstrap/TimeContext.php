@@ -8,6 +8,7 @@ use Afup\Tests\Support\TimeMocker;
 use Behat\Hook\BeforeScenario;
 use Behat\Step\Given;
 use Behat\Step\Then;
+use Behat\Transformation\Transform;
 use DateTimeImmutable;
 use DateTimeInterface;
 
@@ -30,6 +31,22 @@ trait TimeContext
     public function theCurrentDateIs(string $date): void
     {
         $this->timeMocker->setCurrentDateMock($date);
+    }
+
+    /**
+     * Les données de test suivent l'année en cours : {annee}, {annee-1} et {annee_courte} (sur deux chiffres)
+     * évitent d'écrire l'année en dur dans les scénarios.
+     */
+    #[Transform('/^(.*\{annee.*)$/s')]
+    public function remplacerAnnees(string $texte): string
+    {
+        $annee = (int) date('Y');
+
+        return strtr($texte, [
+            '{annee}' => (string) $annee,
+            '{annee-1}' => (string) ($annee - 1),
+            '{annee_courte}' => date('y'),
+        ]);
     }
 
     #[Then('the response should contain date :arg1')]

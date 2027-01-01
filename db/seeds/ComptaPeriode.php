@@ -8,6 +8,8 @@ class ComptaPeriode extends AbstractSeed
 {
     public function run(): void
     {
+        $lastYear = date('Y') - 1;
+
         $data = [
             [
                 'id' => 1,
@@ -101,8 +103,8 @@ class ComptaPeriode extends AbstractSeed
             ],
             [
                 'id' => 16,
-                'date_debut' => '2025-01-01',
-                'date_fin' => '2025-12-31',
+                'date_debut' => "$lastYear-01-01",
+                'date_fin' => "$lastYear-12-31",
                 'verouiller' => 0,
             ],
         ];
