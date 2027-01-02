@@ -16,7 +16,7 @@ class EventEventSubscriber implements EventSubscriberInterface
 
     public function onUserDisabled(UserDisabledEvent $userDisabledEvent): void
     {
-        $this->mailchimp->unSubscribeAddress($this->membersList, $userDisabledEvent->getUser()->getEmail());
+        $this->mailchimp->unSubscribeAddress($this->membersList, $userDisabledEvent->user->getEmail());
     }
     /**
      * @return array<string, mixed>
