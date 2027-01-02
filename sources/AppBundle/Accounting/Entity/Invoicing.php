@@ -62,6 +62,7 @@ class Invoicing
     public string $idPays = '';
 
     #[Assert\NotBlank]
+    #[Assert\Email]
     #[Assert\Length(max: 100)]
     #[ORM\Column(length: 100, nullable: false)]
     public string $email = '';

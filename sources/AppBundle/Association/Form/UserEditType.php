@@ -94,6 +94,9 @@ class UserEditType extends AbstractType
             ->add('alternateEmail', EmailType::class, [
                 'label' => 'Email pour comparatif slack',
                 'required' => false,
+                'constraints' => [
+                    new Email(),
+                ],
                 'attr' => [
                     'size' => 30,
                     'maxlength' => 100,

@@ -105,6 +105,18 @@ class InvoiceTypeTest extends TypeTestCase
         self::assertCount(0, $form->getErrors());
     }
 
+    #[Test]
+    public function unEmailMalFormeEstRefuseSousLeChamp(): void
+    {
+        $invoice = $this->newInvoice([$this->detail('SPONSO', 'Sponsoring bronze')]);
+        $form = $this->factory->create(InvoiceType::class, $invoice);
+
+        $form->submit(array_merge($this->payload(), ['email' => 'invalide']));
+
+        self::assertFalse($form->isValid());
+        self::assertCount(1, $form->get('email')->getErrors());
+    }
+
     /**
      * @return iterable<string, array{string}>
      */
