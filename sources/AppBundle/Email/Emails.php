@@ -10,6 +10,7 @@ use AppBundle\Email\Mailer\MailUser;
 use AppBundle\Email\Mailer\MailUserFactory;
 use AppBundle\Email\Mailer\Message;
 use AppBundle\Event\Model\Event;
+use AppBundle\Rgpd\AnonymisationBilletsEtConferences;
 use InvalidArgumentException;
 
 class Emails
@@ -28,6 +29,10 @@ class Emails
 
     public function sendInscription(Event $event, MailUser $recipient): void
     {
+        if (AnonymisationBilletsEtConferences::estEmailEfface($recipient->getEmail())) {
+            return;
+        }
+
         $mailContent = $event->getMailInscriptionContent();
         if (!$mailContent) {
             throw new InvalidArgumentException("Contenu du mail d'inscription non trouvé pour le forum " . $event->getTitle());

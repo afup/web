@@ -96,6 +96,30 @@ class Mailchimp
     }
 
     /**
+     * Permanently delete a contact, unlike archiveAddress() which keeps its data in Mailchimp.
+     * The address can then only come back on the list if the person subscribes again.
+     *
+     * An unknown contact is not an error: there is nothing left to delete.
+     *
+     * @throws \RuntimeException without the address in its message, so that it can be logged
+     */
+    public function deletePermanently(string $list, string $email): void
+    {
+        $this->client->post('lists/' . $list . '/members/' . $this->getAddressId($email) . '/actions/delete-permanent');
+
+        if ($this->client->success()) {
+            return;
+        }
+
+        // The headers are null when the request could not be sent
+        $headers = $this->client->getLastResponse()['headers'] ?? null;
+        $status = is_array($headers) && is_int($headers['http_code'] ?? null) ? $headers['http_code'] : 0;
+        if ($status !== 404) {
+            throw new \RuntimeException('Mailchimp permanent deletion failed', $status);
+        }
+    }
+
+    /**
      * Mailchimp uses a predictable id to allow upsert operations on subscriptions.
      * It's based on a hash of the email.
      */

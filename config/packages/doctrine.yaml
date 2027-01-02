@@ -67,6 +67,11 @@ doctrine:
         is_bundle: false
         dir: '%kernel.project_dir%/sources/AppBundle/Event/Entity'
         prefix: 'AppBundle\Event\Entity'
+      Rgpd:
+        type: attribute
+        is_bundle: false
+        dir: '%kernel.project_dir%/sources/AppBundle/Rgpd/Entity'
+        prefix: 'AppBundle\Rgpd\Entity'
       PlanetePHP:
         type: attribute
         is_bundle: false

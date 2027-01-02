@@ -50,6 +50,7 @@ class AddMembershipFeeAction extends AbstractController
         $membershipFee->idPersonne = $memberId;
         $membershipFee->token = base64_encode(random_bytes(30));
         $membershipFee->dateFacture = $this->clock->now();
+        $membershipFee->destinataireFacture = $this->membershipFeeRepository->getDernierDestinataireFacture($memberType, $memberId);
 
         $form = $this->createForm(MembershipFeeType::class, $membershipFee);
         $form->handleRequest($request);
@@ -63,10 +64,13 @@ class AddMembershipFeeAction extends AbstractController
 
             $name = $member instanceof CompanyMember ? $member->companyName : $member->getFirstName() . ' ' . $member->getLastName();
 
+            // Les logs désignent le membre par son identifiant : son nom n'aurait pas à y rester
+            $membre = ($memberType === MemberType::MemberCompany ? 'la personne morale ' : 'la personne physique ') . $memberId;
+
             try {
                 $membershipFee->numeroFacture = $this->membershipFeeRepository->generateInvoiceNumber();
                 $this->membershipFeeRepository->save($membershipFee);
-                $this->audit->log("Ajout de la cotisation jusqu'au " . $fmt->format($membershipFee->dateFin) . ' pour ' . $name);
+                $this->audit->log("Ajout de la cotisation jusqu'au " . $fmt->format($membershipFee->dateFin) . ' pour ' . $membre);
                 $this->addFlash('notice', "La cotisation jusqu'au " . $fmt->format($membershipFee->dateFin) . ' pour ' . $name . ' a bien été ajoutée');
             } catch (\Exception) {
                 $this->addFlash('error', 'Une erreur est survenue lors de l\'ajout de la cotisation jusqu\'au ' . $fmt->format($membershipFee->dateFin) . ' pour ' . $name);

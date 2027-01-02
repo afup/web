@@ -33,6 +33,12 @@
                 </a>
             {% endif %}
         {% endif %}
+        {% if is_granted('ROLE_SUPER_ADMIN') and user.id != app.user.id %}
+            <a href="{{ path('admin_members_user_effacement', {id: user.id}) }}" class="item">
+                <i class="user times icon"></i>
+                Effacer le compte (RGPD)
+            </a>
+        {% endif %}
         <span class="item">
             {% if user.lastLogin %}
                 Dernière connexion : {{ user.lastLogin|date('d/m/Y H:i:s') }}

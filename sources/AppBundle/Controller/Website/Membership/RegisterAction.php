@@ -50,7 +50,7 @@ final class RegisterAction extends AbstractController
             $user->setPassword($hash);
             $this->userRepository->save($user);
 
-            $this->audit->log('Ajout de la personne physique ' . $user->getFirstName() . ' ' . $user->getLastName());
+            $this->audit->log('Ajout de la personne physique ' . $user->getId());
 
             $this->userService->sendWelcomeEmail($user);
             $this->addFlash('notice', 'Merci pour votre inscription. Il ne reste plus qu\'à régler votre cotisation.');

@@ -13,6 +13,13 @@ admin_members_user_edit:
 admin_members_user_delete:
   path: /users/delete
   defaults: {_controller: AppBundle\Controller\Admin\Members\UserDeleteAction}
+  methods: [POST]
+
+admin_members_user_effacement:
+  path: /users/{id}/effacement
+  defaults: {_controller: AppBundle\Controller\Admin\Members\UserEffacementAction}
+  methods: [GET, POST]
+  requirements: {id: \d+}
 
 admin_members_user_reset_password:
   path: /users/reset-password

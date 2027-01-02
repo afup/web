@@ -65,7 +65,8 @@ final class GithubUserRepository extends EntityRepository implements UserProvide
         }
 
         $refreshedUser = $user->getId() !== null ? $this->find($user->getId()) : null;
-        if ($refreshedUser === null) {
+        // L'effacement RGPD met l'id GitHub à 0 : une session déjà ouverte ne doit pas lui survivre
+        if ($refreshedUser === null || $refreshedUser->getGithubId() === 0) {
             $exception = new UserNotFoundException();
             $exception->setUserIdentifier($user->getUserIdentifier());
 

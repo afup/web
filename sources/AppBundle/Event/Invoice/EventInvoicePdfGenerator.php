@@ -66,7 +66,7 @@ class EventInvoicePdfGenerator
             $pdf->Ln();
             $pdf->SetFillColor(255, 255, 255);
             $pdf->Cell(50, 5, $this->truncate($inscription['pretty_name'], 27), 1);
-            $pdf->Cell(100, 5, $inscription['prenom'] . ' ' . $inscription['nom'], 1);
+            $pdf->Cell(100, 5, $inscription['personne_inscrite'], 1);
             $pdf->Cell(40, 5, $inscription['montant'] . ' €', 1);
             $total += $inscription['montant'];
         }
@@ -160,7 +160,7 @@ class EventInvoicePdfGenerator
             }
 
             $pdf->Cell(50, 5, $this->truncate($inscription['pretty_name'], 27), 1);
-            $pdf->Cell(100 - ($isSubjectedToVat ? 35 : 0), 5, $inscription['prenom'] . ' ' . $inscription['nom'], 1);
+            $pdf->Cell(100 - ($isSubjectedToVat ? 35 : 0), 5, $inscription['personne_inscrite'], 1);
             $pdf->Cell(
                 $isSubjectedToVat ? 30 : 40, 5,
                 $this->formatValue($isSubjectedToVat ? $montantHt : $montant, $isSubjectedToVat) . ' €',

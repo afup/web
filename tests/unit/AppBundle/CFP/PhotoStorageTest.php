@@ -47,6 +47,28 @@ final class PhotoStorageTest extends TestCase
         self::assertNull($storage->copyFrom($this->speaker(4, 3, null), $this->speaker(12, 1, null)));
     }
 
+    public function testDeleteRemovesEveryFormatOfThisSpeakerOnly(): void
+    {
+        $filesystem = new Filesystem();
+        $legacy = '/templates/forum2012/images/intervenants/';
+        foreach (['/3/originals/4.png', '/3/thumbnails/4.png', $legacy . '4.jpg', '/3/originals/42.png', $legacy . '42.jpg'] as $file) {
+            $filesystem->dumpFile($this->basePath . $file, 'photo');
+        }
+
+        new PhotoStorage($this->basePath, $this->basePath)->delete(4, 3);
+
+        self::assertFileDoesNotExist($this->basePath . '/3/originals/4.png');
+        self::assertFileDoesNotExist($this->basePath . '/3/thumbnails/4.png');
+        self::assertFileDoesNotExist($this->basePath . $legacy . '4.jpg');
+        self::assertFileExists($this->basePath . '/3/originals/42.png');
+        self::assertFileExists($this->basePath . $legacy . '42.jpg');
+    }
+
+    public function testASpeakerWithoutPhotoHasNoUrl(): void
+    {
+        self::assertNull(new PhotoStorage($this->basePath, $this->basePath)->getUrl($this->speaker(4, 3, null)));
+    }
+
     private function speaker(int $id, int $eventId, ?string $photo): Speaker
     {
         $speaker = new Speaker();

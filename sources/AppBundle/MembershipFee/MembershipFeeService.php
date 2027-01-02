@@ -51,6 +51,7 @@ readonly class MembershipFeeService
         $cotisation->commentaires = $commentaires;
         $cotisation->referenceClient = $referenceClient;
         $cotisation->dateFacture = new \DateTimeImmutable();
+        $cotisation->destinataireFacture = $this->membershipFeeRepository->getDernierDestinataireFacture($typePersonne, $idPersonne);
 
         $this->membershipFeeRepository->save($cotisation);
     }

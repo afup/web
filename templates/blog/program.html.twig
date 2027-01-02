@@ -51,11 +51,14 @@
                     {% for speaker in talk.speakers %}
                         {% if speaker is not null %}
                             <div class="conferencier">
-                                <div class="photo">
-                                    <a href="{{ speakersPagePrefix }}#{{ speaker.id }}">
-                                        <img src="{{ app.request.getSchemeAndHttpHost() }}{{ photo_storage.getUrl(speaker) }}" alt="{{ speaker.label }}">
-                                    </a><br>
-                                </div>
+                                {% set photo_url = photo_storage.getUrl(speaker) %}
+                                {% if photo_url %}
+                                    <div class="photo">
+                                        <a href="{{ speakersPagePrefix }}#{{ speaker.id }}">
+                                            <img src="{{ app.request.getSchemeAndHttpHost() }}{{ photo_url }}" alt="{{ speaker.label }}">
+                                        </a><br>
+                                    </div>
+                                {% endif %}
                                 <a href="{{ speakersPagePrefix }}#{{ speaker.id }}">{{ speaker.label }}</a>
                             </div>
                         {% endif %}

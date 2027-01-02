@@ -49,6 +49,10 @@ final readonly class MembershipFeeMailer
         } else {
             $user = $this->userRepository->get($membership->idPersonne);
             Assert::notNull($user);
+            if ($user->estSupprime()) {
+                // Compte effacé (RGPD) : il n'y a plus d'adresse à laquelle écrire
+                return false;
+            }
             $contactPhysique = [
                 'nom' => $user->getLastName(),
                 'prenom' => $user->getFirstName(),

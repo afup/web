@@ -137,7 +137,7 @@ final class InscriptionRepository extends EntityRepository
     public function getWithTicketTypeByReference(string $reference): array
     {
         return $this->getEntityManager()->getConnection()->fetchAllAssociative(
-            'SELECT aif.*, aft.pretty_name
+            'SELECT aif.*, aft.pretty_name, COALESCE(aif.nom_facture, CONCAT(aif.prenom, \' \', aif.nom)) AS personne_inscrite
             FROM afup_inscription_forum aif
             LEFT JOIN afup_forum_tarif aft ON aft.id = aif.type_inscription
             WHERE aif.reference = :reference',

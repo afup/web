@@ -634,7 +634,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method bindValue\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 4,
+	'count' => 3,
 	'path' => __DIR__ . '/sources/AppBundle/Association/Model/Repository/UserRepository.php',
 ];
 $ignoreErrors[] = [
@@ -676,7 +676,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method where\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 12,
+	'count' => 14,
 	'path' => __DIR__ . '/sources/AppBundle/Association/Model/Repository/UserRepository.php',
 ];
 $ignoreErrors[] = [
@@ -1108,12 +1108,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method AppBundle\\\\CFP\\\\PhotoStorage\\:\\:getUrl\\(\\) has parameter \\$format with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/CFP/PhotoStorage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$files of method Symfony\\\\Component\\\\Filesystem\\\\Filesystem\\:\\:remove\\(\\) expects iterable\\|string, list\\<string\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/sources/AppBundle/CFP/PhotoStorage.php',
 ];
@@ -3526,7 +3520,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 4,
+	'count' => 2,
 	'path' => __DIR__ . '/sources/AppBundle/Event/Invoice/EventInvoicePdfGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -3538,7 +3532,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 10,
+	'count' => 8,
 	'path' => __DIR__ . '/sources/AppBundle/Event/Invoice/EventInvoicePdfGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -4733,48 +4727,6 @@ $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between mixed and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$dateDebut on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$dateFin on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$idPersonne on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$montant on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$numeroFacture on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$referenceClient on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$typePersonne on AppBundle\\\\MembershipFee\\\\Entity\\\\Cotisation\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 3,
 	'path' => __DIR__ . '/sources/AppBundle/MembershipFee/MembershipFeeInvoicePdfGenerator.php',
 ];
 $ignoreErrors[] = [

@@ -47,7 +47,10 @@
     <table class="speaker-widget">
         <tr>
             <td width="20%" style="vertical-align: top">
-                <img src="{{ app.request.getSchemeAndHttpHost() }}{{ photo_storage.getUrl(speaker) }}" alt="{{ speaker.label }}"><br />
+                {% set photo_url = photo_storage.getUrl(speaker) %}
+                {% if photo_url %}
+                    <img src="{{ app.request.getSchemeAndHttpHost() }}{{ photo_url }}" alt="{{ speaker.label }}"><br />
+                {% endif %}
                 {% if speaker_slugs[speaker.id] is defined %}
                     <a href="{{ url('talks_speaker', {slug: speaker_slugs[speaker.id]}) }}">{{ speaker.label }}</a>
                 {% else %}

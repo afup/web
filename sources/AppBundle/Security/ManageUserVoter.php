@@ -13,6 +13,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 /**
  * Empêche un gestionnaire du module Membres de modifier, supprimer ou réinitialiser
  * le mot de passe d'un compte super admin (prise de contrôle du compte).
+ * Un compte effacé (RGPD) n'est gérable par personne.
  *
  * @extends Voter<string, User>
  */
@@ -29,6 +30,10 @@ class ManageUserVoter extends Voter
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
+        if ($subject->estSupprime()) {
+            return false;
+        }
+
         if (!$subject->hasRole('ROLE_SUPER_ADMIN')) {
             return true;
         }

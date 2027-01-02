@@ -40,7 +40,7 @@ final class ContactDetailsAction extends AbstractController
 
             $this->userRepository->save($user);
 
-            $this->audit->log("Modification des coordonnées de l'utilisateur " . $user->getUsername() . " effectuée avec succès.");
+            $this->audit->log("Modification des coordonnées de l'utilisateur " . $user->getId() . " effectuée avec succès.");
             $this->addFlash('success', 'Votre compte a été modifié !');
         }
 

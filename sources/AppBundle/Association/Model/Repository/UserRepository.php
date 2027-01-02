@@ -135,6 +135,8 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
     }
 
     /**
+     * Tous les comptes, sauf ceux effacés (RGPD).
+     *
      * @return CollectionInterface|User[]
      *
      * @throws \CCMBenchmark\Ting\Exception
@@ -142,7 +144,7 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
     public function loadAll()
     {
         $queryBuilder = $this->getQueryBuilderWithCompleteUser();
-
+        $queryBuilder->where('app.`supprime_le` IS NULL');
 
         return $this
             ->getQuery($queryBuilder->getStatement())
@@ -165,7 +167,7 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
     }
 
     /**
-     * Renvoie la liste des personnes physiques
+     * Renvoie la liste des personnes physiques, sauf celles dont le compte a été effacé (RGPD)
      *
      * @param bool      $onlyActive
      * @param string    $sort Tri des enregistrements
@@ -192,6 +194,7 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
         Assert::keyExists($sorts, $sort);
 
         $queryBuilder = $this->getQueryBuilderWithCompleteUser()
+            ->where('app.supprime_le IS NULL')
             ->orderBy(array_map(static fn($field): string => $field . ' ' . $direction, $sorts[$sort]));
 
         // On filtre sur tous les mots possibles. Donc plus on a de mots dans la recherche plus on aura de résultats.
@@ -217,8 +220,8 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
             if (!is_array($userId)) {
                 $userId = [$userId];
             }
-            $queryBuilder->where('app.id IN (:userIds)')
-                ->bindValue('userIds', $userId);
+            // Ting ne sait pas lier un tableau à un paramètre
+            $queryBuilder->where('app.id IN (' . implode(', ', array_map(intval(...), $userId)) . ')');
         }
         if ($onlyActive) {
             $queryBuilder->where('app.etat = :status')
@@ -386,7 +389,7 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
                 'app.`adresse`', 'app.`code_postal`', 'app.`ville`', 'app.`id_pays`', 'app.`telephone_fixe`',
                 'app.`telephone_portable`', 'app.`etat`', 'app.`date_relance`', 'app.`compte_svn`',
                 'app.`slack_invite_status`', 'app.`slack_alternate_email`', 'app.`needs_up_to_date_membership`',
-                'app.`nearest_office`', 'app.`last_login`',
+                'app.`nearest_office`', 'app.`last_login`', 'app.`supprime_le`',
                 'MD5(CONCAT(app.`id`, \'_\', app.`email`, \'_\', app.`login`)) as hash',
                 "MAX(ac.date_fin) AS lastsubcription",
                 'apm.`raison_sociale` AS company_name',
@@ -429,6 +432,7 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
         $queryBuilder = $this->getQueryBuilderWithSubscriptions();
         $queryBuilder
             ->where('app.`etat` = :status')
+            ->where('app.`supprime_le` IS NULL')
         ;
 
         return $this
@@ -608,6 +612,15 @@ class UserRepository extends Repository implements MetadataInitializer, UserProv
             ->addField([
                 'columnName' => 'last_login',
                 'fieldName' => 'lastLogin',
+                'type' => 'datetime_immutable',
+                'serializer_options' => [
+                    'unserialize' => ['unSerializeUseFormat' => true, 'format' => 'Y-m-d H:i:s'],
+                    'serialize' => ['serializeUseFormat' => true, 'format' => 'Y-m-d H:i:s'],
+                ],
+            ])
+            ->addField([
+                'columnName' => 'supprime_le',
+                'fieldName' => 'supprimeLe',
                 'type' => 'datetime_immutable',
                 'serializer_options' => [
                     'unserialize' => ['unSerializeUseFormat' => true, 'format' => 'Y-m-d H:i:s'],

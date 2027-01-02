@@ -61,6 +61,14 @@ class Cotisation
     #[ORM\Column(type: UnixTimestampType::NAME, nullable: true)]
     public ?\DateTime $dateDerniereRelance = null;
 
+    /**
+     * Destinataire figé lors de l'effacement RGPD du compte (cf. InvoiceData), null sinon.
+     *
+     * @var array{recipient: string, address: string, zipcode: string, city: string, patternPrefix: string}|null
+     */
+    #[ORM\Column(type: 'json', nullable: true)]
+    public ?array $destinataireFacture = null;
+
     // Non persistee - drapeau d'affichage calcule via le Voter, autorise le telechargement de la facture
     public bool $telechargerFacture = false;
 }

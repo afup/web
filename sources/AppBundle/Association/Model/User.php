@@ -154,6 +154,9 @@ class User implements NotifyPropertyInterface, NotifiableInterface, UserInterfac
 
     private ?\DateTimeImmutable $lastLogin = null;
 
+    // Renseigné quand les données personnelles du compte ont été effacées (RGPD)
+    private ?\DateTimeImmutable $supprimeLe = null;
+
     /**
      * @return int
      */
@@ -482,6 +485,23 @@ class User implements NotifyPropertyInterface, NotifiableInterface, UserInterfac
         $this->propertyChanged('lastLogin', $this->lastLogin, $lastLogin);
         $this->lastLogin = $lastLogin;
         return $this;
+    }
+
+    public function getSupprimeLe(): ?\DateTimeImmutable
+    {
+        return $this->supprimeLe;
+    }
+
+    public function setSupprimeLe(?\DateTimeImmutable $supprimeLe): self
+    {
+        $this->propertyChanged('supprimeLe', $this->supprimeLe, $supprimeLe);
+        $this->supprimeLe = $supprimeLe;
+        return $this;
+    }
+
+    public function estSupprime(): bool
+    {
+        return $this->supprimeLe instanceof \DateTimeImmutable;
     }
 
     /**
