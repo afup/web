@@ -11,7 +11,7 @@
                 <div class="{% if clef == current_group_key %}active{% endif %} content">
                     {% for clef2, element in page.elements %}
                         {% if element.niveau is not defined or is_granted(element.niveau) %}
-                            <a href="{% if element.url is defined %}{{ element.url }}{% else %}/pages/administration/index.php?page={{ clef2 }}{% endif %}"
+                            <a href="{{ element.url }}"
                                class="item {% if clef2 == current_element_key %}active{% endif %}"
                                 id="afup-main-menu-item--{{ clef2 }}">
                                 {{ element.nom }}
@@ -22,8 +22,7 @@
                 </div>
             </div>
         {% endif %}
-    {% elseif page.masquee is not defined or page.masquee != true %}
-        <a class="item"
-                    href="{% if page.url is defined %}{{ page.url }}{% else %}/pages/administration/index.php?page={{ clef }}{% endif %}">{{ page.nom }}</a>
+    {% else %}
+        <a class="item" href="{{ page.url }}">{{ page.nom }}</a>
     {% endif %}
 {% endfor %}

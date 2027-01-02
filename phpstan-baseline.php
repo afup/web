@@ -5204,18 +5204,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/sources/AppBundle/Planete/FeedFormType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Routing\\\\LegacyRouter\\:\\:getAdminUrl\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Routing/LegacyRouter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method AppBundle\\\\Routing\\\\LegacyRouter\\:\\:getAdminUrl\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/sources/AppBundle/Routing/LegacyRouter.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method AppBundle\\\\Security\\\\GithubAuthenticator\\:\\:onAuthenticationSuccess\\(\\) has parameter \\$firewallName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
