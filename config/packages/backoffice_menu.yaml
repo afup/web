@@ -411,11 +411,3 @@ parameters:
                     url: '/admin/healthcheck'
                     extra_routes:
                         - admin_healthcheck
-        connexion:
-            nom: 'Connexion'
-            masquee: true
-            niveau: 'ROLE_USER'
-        inscription:
-            nom: 'Inscription'
-            masquee: true
-            niveau: 'ROLE_USER'
