@@ -10,6 +10,12 @@ Feature: Site Public - Register
     And I press "Créer mon compte"
     And I should see "Un autre compte existe avec cette information: admin@admin.fr"
 
+  Scenario: Je ne peux pas adhérer comme particulier avec un email mal formé
+    Given I am on "/association/adherer/particulier"
+    When I fill in "register_user_userCommonInfo_email" with "invalide"
+    And I press "Créer mon compte"
+    Then I should see "Cette valeur n'est pas une adresse e-mail valide."
+
   Scenario: Je ne peux pas adhérer comme particulier avec un login existant
     Given I am on the homepage
     When I follow "Adhérer"
