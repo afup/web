@@ -15,6 +15,11 @@ class PayboxResponse
     public const string STATUS_DUPLICATE = '00015';
 
     /**
+     * Statut interne : retour dont la signature Paybox n'a pas pu être vérifiée
+     */
+    public const string STATUS_UNVERIFIED = 'unverified';
+
+    /**
      * @param string $cmd
      * @param string $status
      * @param int $total
@@ -28,6 +33,15 @@ class PayboxResponse
         private $authorizationId,
         private $transactionId,
     ) {}
+
+    /**
+     * Réponse à afficher quand la signature du retour Paybox est absente ou invalide :
+     * elle n'est jamais considérée comme un paiement réussi.
+     */
+    public static function unverified(string $cmd): self
+    {
+        return new self($cmd, self::STATUS_UNVERIFIED, 0, '', '');
+    }
 
     /**
      * @return string

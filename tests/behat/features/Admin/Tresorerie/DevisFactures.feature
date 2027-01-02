@@ -183,6 +183,10 @@ Feature: Administration - Trésorerie - Devis/Facture
     Then I should see "Le paiement de votre facture s'est bien passé, merci."
     When I come back from Paybox through "PBX_REFUSE" with status "00105"
     Then I should see "Votre paiement a été refusé."
+    # Un retour non signé n'est jamais un paiement réussi
+    When I come back from Paybox without signature through "PBX_EFFECTUE" with status "00000"
+    Then I should see "Il y a eu une erreur lors de l'enregistrement de paiement."
+    And I should not see "Le paiement de votre facture s'est bien passé, merci."
 
   Scenario: Les liens de facture non signés sont refusés
     When I go to "/paiement/facture/?ref=1"

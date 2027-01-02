@@ -17,6 +17,7 @@ class InvoiceRedirectAction extends AbstractController
     public function __construct(
         private readonly InvoicingRepository $invoicingRepository,
         private readonly UriSigner $uriSigner,
+        private readonly PayboxResponseFactory $payboxResponseFactory,
     ) {}
 
     public function __invoke(Request $request, string $type = 'success'): RedirectResponse
@@ -37,14 +38,14 @@ class InvoiceRedirectAction extends AbstractController
             throw $this->createNotFoundException('Facture inexistante');
         }
 
-        $payboxResponse = PayboxResponseFactory::createFromRequest($request);
+        $payboxResponse = $this->payboxResponseFactory->createForReturnPage($request);
         if ($payboxResponse->isSuccessful() && $payboxResponse->getCmd() === $invoice->numeroFacture) {
             $this->addFlash('success', "Le paiement de votre facture s'est bien passé, merci.");
         } elseif ($type === 'refused') {
             $this->addFlash('error', "Votre paiement a été refusé.\n Aucun montant n'a été prélevé.");
         } elseif ($type === 'canceled') {
             $this->addFlash('error', "Votre paiement a été annulé.\n Aucun montant n'a été prélevé.");
-        } elseif ($type === 'error') {
+        } else {
             $this->addFlash('error', "Il y a eu une erreur lors de l'enregistrement de paiement.");
         }
 

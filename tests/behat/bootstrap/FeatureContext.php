@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Afup\Tests\Behat\Bootstrap;
 
 use Afup\Tests\Support\DatabaseManager;
+use Afup\Tests\Support\Payment\TestPayboxSignatureVerifier;
 use Behat\Behat\Context\Context;
 use Behat\Behat\Hook\Scope\BeforeScenarioScope;
 use Behat\Gherkin\Node\PyStringNode;
@@ -123,21 +124,33 @@ class FeatureContext implements Context
     }
 
     /**
-     * Reproduit le retour de Paybox : l'URL transmise dans le formulaire, complétée des paramètres de `PBX_RETOUR`.
+     * Reproduit le retour de Paybox : l'URL transmise dans le formulaire, complétée des paramètres de `PBX_RETOUR`
+     * et de la signature, faite ici avec une clé réservée aux tests.
      */
     #[When('I come back from Paybox through :field with status :status')]
     public function comeBackFromPaybox(string $field, string $status): void
     {
+        $this->minkContext->visitPath(TestPayboxSignatureVerifier::signUrl($this->buildPayboxReturnUrl($field, $status)));
+    }
+
+    #[When('I come back from Paybox without signature through :field with status :status')]
+    public function comeBackFromPayboxWithoutSignature(string $field, string $status): void
+    {
+        $this->minkContext->visitPath($this->buildPayboxReturnUrl($field, $status));
+    }
+
+    private function buildPayboxReturnUrl(string $field, string $status): string
+    {
         $assertSession = $this->minkContext->assertSession();
         $getInput = fn(string $name): string => (string) $assertSession->elementExists('css', sprintf('input[name="%s"]', $name))->getAttribute('value');
 
-        $this->minkContext->visitPath($getInput($field) . '&' . http_build_query([
+        return $getInput($field) . '&' . http_build_query([
             'total' => $getInput('PBX_TOTAL'),
             'cmd' => $getInput('PBX_CMD'),
             'autorisation' => 'XXXXXX',
             'transaction' => '1',
             'status' => $status,
-        ]));
+        ]);
     }
 
     #[Then('the response header :arg1 should equal :arg2')]
