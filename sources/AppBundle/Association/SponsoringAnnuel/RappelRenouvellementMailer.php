@@ -15,8 +15,6 @@ use Twig\Environment;
 
 class RappelRenouvellementMailer
 {
-    private const string SITE = 'https://afup.org';
-
     public function __construct(
         private readonly Mailer $mailer,
         private readonly UrlGeneratorInterface $urlGenerator,
@@ -45,8 +43,7 @@ class RappelRenouvellementMailer
 
         return $this->mailer->sendTransactional($message, $this->twig->render('mail_templates/sponsoring_rappel_renouvellement.html.twig', [
             'sponsoring' => $sponsoring,
-            // Envoyé depuis le cron : sans requête HTTP, le routeur ne connaît pas le domaine.
-            'url_suivi' => self::SITE . $this->urlGenerator->generate('member_sponsoring_annuel'),
+            'url_suivi' => $this->urlGenerator->generate('member_sponsoring_annuel', referenceType: UrlGeneratorInterface::ABSOLUTE_URL),
         ]));
     }
 
