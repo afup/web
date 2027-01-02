@@ -35,9 +35,9 @@
                         </strong>
                         <div class="clear">
                             {% if talk.useMarkdown %}
-                                {{ talk.getAbstract|raw|markdown }}
+                                {{ talk.getAbstract|markdown_safe }}
                             {% else %}
-                                {{ talk.getAbstract|raw }}
+                                {{ talk.getAbstract|nl2br }}
                             {% endif %}
                         </div>
                     </div>
@@ -64,9 +64,9 @@
                                 </strong>
                                 <div class="">
                                     {% if talk.useMarkdown %}
-                                        {{ talk.abstract|raw|markdown }}
+                                        {{ talk.abstract|markdown_safe }}
                                     {% else %}
-                                        {{ talk.abstract|raw }}
+                                        {{ talk.abstract|nl2br }}
                                     {% endif %}
                                 </div>
                             </div>
