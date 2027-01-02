@@ -69,7 +69,7 @@ Feature: Espace membre > Personne morale > Formations
     And I uncheck "Qualité & tests"
     And I press "Enregistrer"
     And I follow "Espace membre"
-    # Plus aucune entreprise ne propose de formations : la carte de l'espace membre mènerait à tout l'annuaire.
+    # Plus aucune entreprise ne propose de formations : la carte de l'espace membre est masquée.
     Then I should not see "Voir les entreprises qui proposent des formations"
     When I am on "/member/company/sponsoring"
     Then I should see "Votre entreprise propose des formations ? En tant que sponsor, faites-les connaître"

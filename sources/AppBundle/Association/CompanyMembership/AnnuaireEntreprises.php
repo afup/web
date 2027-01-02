@@ -19,7 +19,7 @@ final readonly class AnnuaireEntreprises
      * @param list<AnnuaireSection> $sections sections non vides, du niveau le plus haut aux non-sponsors
      * @param FiltreAnnuaire $filtre filtre appliqué, sans domaine inconnu
      * @param list<TagFormation> $domainesFormation domaines des entreprises de l'annuaire qui proposent des formations, par ordre alphabétique
-     * @param bool $formationsDisponibles au moins une entreprise de l'annuaire propose des formations : sinon, le filtre est masqué
+     * @param bool $formationsDisponibles au moins une entreprise de l'annuaire propose des formations : sinon, l'annuaire complet ne propose pas le filtre
      */
     private function __construct(
         public array $sections,
@@ -54,10 +54,7 @@ final readonly class AnnuaireEntreprises
             }
         }
         usort($domaines, static fn(TagFormation $a, TagFormation $b): int => strcasecmp($a->libelle, $b->libelle));
-        // Sans entreprise qui propose des formations, le filtre est masqué : un lien filtré affiche tout l'annuaire.
-        $filtre = $formationsDisponibles
-            ? $filtre->avecDomainesConnus(array_map(static fn(TagFormation $tag): string => $tag->slug, $domaines))
-            : new FiltreAnnuaire();
+        $filtre = $filtre->avecDomainesConnus(array_map(static fn(TagFormation $tag): string => $tag->slug, $domaines));
 
         $parNiveau = [];
         foreach ($entreprises as $entreprise) {

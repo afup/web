@@ -28,15 +28,13 @@ final class HomeAction extends AbstractController
     {
         $articles = $this->articleRepository->findListForHome();
         $meetups = $this->meetupRepository->findNextEvents(6);
-        $annuaire = $this->annuaireEntreprisesLoader->load();
 
         return $this->view->render('site/home.html.twig', [
             'articles' => $articles,
             'meetups' => $meetups,
             'lastArticleImageUrl' => $this->articleImageStorage->getUrl($articles[0]) ?? 'images/article-default-image.svg',
             'currentEvent' => $this->eventRepository->getMostRecentEvent(),
-            'formations_disponibles' => $annuaire->formationsDisponibles,
-            'sponsors' => $annuaire->getSponsors(),
+            'sponsors' => $this->annuaireEntreprisesLoader->load()->getSponsors(),
         ]);
     }
 }
