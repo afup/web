@@ -21,8 +21,6 @@ use Webmozart\Assert\Assert;
 
 class MessageFactory
 {
-    // URLs en dur : aucun framework.router.default_uri n'est configuré pour générer des URLs absolues depuis le CLI
-    private const string SLACK_MEMBERS_CHECK_URL = 'https://afup.org/admin/slackmembers/check';
     private const string SLACK_MEMBERS_ADMIN_URL = 'https://afup-membres.slack.com/admin';
 
     /**
@@ -38,7 +36,7 @@ class MessageFactory
         $attachment = new Attachment();
         $attachment
             ->setTitle('Nouveau vote sur le CFP')
-            ->setTitleLink('https://afup.org/pages/administration/index.php?page=forum_vote_github')
+            ->setTitleLink($this->urlGenerator->generate('admin_event_votes', referenceType: UrlGeneratorInterface::ABSOLUTE_URL))
             ->setFallback(sprintf(
                     'Nouveau vote sur la conférence "%s". Note: %s. Commentaire: %s',
                     $vote->talk?->getTitle() ?? '',
@@ -147,12 +145,14 @@ class MessageFactory
             ];
         }
 
+        $checkUrl = $this->urlGenerator->generate('admin_slack_members_check', referenceType: UrlGeneratorInterface::ABSOLUTE_URL);
+
         $message = new Message();
         $message
             ->setChannel('bureau')
             ->setIconUrl('https://pbs.twimg.com/profile_images/600291061144145920/Lpf3TDQm_400x400.png')
             ->setUsername('Slack membres')
-            ->setText(sprintf('%d membre(s) Slack à traiter : %s', $total, self::SLACK_MEMBERS_CHECK_URL))
+            ->setText(sprintf('%d membre(s) Slack à traiter : %s', $total, $checkUrl))
             ->addBlock([
                 'type' => 'header',
                 'text' => [
@@ -177,7 +177,7 @@ class MessageFactory
                     [
                         'type' => 'button',
                         'text' => ['type' => 'plain_text', 'text' => "Voir dans l'admin AFUP"],
-                        'url' => self::SLACK_MEMBERS_CHECK_URL,
+                        'url' => $checkUrl,
                         'action_id' => 'open_afup_admin',
                         'style' => 'primary',
                     ],
@@ -199,7 +199,7 @@ class MessageFactory
         $attachment = new Attachment();
         $attachment
             ->setTitle('Vérification état slack membres : échec')
-            ->setTitleLink('https://afup.org/admin/slackmembers/check')
+            ->setTitleLink($this->urlGenerator->generate('admin_slack_members_check', referenceType: UrlGeneratorInterface::ABSOLUTE_URL))
             ->setColor('#FF0000')
             ->addField(
                 new Field()->setShort(false)->setTitle('Erreur')->setValue($error),

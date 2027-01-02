@@ -30,7 +30,7 @@ final class RappelRenouvellementMailerTest extends IntegrationTestCase
         self::assertSame(['gestionnaire@afup.test'], array_values(array_map(static fn(MailUser $user): string => $user->getEmail(), $this->message->getRecipients() ?? [])));
         self::assertSame(['sponsors@afup.org'], array_values(array_map(static fn(MailUser $user): string => $user->getEmail(), $this->message->getCc())));
         self::assertStringContainsString('Le sponsoring Or de Helios Aerospace se termine le 31/12/2026', $this->contenu);
-        self::assertStringContainsString('https://afup.org/member/company/sponsoring', $this->contenu);
+        self::assertStringContainsString('http://localhost/member/company/sponsoring', $this->contenu);
     }
 
     public function testWithoutManagerTheSponsorsTeamReceivesTheSecondReminder(): void

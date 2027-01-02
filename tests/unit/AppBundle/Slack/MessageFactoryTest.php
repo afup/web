@@ -95,7 +95,12 @@ final class MessageFactoryTest extends TestCase
 
     private function createFactory(): MessageFactory
     {
-        return new MessageFactory(new Translator('fr'), $this->createStub(UrlGeneratorInterface::class));
+        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
+        $urlGenerator
+            ->method('generate')
+            ->willReturnMap([['admin_slack_members_check', [], UrlGeneratorInterface::ABSOLUTE_URL, self::CHECK_URL]]);
+
+        return new MessageFactory(new Translator('fr'), $urlGenerator);
     }
 
     /**
