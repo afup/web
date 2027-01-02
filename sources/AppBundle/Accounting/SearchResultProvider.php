@@ -6,14 +6,14 @@ namespace AppBundle\Accounting;
 
 use AppBundle\Accounting\Entity\Repository\InvoicingRepository;
 use AppBundle\Association\Entity\Repository\CompanyMemberRepository;
-use AppBundle\Association\Model\Repository\SubscriptionRepository;
 use AppBundle\Event\Model\Repository\InvoiceRepository;
 use AppBundle\Event\Entity\Repository\InscriptionRepository;
+use AppBundle\MembershipFee\Entity\Repository\CotisationRepository;
 
 class SearchResultProvider
 {
     public function __construct(
-        private readonly SubscriptionRepository $subscriptionRepository,
+        private readonly CotisationRepository $subscriptionRepository,
         private readonly CompanyMemberRepository $companyMemberRepository,
         private readonly InscriptionRepository $inscriptionRepository,
         private readonly InvoiceRepository $invoiceRepository,

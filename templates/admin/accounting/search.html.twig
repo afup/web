@@ -78,7 +78,7 @@
                 </div>
             {% endif %}
 
-            {% if results.members.count > 0 %}
+            {% if results.members|length > 0 %}
                 <div class="ui segment">
                     <h2 class="ui header">Cotisations de personnes physiques</h2>
 
@@ -95,8 +95,8 @@
                         <tbody>
                         {% for item in results.members %}
                         <tr>
-                            <td>{{ item.date_debut|date('d/m/Y')}} &gt; {{ item.date_fin|date('d/m/Y') }}</td>
-                            <td class="right aligned">{{ item.montant|number_format(2, '.', ' ') }}</td>
+                            <td>{{ item.cotisation.dateDebut|date('d/m/Y')}} &gt; {{ item.cotisation.dateFin|date('d/m/Y') }}</td>
+                            <td class="right aligned">{{ item.cotisation.montant|number_format(2, '.', ' ') }}</td>
                             <td>
                                 {{ item.nom }}
                                 {{ item.prenom }}
@@ -104,17 +104,17 @@
                                 @{{ item.login }}
                             </td>
                             <td>
-                                {{ item.informations_reglement }}
-                                {% if item.commentaires and item.informations_reglement %}<br/>{% endif %}
-                                {{ item.commentaires }}
+                                {{ item.cotisation.informationsReglement }}
+                                {% if item.cotisation.commentaires and item.cotisation.informationsReglement %}<br/>{% endif %}
+                                {{ item.cotisation.commentaires }}
                             </td>
                             <td class="single line right aligned">
-                                <a href="{{ url('admin_membership_fee_edit', {'memberType': item.type_personne, 'memberId': item.id_personne, 'membershipFeeId': item.id}) }}"
+                                <a href="{{ url('admin_membership_fee_edit', {'memberType': item.cotisation.typePersonne.value, 'memberId': item.cotisation.idPersonne, 'membershipFeeId': item.cotisation.id}) }}"
                                    class="very compact ui icon button"
                                 >
                                     Voir
                                 </a>
-                                <a href="{{ url('admin_membership_fee_list', {'memberType': item.type_personne, 'memberId': item.id_personne}) }}"
+                                <a href="{{ url('admin_membership_fee_list', {'memberType': item.cotisation.typePersonne.value, 'memberId': item.cotisation.idPersonne}) }}"
                                    data-position="left center"
                                    data-tooltip="Voir toutes les cotisations"
                                    class="very compact green ui icon button"
